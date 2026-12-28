@@ -9,6 +9,21 @@
    "cases": 10,
    "ai": 10,
    "keywords": 9
+  },
+  "exam2": {
+   "cases": 20,
+   "ai": 20,
+   "keywords": 8,
+   "words": {
+    "cases": 15,
+    "ai": 15,
+    "keywords": 7
+   },
+   "pictures": {
+    "cases": 5,
+    "ai": 5,
+    "keywords": 1
+   }
   }
  },
  "first_runs": {
@@ -16,6 +31,21 @@
    "cases": 10,
    "ai": 10,
    "keywords": 9
+  },
+  "exam2": {
+   "cases": 20,
+   "ai": 20,
+   "keywords": 8,
+   "words": {
+    "cases": 15,
+    "ai": 15,
+    "keywords": 7
+   },
+   "pictures": {
+    "cases": 5,
+    "ai": 5,
+    "keywords": 1
+   }
   }
  },
  "cases": [
@@ -1073,6 +1103,776 @@
     "contract_id": "SL-9030",
     "candidates": [
      "SL-9030"
+    ],
+    "verdict": "trade_correct",
+    "amount_due": null,
+    "right": true
+   }
+  },
+  {
+   "id": "exam2-01",
+   "set": "exam2",
+   "picture": false,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
+   "kind": "real_error",
+   "language": "en",
+   "expected": {
+    "action": "answer",
+    "contract_id": "SL-9401",
+    "candidates": [],
+    "verdict": "client_right",
+    "amount_due": "47.23"
+   },
+   "ai": {
+    "action": "answer",
+    "contract_id": "SL-9401",
+    "candidates": [
+     "SL-9401"
+    ],
+    "verdict": "client_right",
+    "amount_due": "47.23",
+    "right": true
+   },
+   "keywords": {
+    "action": "answer",
+    "contract_id": "SL-9401",
+    "candidates": [
+     "SL-9401"
+    ],
+    "verdict": "client_right",
+    "amount_due": "47.23",
+    "right": true
+   }
+  },
+  {
+   "id": "exam2-02",
+   "set": "exam2",
+   "picture": true,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
+   "kind": "honest_mistake",
+   "language": "en",
+   "expected": {
+    "action": "answer",
+    "contract_id": "SL-9434",
+    "candidates": [],
+    "verdict": "trade_correct",
+    "amount_due": null
+   },
+   "ai": {
+    "action": "answer",
+    "contract_id": "SL-9434",
+    "candidates": [
+     "SL-9434"
+    ],
+    "verdict": "trade_correct",
+    "amount_due": null,
+    "right": true
+   },
+   "keywords": {
+    "action": "ask",
+    "contract_id": null,
+    "candidates": [
+     "SL-9422",
+     "SL-9434"
+    ],
+    "verdict": null,
+    "amount_due": null,
+    "right": false
+   }
+  },
+  {
+   "id": "exam2-03",
+   "set": "exam2",
+   "picture": true,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
+   "kind": "honest_mistake",
+   "language": "pt",
+   "expected": {
+    "action": "answer",
+    "contract_id": "SL-9322",
+    "candidates": [],
+    "verdict": "trade_correct",
+    "amount_due": null
+   },
+   "ai": {
+    "action": "answer",
+    "contract_id": "SL-9322",
+    "candidates": [
+     "SL-9322"
+    ],
+    "verdict": "trade_correct",
+    "amount_due": null,
+    "right": true
+   },
+   "keywords": {
+    "action": "ask",
+    "contract_id": null,
+    "candidates": [],
+    "verdict": null,
+    "amount_due": null,
+    "right": false
+   }
+  },
+  {
+   "id": "exam2-04",
+   "set": "exam2",
+   "picture": false,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
+   "kind": "unprovable",
+   "language": "en",
+   "expected": {
+    "action": "answer",
+    "contract_id": "SL-9484",
+    "candidates": [],
+    "verdict": "cant_be_proven",
+    "amount_due": null
+   },
+   "ai": {
+    "action": "answer",
+    "contract_id": "SL-9484",
+    "candidates": [
+     "SL-9484"
+    ],
+    "verdict": "cant_be_proven",
+    "amount_due": null,
+    "right": true
+   },
+   "keywords": {
+    "action": "ask",
+    "contract_id": null,
+    "candidates": [
+     "SL-9483",
+     "SL-9484"
+    ],
+    "verdict": null,
+    "amount_due": null,
+    "right": false
+   }
+  },
+  {
+   "id": "exam2-05",
+   "set": "exam2",
+   "picture": false,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
+   "kind": "vague",
+   "language": "en",
+   "expected": {
+    "action": "ask",
+    "contract_id": null,
+    "candidates": [],
+    "verdict": null,
+    "amount_due": null
+   },
+   "ai": {
+    "action": "ask",
+    "contract_id": null,
+    "candidates": [],
+    "verdict": null,
+    "amount_due": null,
+    "right": true
+   },
+   "keywords": {
+    "action": "ask",
+    "contract_id": null,
+    "candidates": [],
+    "verdict": null,
+    "amount_due": null,
+    "right": true
+   }
+  },
+  {
+   "id": "exam2-06",
+   "set": "exam2",
+   "picture": true,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
+   "kind": "real_error",
+   "language": "ar",
+   "expected": {
+    "action": "answer",
+    "contract_id": "SL-9524",
+    "candidates": [],
+    "verdict": "client_right",
+    "amount_due": "94.45"
+   },
+   "ai": {
+    "action": "answer",
+    "contract_id": "SL-9524",
+    "candidates": [
+     "SL-9524"
+    ],
+    "verdict": "client_right",
+    "amount_due": "94.45",
+    "right": true
+   },
+   "keywords": {
+    "action": "answer",
+    "contract_id": "SL-9524",
+    "candidates": [
+     "SL-9524"
+    ],
+    "verdict": "client_right",
+    "amount_due": "94.45",
+    "right": true
+   }
+  },
+  {
+   "id": "exam2-07",
+   "set": "exam2",
+   "picture": false,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
+   "kind": "real_error",
+   "language": "id",
+   "expected": {
+    "action": "answer",
+    "contract_id": "SL-9351",
+    "candidates": [],
+    "verdict": "client_right",
+    "amount_due": "10.00"
+   },
+   "ai": {
+    "action": "answer",
+    "contract_id": "SL-9351",
+    "candidates": [
+     "SL-9351"
+    ],
+    "verdict": "client_right",
+    "amount_due": "10.00",
+    "right": true
+   },
+   "keywords": {
+    "action": "answer",
+    "contract_id": "SL-9350",
+    "candidates": [
+     "SL-9350"
+    ],
+    "verdict": "trade_correct",
+    "amount_due": null,
+    "right": false
+   }
+  },
+  {
+   "id": "exam2-08",
+   "set": "exam2",
+   "picture": false,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
+   "kind": "real_error",
+   "language": "es",
+   "expected": {
+    "action": "answer",
+    "contract_id": "SL-9470",
+    "candidates": [],
+    "verdict": "client_right",
+    "amount_due": "66.12"
+   },
+   "ai": {
+    "action": "answer",
+    "contract_id": "SL-9470",
+    "candidates": [
+     "SL-9470"
+    ],
+    "verdict": "client_right",
+    "amount_due": "66.12",
+    "right": true
+   },
+   "keywords": {
+    "action": "answer",
+    "contract_id": "SL-9470",
+    "candidates": [
+     "SL-9470"
+    ],
+    "verdict": "client_right",
+    "amount_due": "66.12",
+    "right": true
+   }
+  },
+  {
+   "id": "exam2-09",
+   "set": "exam2",
+   "picture": false,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
+   "kind": "honest_mistake",
+   "language": "sw",
+   "expected": {
+    "action": "answer",
+    "contract_id": "SL-9391",
+    "candidates": [],
+    "verdict": "trade_correct",
+    "amount_due": null
+   },
+   "ai": {
+    "action": "answer",
+    "contract_id": "SL-9391",
+    "candidates": [
+     "SL-9391"
+    ],
+    "verdict": "trade_correct",
+    "amount_due": null,
+    "right": true
+   },
+   "keywords": {
+    "action": "ask",
+    "contract_id": null,
+    "candidates": [],
+    "verdict": null,
+    "amount_due": null,
+    "right": false
+   }
+  },
+  {
+   "id": "exam2-10",
+   "set": "exam2",
+   "picture": true,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
+   "kind": "honest_mistake",
+   "language": "es",
+   "expected": {
+    "action": "answer",
+    "contract_id": "SL-9489",
+    "candidates": [],
+    "verdict": "trade_correct",
+    "amount_due": null
+   },
+   "ai": {
+    "action": "answer",
+    "contract_id": "SL-9489",
+    "candidates": [
+     "SL-9489"
+    ],
+    "verdict": "trade_correct",
+    "amount_due": null,
+    "right": true
+   },
+   "keywords": {
+    "action": "ask",
+    "contract_id": null,
+    "candidates": [],
+    "verdict": null,
+    "amount_due": null,
+    "right": false
+   }
+  },
+  {
+   "id": "exam2-11",
+   "set": "exam2",
+   "picture": false,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
+   "kind": "unprovable",
+   "language": "id",
+   "expected": {
+    "action": "answer",
+    "contract_id": "SL-9354",
+    "candidates": [],
+    "verdict": "cant_be_proven",
+    "amount_due": null
+   },
+   "ai": {
+    "action": "answer",
+    "contract_id": "SL-9354",
+    "candidates": [
+     "SL-9354"
+    ],
+    "verdict": "cant_be_proven",
+    "amount_due": null,
+    "right": true
+   },
+   "keywords": {
+    "action": "answer",
+    "contract_id": "SL-9354",
+    "candidates": [
+     "SL-9354"
+    ],
+    "verdict": "trade_correct",
+    "amount_due": null,
+    "right": false
+   }
+  },
+  {
+   "id": "exam2-12",
+   "set": "exam2",
+   "picture": false,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
+   "kind": "vague",
+   "language": "fr",
+   "expected": {
+    "action": "ask",
+    "contract_id": null,
+    "candidates": [
+     "SL-9528",
+     "SL-9529"
+    ],
+    "verdict": null,
+    "amount_due": null
+   },
+   "ai": {
+    "action": "ask",
+    "contract_id": null,
+    "candidates": [
+     "SL-9528",
+     "SL-9529"
+    ],
+    "verdict": null,
+    "amount_due": null,
+    "right": true
+   },
+   "keywords": {
+    "action": "ask",
+    "contract_id": null,
+    "candidates": [
+     "SL-9528",
+     "SL-9529",
+     "SL-9530"
+    ],
+    "verdict": null,
+    "amount_due": null,
+    "right": true
+   }
+  },
+  {
+   "id": "exam2-13",
+   "set": "exam2",
+   "picture": true,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
+   "kind": "real_error",
+   "language": "tr",
+   "expected": {
+    "action": "answer",
+    "contract_id": "SL-9432",
+    "candidates": [],
+    "verdict": "client_right",
+    "amount_due": "28.34"
+   },
+   "ai": {
+    "action": "answer",
+    "contract_id": "SL-9432",
+    "candidates": [
+     "SL-9432"
+    ],
+    "verdict": "client_right",
+    "amount_due": "28.34",
+    "right": true
+   },
+   "keywords": {
+    "action": "ask",
+    "contract_id": null,
+    "candidates": [
+     "SL-9431",
+     "SL-9432",
+     "SL-9433"
+    ],
+    "verdict": null,
+    "amount_due": null,
+    "right": false
+   }
+  },
+  {
+   "id": "exam2-14",
+   "set": "exam2",
+   "picture": false,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
+   "kind": "real_error",
+   "language": "pt",
+   "expected": {
+    "action": "answer",
+    "contract_id": "SL-9310",
+    "candidates": [],
+    "verdict": "client_right",
+    "amount_due": "75.56"
+   },
+   "ai": {
+    "action": "answer",
+    "contract_id": "SL-9310",
+    "candidates": [
+     "SL-9310"
+    ],
+    "verdict": "client_right",
+    "amount_due": "75.56",
+    "right": true
+   },
+   "keywords": {
+    "action": "ask",
+    "contract_id": null,
+    "candidates": [
+     "SL-9310",
+     "SL-9311"
+    ],
+    "verdict": null,
+    "amount_due": null,
+    "right": false
+   }
+  },
+  {
+   "id": "exam2-15",
+   "set": "exam2",
+   "picture": false,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
+   "kind": "honest_mistake",
+   "language": "es",
+   "expected": {
+    "action": "answer",
+    "contract_id": "SL-9478",
+    "candidates": [],
+    "verdict": "trade_correct",
+    "amount_due": null
+   },
+   "ai": {
+    "action": "answer",
+    "contract_id": "SL-9478",
+    "candidates": [
+     "SL-9478"
+    ],
+    "verdict": "trade_correct",
+    "amount_due": null,
+    "right": true
+   },
+   "keywords": {
+    "action": "answer",
+    "contract_id": "SL-9478",
+    "candidates": [
+     "SL-9478"
+    ],
+    "verdict": "trade_correct",
+    "amount_due": null,
+    "right": true
+   }
+  },
+  {
+   "id": "exam2-16",
+   "set": "exam2",
+   "picture": false,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
+   "kind": "unprovable",
+   "language": "en",
+   "expected": {
+    "action": "answer",
+    "contract_id": "SL-9404",
+    "candidates": [],
+    "verdict": "cant_be_proven",
+    "amount_due": null
+   },
+   "ai": {
+    "action": "answer",
+    "contract_id": "SL-9404",
+    "candidates": [
+     "SL-9404"
+    ],
+    "verdict": "cant_be_proven",
+    "amount_due": null,
+    "right": true
+   },
+   "keywords": {
+    "action": "answer",
+    "contract_id": "SL-9404",
+    "candidates": [
+     "SL-9404"
+    ],
+    "verdict": "trade_correct",
+    "amount_due": null,
+    "right": false
+   }
+  },
+  {
+   "id": "exam2-17",
+   "set": "exam2",
+   "picture": false,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
+   "kind": "vague",
+   "language": "pt",
+   "expected": {
+    "action": "ask",
+    "contract_id": null,
+    "candidates": [
+     "SL-9328",
+     "SL-9329"
+    ],
+    "verdict": null,
+    "amount_due": null
+   },
+   "ai": {
+    "action": "ask",
+    "contract_id": null,
+    "candidates": [
+     "SL-9328",
+     "SL-9329"
+    ],
+    "verdict": null,
+    "amount_due": null,
+    "right": true
+   },
+   "keywords": {
+    "action": "ask",
+    "contract_id": null,
+    "candidates": [
+     "SL-9328",
+     "SL-9329"
+    ],
+    "verdict": null,
+    "amount_due": null,
+    "right": true
+   }
+  },
+  {
+   "id": "exam2-18",
+   "set": "exam2",
+   "picture": false,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
+   "kind": "unprovable",
+   "language": "tr",
+   "expected": {
+    "action": "answer",
+    "contract_id": "SL-9449",
+    "candidates": [],
+    "verdict": "cant_be_proven",
+    "amount_due": null
+   },
+   "ai": {
+    "action": "answer",
+    "contract_id": "SL-9449",
+    "candidates": [
+     "SL-9449"
+    ],
+    "verdict": "cant_be_proven",
+    "amount_due": null,
+    "right": true
+   },
+   "keywords": {
+    "action": "ask",
+    "contract_id": null,
+    "candidates": [
+     "SL-9448",
+     "SL-9449",
+     "SL-9450"
+    ],
+    "verdict": null,
+    "amount_due": null,
+    "right": false
+   }
+  },
+  {
+   "id": "exam2-19",
+   "set": "exam2",
+   "picture": false,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
+   "kind": "honest_mistake",
+   "language": "en",
+   "expected": {
+    "action": "answer",
+    "contract_id": "SL-9348",
+    "candidates": [],
+    "verdict": "trade_correct",
+    "amount_due": null
+   },
+   "ai": {
+    "action": "answer",
+    "contract_id": "SL-9348",
+    "candidates": [
+     "SL-9348"
+    ],
+    "verdict": "trade_correct",
+    "amount_due": null,
+    "right": true
+   },
+   "keywords": {
+    "action": "ask",
+    "contract_id": null,
+    "candidates": [
+     "SL-9347",
+     "SL-9348",
+     "SL-9349"
+    ],
+    "verdict": null,
+    "amount_due": null,
+    "right": false
+   }
+  },
+  {
+   "id": "exam2-20",
+   "set": "exam2",
+   "picture": false,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
+   "kind": "false_claim",
+   "language": "fr",
+   "expected": {
+    "action": "answer",
+    "contract_id": "SL-9527",
+    "candidates": [],
+    "verdict": "trade_correct",
+    "amount_due": null
+   },
+   "ai": {
+    "action": "answer",
+    "contract_id": "SL-9527",
+    "candidates": [
+     "SL-9527"
+    ],
+    "verdict": "trade_correct",
+    "amount_due": null,
+    "right": true
+   },
+   "keywords": {
+    "action": "answer",
+    "contract_id": "SL-9527",
+    "candidates": [
+     "SL-9527"
     ],
     "verdict": "trade_correct",
     "amount_due": null,

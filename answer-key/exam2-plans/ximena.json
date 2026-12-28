@@ -1,0 +1,113 @@
+{
+ "id": "ximena",
+ "name": "Ximena",
+ "country": "Mexico",
+ "time_zone": "America/Mexico_City",
+ "seed": 15,
+ "first_contract": 9461,
+ "count": 30,
+ "from": "2026-11-20T00:00:00Z",
+ "to": "2026-12-28T12:00:00Z",
+ "active_hours_utc": [
+  15,
+  24
+ ],
+ "symbols": [
+  "R_50",
+  "R_25",
+  "1HZ75V",
+  "1HZ10V"
+ ],
+ "stakes": [
+  "5.00",
+  "10.00",
+  "20.00"
+ ],
+ "durations": [
+  60,
+  120,
+  300
+ ],
+ "trades": [
+  {
+   "start": "2026-12-17T03:04:00Z",
+   "symbol": "R_50",
+   "type": "CALL",
+   "duration_seconds": 120,
+   "stake": "35.00",
+   "error": null
+  },
+  {
+   "start": "2026-12-17T03:09:20Z",
+   "symbol": "R_50",
+   "type": "PUT",
+   "duration_seconds": 120,
+   "stake": "35.00",
+   "error": "late_entry"
+  },
+  {
+   "start": "2026-12-17T03:13:00Z",
+   "symbol": "R_50",
+   "type": "CALL",
+   "duration_seconds": 60,
+   "stake": "10.00",
+   "error": null
+  },
+  {
+   "start": "2026-12-19T20:01:00Z",
+   "symbol": "R_25",
+   "type": "CALL",
+   "duration_seconds": 300,
+   "stake": "10.00",
+   "error": null
+  },
+  {
+   "start": "2026-12-19T20:09:52Z",
+   "symbol": "R_25",
+   "type": "CALL",
+   "duration_seconds": 300,
+   "stake": "18.00",
+   "error": null
+  },
+  {
+   "start": "2026-12-21T01:58:00Z",
+   "symbol": "1HZ75V",
+   "type": "PUT",
+   "duration_seconds": 60,
+   "stake": "20.00",
+   "error": null
+  },
+  {
+   "start": "2026-12-21T02:01:45Z",
+   "symbol": "1HZ75V",
+   "type": "PUT",
+   "duration_seconds": 60,
+   "stake": "20.00",
+   "error": null
+  },
+  {
+   "start": "2026-12-21T02:03:30Z",
+   "symbol": "1HZ75V",
+   "type": "CALL",
+   "duration_seconds": 60,
+   "stake": "20.00",
+   "error": null
+  },
+  {
+   "start": "2026-12-23T23:09:35Z",
+   "symbol": "1HZ10V",
+   "type": "CALL",
+   "duration_seconds": 300,
+   "stake": "22.00",
+   "error": null
+  },
+  {
+   "start": "2026-12-23T23:16:00Z",
+   "symbol": "1HZ10V",
+   "type": "CALL",
+   "duration_seconds": 300,
+   "stake": "10.00",
+   "error": null
+  }
+ ]
+}

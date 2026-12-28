@@ -1,0 +1,106 @@
+{
+ "id": "brian",
+ "name": "Brian",
+ "country": "Kenya",
+ "time_zone": "Africa/Nairobi",
+ "seed": 13,
+ "first_contract": 9381,
+ "count": 30,
+ "from": "2026-11-20T00:00:00Z",
+ "to": "2026-12-28T12:00:00Z",
+ "active_hours_utc": [
+  5,
+  21
+ ],
+ "symbols": [
+  "1HZ50V",
+  "1HZ100V",
+  "R_25"
+ ],
+ "stakes": [
+  "2.00",
+  "5.00",
+  "10.00",
+  "15.00"
+ ],
+ "durations": [
+  60,
+  120,
+  180,
+  300
+ ],
+ "trades": [
+  {
+   "start": "2026-12-12T09:00:05Z",
+   "symbol": "R_25",
+   "type": "PUT",
+   "duration_seconds": 120,
+   "stake": "5.00",
+   "error": null
+  },
+  {
+   "start": "2026-12-12T09:07:58Z",
+   "symbol": "R_25",
+   "type": "PUT",
+   "duration_seconds": 300,
+   "stake": "10.00",
+   "error": null
+  },
+  {
+   "start": "2026-12-12T09:15:00Z",
+   "symbol": "R_25",
+   "type": "CALL",
+   "duration_seconds": 60,
+   "stake": "2.00",
+   "error": null
+  },
+  {
+   "start": "2026-12-18T15:55:10Z",
+   "symbol": "1HZ50V",
+   "type": "CALL",
+   "duration_seconds": 120,
+   "stake": "10.00",
+   "error": null
+  },
+  {
+   "start": "2026-12-18T16:00:23Z",
+   "symbol": "1HZ50V",
+   "type": "PUT",
+   "duration_seconds": 180,
+   "stake": "25.00",
+   "error": "wrong_status"
+  },
+  {
+   "start": "2026-12-18T16:05:30Z",
+   "symbol": "1HZ50V",
+   "type": "PUT",
+   "duration_seconds": 60,
+   "stake": "5.00",
+   "error": null
+  },
+  {
+   "start": "2026-12-20T18:03:21Z",
+   "symbol": "1HZ100V",
+   "type": "CALL",
+   "duration_seconds": 120,
+   "stake": "10.00",
+   "error": null
+  },
+  {
+   "start": "2026-12-20T18:11:28Z",
+   "symbol": "1HZ100V",
+   "type": "CALL",
+   "duration_seconds": 120,
+   "stake": "30.00",
+   "error": null
+  },
+  {
+   "start": "2026-12-20T18:14:10Z",
+   "symbol": "1HZ100V",
+   "type": "CALL",
+   "duration_seconds": 60,
+   "stake": "10.00",
+   "error": null
+  }
+ ]
+}

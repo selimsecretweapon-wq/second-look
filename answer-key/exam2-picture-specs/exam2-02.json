@@ -1,0 +1,26 @@
+{
+ "style": "chart",
+ "theme": "light",
+ "phone_clock": "14:39",
+ "title": "Vol 50",
+ "chart": {
+  "symbol": "R_50",
+  "from": "2026-12-15T11:12:30Z",
+  "to": "2026-12-15T11:17:50Z",
+  "time_zone": "Europe/Istanbul",
+  "zone_label": null,
+  "axis_times": true,
+  "axis_prices": true,
+  "markers": [
+   {
+    "at": "2026-12-15T11:12:52Z",
+    "label": "start"
+   },
+   {
+    "at": "2026-12-15T11:17:50Z",
+    "label": "end"
+   }
+  ],
+  "last_price": false
+ }
+}

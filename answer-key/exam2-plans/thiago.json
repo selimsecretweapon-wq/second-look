@@ -1,0 +1,106 @@
+{
+ "id": "thiago",
+ "name": "Thiago",
+ "country": "Brazil",
+ "time_zone": "America/Sao_Paulo",
+ "seed": 11,
+ "first_contract": 9301,
+ "count": 30,
+ "from": "2026-11-20T00:00:00Z",
+ "to": "2026-12-28T12:00:00Z",
+ "active_hours_utc": [
+  14,
+  24
+ ],
+ "symbols": [
+  "R_75",
+  "R_50",
+  "1HZ100V"
+ ],
+ "stakes": [
+  "5.00",
+  "10.00",
+  "15.00",
+  "25.00"
+ ],
+ "durations": [
+  60,
+  120,
+  180,
+  300
+ ],
+ "trades": [
+  {
+   "start": "2026-12-02T23:02:00Z",
+   "symbol": "R_75",
+   "type": "PUT",
+   "duration_seconds": 300,
+   "stake": "25.00",
+   "error": null
+  },
+  {
+   "start": "2026-12-02T23:12:18Z",
+   "symbol": "R_75",
+   "type": "CALL",
+   "duration_seconds": 300,
+   "stake": "40.00",
+   "error": "late_exit"
+  },
+  {
+   "start": "2026-12-02T23:19:05Z",
+   "symbol": "R_75",
+   "type": "CALL",
+   "duration_seconds": 120,
+   "stake": "15.00",
+   "error": null
+  },
+  {
+   "start": "2026-12-09T16:58:10Z",
+   "symbol": "1HZ100V",
+   "type": "PUT",
+   "duration_seconds": 60,
+   "stake": "5.00",
+   "error": null
+  },
+  {
+   "start": "2026-12-09T17:07:10Z",
+   "symbol": "1HZ100V",
+   "type": "CALL",
+   "duration_seconds": 180,
+   "stake": "12.00",
+   "error": null
+  },
+  {
+   "start": "2026-12-09T17:12:00Z",
+   "symbol": "1HZ100V",
+   "type": "CALL",
+   "duration_seconds": 60,
+   "stake": "5.00",
+   "error": null
+  },
+  {
+   "start": "2026-12-15T17:41:10Z",
+   "symbol": "R_50",
+   "type": "PUT",
+   "duration_seconds": 60,
+   "stake": "10.00",
+   "error": null
+  },
+  {
+   "start": "2026-12-15T17:43:05Z",
+   "symbol": "R_50",
+   "type": "PUT",
+   "duration_seconds": 60,
+   "stake": "10.00",
+   "error": null
+  },
+  {
+   "start": "2026-12-15T17:47:30Z",
+   "symbol": "R_50",
+   "type": "CALL",
+   "duration_seconds": 60,
+   "stake": "10.00",
+   "error": null
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "style": "ticket",
+ "theme": "dark",
+ "phone_clock": "18:58",
+ "title": "Subida · Vol 10 (1s)",
+ "result": "PERDIDA",
+ "rows": [
+  [
+   "Monto",
+   "22.00 USD"
+  ],
+  [
+   "Pago",
+   "0.00 USD"
+  ],
+  [
+   "Inicio",
+   "23 dic 17:09"
+  ],
+  [
+   "Duración",
+   "5 min"
+  ],
+  [
+   "Entrada",
+   "9979.53"
+  ],
+  [
+   "Salida",
+   "9979.53"
+  ]
+ ],
+ "damage": {
+  "cover": [
+   {
+    "x": 0.45,
+    "y": 0.875,
+    "w": 0.55,
+    "h": 0.08
+   }
+  ],
+  "blur": 0.6,
+  "tilt": -3,
+  "low_res": 0.7
+ }
+}

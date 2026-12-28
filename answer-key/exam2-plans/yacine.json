@@ -1,0 +1,98 @@
+{
+ "id": "yacine",
+ "name": "Yacine",
+ "country": "Algeria",
+ "time_zone": "Africa/Algiers",
+ "seed": 16,
+ "first_contract": 9501,
+ "count": 30,
+ "from": "2026-11-20T00:00:00Z",
+ "to": "2026-12-28T12:00:00Z",
+ "active_hours_utc": [
+  11,
+  22
+ ],
+ "symbols": [
+  "1HZ25V",
+  "R_100",
+  "R_10"
+ ],
+ "stakes": [
+  "5.00",
+  "10.00",
+  "15.00",
+  "20.00"
+ ],
+ "durations": [
+  60,
+  120,
+  300,
+  600
+ ],
+ "trades": [
+  {
+   "start": "2026-12-22T19:12:00Z",
+   "symbol": "1HZ25V",
+   "type": "CALL",
+   "duration_seconds": 600,
+   "stake": "20.00",
+   "error": null
+  },
+  {
+   "start": "2026-12-22T19:24:18Z",
+   "symbol": "1HZ25V",
+   "type": "CALL",
+   "duration_seconds": 600,
+   "stake": "50.00",
+   "error": "late_exit"
+  },
+  {
+   "start": "2026-12-22T19:36:00Z",
+   "symbol": "1HZ25V",
+   "type": "PUT",
+   "duration_seconds": 300,
+   "stake": "20.00",
+   "error": null
+  },
+  {
+   "start": "2026-12-24T13:12:00Z",
+   "symbol": "R_100",
+   "type": "CALL",
+   "duration_seconds": 120,
+   "stake": "15.00",
+   "error": null
+  },
+  {
+   "start": "2026-12-24T13:17:30Z",
+   "symbol": "R_100",
+   "type": "PUT",
+   "duration_seconds": 120,
+   "stake": "15.00",
+   "error": null
+  },
+  {
+   "start": "2026-12-27T18:31:00Z",
+   "symbol": "R_100",
+   "type": "CALL",
+   "duration_seconds": 120,
+   "stake": "10.00",
+   "error": null
+  },
+  {
+   "start": "2026-12-27T18:36:20Z",
+   "symbol": "R_100",
+   "type": "CALL",
+   "duration_seconds": 120,
+   "stake": "10.00",
+   "error": null
+  },
+  {
+   "start": "2026-12-27T18:40:10Z",
+   "symbol": "R_100",
+   "type": "PUT",
+   "duration_seconds": 120,
+   "stake": "10.00",
+   "error": null
+  }
+ ]
+}

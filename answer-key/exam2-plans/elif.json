@@ -1,0 +1,97 @@
+{
+ "id": "elif",
+ "name": "Elif",
+ "country": "Turkey",
+ "time_zone": "Europe/Istanbul",
+ "seed": 14,
+ "first_contract": 9421,
+ "count": 30,
+ "from": "2026-11-20T00:00:00Z",
+ "to": "2026-12-28T12:00:00Z",
+ "active_hours_utc": [
+  6,
+  19
+ ],
+ "symbols": [
+  "R_100",
+  "1HZ50V",
+  "R_75"
+ ],
+ "stakes": [
+  "5.00",
+  "8.00",
+  "10.00",
+  "20.00"
+ ],
+ "durations": [
+  60,
+  180,
+  300
+ ],
+ "trades": [
+  {
+   "start": "2026-12-14T08:03:20Z",
+   "symbol": "R_100",
+   "type": "CALL",
+   "duration_seconds": 180,
+   "stake": "8.00",
+   "error": null
+  },
+  {
+   "start": "2026-12-14T08:12:58Z",
+   "symbol": "R_100",
+   "type": "PUT",
+   "duration_seconds": 300,
+   "stake": "15.00",
+   "error": "early_exit"
+  },
+  {
+   "start": "2026-12-14T08:20:30Z",
+   "symbol": "R_100",
+   "type": "PUT",
+   "duration_seconds": 60,
+   "stake": "8.00",
+   "error": null
+  },
+  {
+   "start": "2026-12-15T11:12:50Z",
+   "symbol": "1HZ50V",
+   "type": "CALL",
+   "duration_seconds": 300,
+   "stake": "20.00",
+   "error": null
+  },
+  {
+   "start": "2026-12-15T11:19:40Z",
+   "symbol": "1HZ50V",
+   "type": "PUT",
+   "duration_seconds": 60,
+   "stake": "5.00",
+   "error": null
+  },
+  {
+   "start": "2026-12-26T06:05:00Z",
+   "symbol": "R_75",
+   "type": "PUT",
+   "duration_seconds": 180,
+   "stake": "10.00",
+   "error": null
+  },
+  {
+   "start": "2026-12-26T06:09:32Z",
+   "symbol": "R_75",
+   "type": "CALL",
+   "duration_seconds": 180,
+   "stake": "10.00",
+   "error": null
+  },
+  {
+   "start": "2026-12-26T06:13:30Z",
+   "symbol": "R_75",
+   "type": "PUT",
+   "duration_seconds": 60,
+   "stake": "5.00",
+   "error": null
+  }
+ ]
+}

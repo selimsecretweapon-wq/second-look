@@ -1,0 +1,107 @@
+{
+ "id": "wulan",
+ "name": "Wulan",
+ "country": "Indonesia",
+ "time_zone": "Asia/Jakarta",
+ "seed": 12,
+ "first_contract": 9341,
+ "count": 30,
+ "from": "2026-11-20T00:00:00Z",
+ "to": "2026-12-28T12:00:00Z",
+ "active_hours_utc": [
+  3,
+  15
+ ],
+ "symbols": [
+  "R_10",
+  "R_75",
+  "R_100"
+ ],
+ "stakes": [
+  "3.00",
+  "5.00",
+  "10.00",
+  "20.00"
+ ],
+ "durations": [
+  60,
+  180,
+  300,
+  600
+ ],
+ "trades": [
+  {
+   "start": "2026-12-05T11:57:20Z",
+   "symbol": "R_100",
+   "type": "CALL",
+   "duration_seconds": 60,
+   "stake": "3.00",
+   "error": null
+  },
+  {
+   "start": "2026-12-05T12:00:08Z",
+   "symbol": "R_100",
+   "type": "CALL",
+   "duration_seconds": 60,
+   "stake": "5.00",
+   "error": null
+  },
+  {
+   "start": "2026-12-05T12:02:00Z",
+   "symbol": "R_100",
+   "type": "CALL",
+   "duration_seconds": 60,
+   "stake": "5.00",
+   "error": null
+  },
+  {
+   "start": "2026-12-07T05:52:30Z",
+   "symbol": "R_10",
+   "type": "CALL",
+   "duration_seconds": 180,
+   "stake": "20.00",
+   "error": null
+  },
+  {
+   "start": "2026-12-07T06:01:56Z",
+   "symbol": "R_10",
+   "type": "CALL",
+   "duration_seconds": 180,
+   "stake": "20.00",
+   "error": "underpaid",
+   "paid": "27.78"
+  },
+  {
+   "start": "2026-12-07T06:07:40Z",
+   "symbol": "R_10",
+   "type": "PUT",
+   "duration_seconds": 60,
+   "stake": "5.00",
+   "error": null
+  },
+  {
+   "start": "2026-12-11T12:50:00Z",
+   "symbol": "R_75",
+   "type": "PUT",
+   "duration_seconds": 180,
+   "stake": "20.00",
+   "error": null
+  },
+  {
+   "start": "2026-12-11T13:06:40Z",
+   "symbol": "R_75",
+   "type": "PUT",
+   "duration_seconds": 600,
+   "stake": "50.00",
+   "error": null
+  },
+  {
+   "start": "2026-12-11T13:19:00Z",
+   "symbol": "R_75",
+   "type": "CALL",
+   "duration_seconds": 60,
+   "stake": "10.00",
+   "error": null
+  }
+ ]
+}

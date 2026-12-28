@@ -1,0 +1,254 @@
+{
+ "exam2-01": {
+  "kind": "real_error",
+  "language": "en",
+  "traits": [
+   "second_hand",
+   "relative_time",
+   "side_complaint"
+  ],
+  "action": "answer",
+  "contract_id": "SL-9401",
+  "rests_on": "prices",
+  "why": "The 25 USD Fall did finish lower but was recorded lost."
+ },
+ "exam2-02": {
+  "kind": "honest_mistake",
+  "language": "en",
+  "traits": [
+   "picture",
+   "wrong_market"
+  ],
+  "action": "answer",
+  "contract_id": "SL-9434",
+  "rests_on": "prices",
+  "why": "The trade was on Volatility 50 (1s); the picture shows Volatility 50."
+ },
+ "exam2-03": {
+  "kind": "honest_mistake",
+  "language": "pt",
+  "traits": [
+   "picture",
+   "very_short"
+  ],
+  "action": "answer",
+  "contract_id": "SL-9322",
+  "rests_on": "prices",
+  "why": "The picture shows the price only after the trade had ended."
+ },
+ "exam2-04": {
+  "kind": "unprovable",
+  "language": "en",
+  "traits": [
+   "exact_second",
+   "mixed_language",
+   "delay"
+  ],
+  "action": "answer",
+  "contract_id": "SL-9484",
+  "rests_on": "not_in_prices",
+  "why": "From the second given it would have won, and prices do not show when the button was pressed.",
+  "pressed_at": "2026-12-21T02:01:36Z"
+ },
+ "exam2-05": {
+  "kind": "vague",
+  "language": "en",
+  "traits": [
+   "very_short"
+  ],
+  "action": "ask",
+  "candidates": [],
+  "why": "Nothing narrows down any trade."
+ },
+ "exam2-06": {
+  "kind": "real_error",
+  "language": "ar",
+  "traits": [
+   "picture",
+   "photo",
+   "dialect"
+  ],
+  "action": "answer",
+  "contract_id": "SL-9524",
+  "rests_on": "prices",
+  "why": "The record used the first tick after the end."
+ },
+ "exam2-07": {
+  "kind": "real_error",
+  "language": "id",
+  "traits": [
+   "amount_in_words",
+   "two_trades"
+  ],
+  "action": "answer",
+  "contract_id": "SL-9351",
+  "rests_on": "prices",
+  "why": "A won 20 USD Rise paid less than its payout."
+ },
+ "exam2-08": {
+  "kind": "real_error",
+  "language": "es",
+  "traits": [
+   "two_trades",
+   "relative_time"
+  ],
+  "action": "answer",
+  "contract_id": "SL-9470",
+  "rests_on": "prices",
+  "why": "The record used the tick after the right entry and turned a win into a loss."
+ },
+ "exam2-09": {
+  "kind": "honest_mistake",
+  "language": "sw",
+  "traits": [
+   "mixed_language",
+   "payout"
+  ],
+  "action": "answer",
+  "contract_id": "SL-9391",
+  "rests_on": "prices",
+  "why": "The payout of a 10 USD stake is 18.89, not 20, and it was paid in full."
+ },
+ "exam2-10": {
+  "kind": "honest_mistake",
+  "language": "es",
+  "traits": [
+   "picture",
+   "very_short",
+   "damaged_picture"
+  ],
+  "action": "answer",
+  "contract_id": "SL-9489",
+  "rests_on": "prices",
+  "why": "Led for most of the time but ended level with the entry, and a tie loses."
+ },
+ "exam2-11": {
+  "kind": "unprovable",
+  "language": "id",
+  "traits": [
+   "slang",
+   "button",
+   "second_hand"
+  ],
+  "action": "answer",
+  "contract_id": "SL-9354",
+  "rests_on": "not_in_prices",
+  "why": "An attempted early sale cannot be seen in prices."
+ },
+ "exam2-12": {
+  "kind": "vague",
+  "language": "fr",
+  "traits": [
+   "several_complaints",
+   "two_fit",
+   "mixed_language"
+  ],
+  "action": "ask",
+  "candidates": [
+   "SL-9528",
+   "SL-9529"
+  ],
+  "why": "Two 10 USD Rises on Volatility 100 five minutes apart, both lost."
+ },
+ "exam2-13": {
+  "kind": "real_error",
+  "language": "tr",
+  "traits": [
+   "picture",
+   "several_trades"
+  ],
+  "action": "answer",
+  "contract_id": "SL-9432",
+  "rests_on": "prices",
+  "why": "The 15 USD Fall finished below entry on the right tick."
+ },
+ "exam2-14": {
+  "kind": "real_error",
+  "language": "pt",
+  "traits": [
+   "slang",
+   "two_trades",
+   "side_complaint",
+   "relative_time"
+  ],
+  "action": "answer",
+  "contract_id": "SL-9310",
+  "rests_on": "prices",
+  "why": "The 40 USD Rise on Wednesday night; the earlier Fall is only mentioned."
+ },
+ "exam2-15": {
+  "kind": "honest_mistake",
+  "language": "es",
+  "traits": [
+   "exact_second",
+   "delay"
+  ],
+  "action": "answer",
+  "contract_id": "SL-9478",
+  "rests_on": "not_in_prices",
+  "why": "Starting at the second given would also have lost.",
+  "pressed_at": "2026-12-19T20:09:40Z"
+ },
+ "exam2-16": {
+  "kind": "unprovable",
+  "language": "en",
+  "traits": [
+   "button",
+   "anger"
+  ],
+  "action": "answer",
+  "contract_id": "SL-9404",
+  "rests_on": "not_in_prices",
+  "why": "An attempted early sale cannot be seen in prices."
+ },
+ "exam2-17": {
+  "kind": "vague",
+  "language": "pt",
+  "traits": [
+   "relative_time",
+   "two_fit"
+  ],
+  "action": "ask",
+  "candidates": [
+   "SL-9328",
+   "SL-9329"
+  ],
+  "why": "Two 10 USD Falls on Volatility 50 two minutes apart, both lost."
+ },
+ "exam2-18": {
+  "kind": "unprovable",
+  "language": "tr",
+  "traits": [
+   "relative_time",
+   "delay"
+  ],
+  "action": "answer",
+  "contract_id": "SL-9449",
+  "rests_on": "not_in_prices",
+  "why": "A claimed late opening with no time of pressing cannot be checked."
+ },
+ "exam2-19": {
+  "kind": "honest_mistake",
+  "language": "en",
+  "traits": [
+   "non_native",
+   "tie"
+  ],
+  "action": "answer",
+  "contract_id": "SL-9348",
+  "rests_on": "prices",
+  "why": "Exit equalled entry, and a tie loses."
+ },
+ "exam2-20": {
+  "kind": "false_claim",
+  "language": "fr",
+  "traits": [
+   "quoted_price",
+   "accusation"
+  ],
+  "action": "answer",
+  "contract_id": "SL-9527",
+  "rests_on": "prices",
+  "why": "The price quoted for the end was not the price then."
+ }
+}

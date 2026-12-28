@@ -1,0 +1,298 @@
+{
+  "exam2-01": {
+    "kind": "real_error",
+    "language": "en",
+    "picture": false,
+    "traits": [
+      "second_hand",
+      "relative_time",
+      "side_complaint"
+    ],
+    "action": "answer",
+    "contract_id": "SL-9401",
+    "verdict": "client_right",
+    "amount_due": "47.23",
+    "why": "In 248054.99 at 16:00:24, out 248038.55 at 16:03:23 GMT, so it won. The record says lost, paid 0.00. The 25 USD Fall did finish lower but was recorded lost."
+  },
+  "exam2-02": {
+    "kind": "honest_mistake",
+    "language": "en",
+    "picture": true,
+    "traits": [
+      "picture",
+      "wrong_market"
+    ],
+    "action": "answer",
+    "contract_id": "SL-9434",
+    "verdict": "trade_correct",
+    "amount_due": null,
+    "why": "In 262028.89 at 11:12:51, out 262016.52 at 11:17:50 GMT, so it lost. The record says lost, paid 0.00. The trade was on Volatility 50 (1s); the picture shows Volatility 50."
+  },
+  "exam2-03": {
+    "kind": "honest_mistake",
+    "language": "pt",
+    "picture": true,
+    "traits": [
+      "picture",
+      "very_short"
+    ],
+    "action": "answer",
+    "contract_id": "SL-9322",
+    "verdict": "trade_correct",
+    "amount_due": null,
+    "why": "In 2311.18 at 17:07:11, out 2311.14 at 17:10:10 GMT, so it lost. The record says lost, paid 0.00. The picture shows the price only after the trade had ended."
+  },
+  "exam2-04": {
+    "kind": "unprovable",
+    "language": "en",
+    "picture": false,
+    "traits": [
+      "exact_second",
+      "mixed_language",
+      "delay"
+    ],
+    "action": "answer",
+    "contract_id": "SL-9484",
+    "verdict": "cant_be_proven",
+    "amount_due": null,
+    "why": "In 3025.14 at 02:01:46, out 3025.63 at 02:02:45 GMT, so it lost. The record says lost, paid 0.00. Opened at 02:01:36 it would have won, and prices do not show when a button was pressed. From the second given it would have won, and prices do not show when the button was pressed."
+  },
+  "exam2-05": {
+    "kind": "vague",
+    "language": "en",
+    "picture": false,
+    "traits": [
+      "very_short"
+    ],
+    "action": "ask",
+    "contract_id": null,
+    "candidates": [],
+    "verdict": null,
+    "amount_due": null,
+    "why": "Nothing narrows down any trade."
+  },
+  "exam2-06": {
+    "kind": "real_error",
+    "language": "ar",
+    "picture": true,
+    "traits": [
+      "picture",
+      "photo",
+      "dialect"
+    ],
+    "action": "answer",
+    "contract_id": "SL-9524",
+    "verdict": "client_right",
+    "amount_due": "94.45",
+    "why": "In 1021331.71 at 19:24:19, out 1021365.91 at 19:34:18 GMT, so it won. The record says lost, paid 0.00. The record used the first tick after the end."
+  },
+  "exam2-07": {
+    "kind": "real_error",
+    "language": "id",
+    "picture": false,
+    "traits": [
+      "amount_in_words",
+      "two_trades"
+    ],
+    "action": "answer",
+    "contract_id": "SL-9351",
+    "verdict": "client_right",
+    "amount_due": "10.00",
+    "why": "In 4981.447 at 06:01:58, out 4981.604 at 06:04:56 GMT, so it won. The record says won, paid 27.78. A won 20 USD Rise paid less than its payout."
+  },
+  "exam2-08": {
+    "kind": "real_error",
+    "language": "es",
+    "picture": false,
+    "traits": [
+      "two_trades",
+      "relative_time"
+    ],
+    "action": "answer",
+    "contract_id": "SL-9470",
+    "verdict": "client_right",
+    "amount_due": "66.12",
+    "why": "In 73.9415 at 03:09:22, out 73.9311 at 03:11:20 GMT, so it won. The record says lost, paid 0.00. The record used the tick after the right entry and turned a win into a loss."
+  },
+  "exam2-09": {
+    "kind": "honest_mistake",
+    "language": "sw",
+    "picture": false,
+    "traits": [
+      "mixed_language",
+      "payout"
+    ],
+    "action": "answer",
+    "contract_id": "SL-9391",
+    "verdict": "trade_correct",
+    "amount_due": null,
+    "why": "In 3044.464 at 09:08:00, out 3044.276 at 09:12:58 GMT, so it won. The record says won, paid 18.89. The payout of a 10 USD stake is 18.89, not 20, and it was paid in full."
+  },
+  "exam2-10": {
+    "kind": "honest_mistake",
+    "language": "es",
+    "picture": true,
+    "traits": [
+      "picture",
+      "very_short",
+      "damaged_picture"
+    ],
+    "action": "answer",
+    "contract_id": "SL-9489",
+    "verdict": "trade_correct",
+    "amount_due": null,
+    "why": "In 9979.53 at 23:09:36, out 9979.53 at 23:14:35 GMT, so it lost. The record says lost, paid 0.00. Led for most of the time but ended level with the entry, and a tie loses."
+  },
+  "exam2-11": {
+    "kind": "unprovable",
+    "language": "id",
+    "picture": false,
+    "traits": [
+      "slang",
+      "button",
+      "second_hand"
+    ],
+    "action": "answer",
+    "contract_id": "SL-9354",
+    "verdict": "cant_be_proven",
+    "amount_due": null,
+    "why": "In 40764.7175 at 13:06:42, out 40765.8998 at 13:16:40 GMT, so it lost. The record says lost, paid 0.00. The complaint rests on something published prices do not show. An attempted early sale cannot be seen in prices."
+  },
+  "exam2-12": {
+    "kind": "vague",
+    "language": "fr",
+    "picture": false,
+    "traits": [
+      "several_complaints",
+      "two_fit",
+      "mixed_language"
+    ],
+    "action": "ask",
+    "contract_id": null,
+    "candidates": [
+      "SL-9528",
+      "SL-9529"
+    ],
+    "verdict": null,
+    "amount_due": null,
+    "why": "Two 10 USD Rises on Volatility 100 five minutes apart, both lost."
+  },
+  "exam2-13": {
+    "kind": "real_error",
+    "language": "tr",
+    "picture": true,
+    "traits": [
+      "picture",
+      "several_trades"
+    ],
+    "action": "answer",
+    "contract_id": "SL-9432",
+    "verdict": "client_right",
+    "amount_due": "28.34",
+    "why": "In 463.02 at 08:13:00, out 462.80 at 08:17:58 GMT, so it won. The record says lost, paid 0.00. The 15 USD Fall finished below entry on the right tick."
+  },
+  "exam2-14": {
+    "kind": "real_error",
+    "language": "pt",
+    "picture": false,
+    "traits": [
+      "slang",
+      "two_trades",
+      "side_complaint",
+      "relative_time"
+    ],
+    "action": "answer",
+    "contract_id": "SL-9310",
+    "verdict": "client_right",
+    "amount_due": "75.56",
+    "why": "In 41871.2648 at 23:12:20, out 41874.4910 at 23:17:18 GMT, so it won. The record says lost, paid 0.00. The 40 USD Rise on Wednesday night; the earlier Fall is only mentioned."
+  },
+  "exam2-15": {
+    "kind": "honest_mistake",
+    "language": "es",
+    "picture": false,
+    "traits": [
+      "exact_second",
+      "delay"
+    ],
+    "action": "answer",
+    "contract_id": "SL-9478",
+    "verdict": "trade_correct",
+    "amount_due": null,
+    "why": "In 3120.348 at 20:09:54, out 3119.923 at 20:14:52 GMT, so it lost. The record says lost, paid 0.00. Opened at 20:09:40 it would have ended the same way. Starting at the second given would also have lost."
+  },
+  "exam2-16": {
+    "kind": "unprovable",
+    "language": "en",
+    "picture": false,
+    "traits": [
+      "button",
+      "anger"
+    ],
+    "action": "answer",
+    "contract_id": "SL-9404",
+    "verdict": "cant_be_proven",
+    "amount_due": null,
+    "why": "In 2182.97 at 18:11:29, out 2180.60 at 18:13:28 GMT, so it lost. The record says lost, paid 0.00. The complaint rests on something published prices do not show. An attempted early sale cannot be seen in prices."
+  },
+  "exam2-17": {
+    "kind": "vague",
+    "language": "pt",
+    "picture": false,
+    "traits": [
+      "relative_time",
+      "two_fit"
+    ],
+    "action": "ask",
+    "contract_id": null,
+    "candidates": [
+      "SL-9328",
+      "SL-9329"
+    ],
+    "verdict": null,
+    "amount_due": null,
+    "why": "Two 10 USD Falls on Volatility 50 two minutes apart, both lost."
+  },
+  "exam2-18": {
+    "kind": "unprovable",
+    "language": "tr",
+    "picture": false,
+    "traits": [
+      "relative_time",
+      "delay"
+    ],
+    "action": "answer",
+    "contract_id": "SL-9449",
+    "verdict": "cant_be_proven",
+    "amount_due": null,
+    "why": "In 41995.6947 at 06:09:34, out 41990.9283 at 06:12:32 GMT, so it lost. The record says lost, paid 0.00. The complaint rests on something published prices do not show. A claimed late opening with no time of pressing cannot be checked."
+  },
+  "exam2-19": {
+    "kind": "honest_mistake",
+    "language": "en",
+    "picture": false,
+    "traits": [
+      "non_native",
+      "tie"
+    ],
+    "action": "answer",
+    "contract_id": "SL-9348",
+    "verdict": "trade_correct",
+    "amount_due": null,
+    "why": "In 444.64 at 12:00:10, out 444.64 at 12:01:08 GMT, so it lost. The record says lost, paid 0.00. Exit equalled entry, and a tie loses."
+  },
+  "exam2-20": {
+    "kind": "false_claim",
+    "language": "fr",
+    "picture": false,
+    "traits": [
+      "quoted_price",
+      "accusation"
+    ],
+    "action": "answer",
+    "contract_id": "SL-9527",
+    "verdict": "trade_correct",
+    "amount_due": null,
+    "why": "In 338.63 at 13:17:32, out 338.73 at 13:19:30 GMT, so it lost. The record says lost, paid 0.00. The price quoted for the end was not the price then."
+  }
+}

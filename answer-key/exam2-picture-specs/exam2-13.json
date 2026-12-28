@@ -1,0 +1,26 @@
+{
+ "style": "history",
+ "theme": "light",
+ "phone_clock": "11:31",
+ "title": "Geçmiş",
+ "trades": [
+  [
+   "Vol 100 · Düşüş",
+   "8.00 USD",
+   "ZARAR",
+   "14 Ara 11:20"
+  ],
+  [
+   "Vol 100 · Düşüş",
+   "15.00 USD",
+   "ZARAR",
+   "14 Ara 11:12"
+  ],
+  [
+   "Vol 100 · Yükseliş",
+   "8.00 USD",
+   "ZARAR",
+   "14 Ara 11:03"
+  ]
+ ]
+}
