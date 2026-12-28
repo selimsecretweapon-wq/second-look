@@ -27,11 +27,11 @@ A tick is `{ "t": 1797953708, "p": "371.85" }`.
     "client_window": null,
     "what_if": null
   },
-  "evidence": [ { "id": "E1", "kind": "settlement|record|client_clock|start_delay|readings|limits|scope", "title": "...", "finding": "one plain English sentence with values filled in by code" } ],
+  "evidence": [ { "id": "E1", "kind": "settlement|record|payout|quoted|client_clock|start_delay|readings|limits|scope", "title": "...", "finding": "one plain English sentence with values filled in by code" } ],
   "matches": [ { "point": "p1", "evidence": ["E1"], "stance": "supported|contradicted|explained|not_covered|out_of_scope", "why": "..." } ],
   "verdict": { "code": "client_right|trade_correct|cant_be_proven", "label": "Client right", "reason": "...", "amount_due": "18.89 or null" },
   "answer": { "client": "in the client's language", "en": "English" },
-  "ai": { "model": "sonnet", "calls": 3, "seconds": 9.1 }
+  "ai": { "model": "sonnet", "seconds": 9.1 }
 }
 ```
 - `replay.ticks` runs from 30 s before the start to 30 s after the end. `replay` is `null` when prices could not be read.

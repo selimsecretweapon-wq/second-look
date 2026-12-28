@@ -22,6 +22,8 @@ the trade under both. If they give different winners, the verdict is **can't be 
 - No login: `wss://api.derivws.com/trading/v1/options/ws/public`, `ticks_history`.
 - History goes back 365 days. **Ask for anything older and it returns today's prices with no error.**
   Every response is checked against the window that was asked for.
+- A window that crosses the 365-day limit is cut at the limit, also with no error. A trade is only settled
+  when there is a price at or before its start and one after its end.
 - At most 2,000 ticks per call, and when there are more it keeps the latest ones.
 
 ## Not covered in this pilot
