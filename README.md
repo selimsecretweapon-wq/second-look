@@ -43,7 +43,7 @@ The languages are English, Russian, Arabic, Hindi, Spanish, Vietnamese, French a
 | Find the trade in the history, or ask one short question | AI, and code checks that no other trade fits as well |
 | Fetch prices, settle, test 40 time zones and 9 other indexes against the prices they quote | Code |
 | Match the evidence to each point | AI |
-| **Decide: client right, trade correct, or can't be proven** | **Code** |
+| **Decide: client right, trade correct, or can't be proven** | **Code.** The AI's reading can only push it towards "can't be proven" |
 | Write the answer in the client's language | AI, with blanks where code fills in every number |
 
 - **The AI cannot make up a price.** A typed digit, or a quote that isn't in the complaint, is rejected.
