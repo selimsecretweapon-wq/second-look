@@ -4,8 +4,8 @@ Read from Deriv's own pages on 2026-12-28, before any verdict code was written.
 
 | Rule | Deriv's wording | Source |
 |---|---|---|
-| Entry spot (used for the verdict) | "For Digital Options, Multipliers, and Accumulator Options, the entry spot is defined as the next tick after our servers process the contract." | [Trading terms 2.2.3.1](https://deriv.com/terms-and-conditions/trading-terms) |
-| Entry spot (other published wording) | "It is the first tick at or after the start time of your trade contract." | [Glossary](https://deriv.com/trading-terms-glossary) |
+| Entry spot (decides) | "For Digital Options, Multipliers, and Accumulator Options, the entry spot is defined as the next tick after our servers process the contract." | [Trading terms 2.2.3.1](https://deriv.com/terms-and-conditions/trading-terms) |
+| Entry spot (glossary, shown to staff as a note) | "It is the first tick at or after the start time of your trade contract." | [Glossary](https://deriv.com/trading-terms-glossary) |
 | Exit spot | "The exit spot is the latest tick at or before the end time." | [SmartTrader](https://smarttrader.deriv.com/en/explanation), [Glossary](https://deriv.com/trading-terms-glossary) |
 | End time | The selected number of minutes after the **start time**, not after the entry tick. | [SmartTrader](https://smarttrader.deriv.com/en/explanation) |
 | Rise | "Win payout if Volatility 100 Index is strictly higher than entry spot at 5 minutes after contract start time." | Live `proposal` response, CALL |
@@ -14,8 +14,9 @@ Read from Deriv's own pages on 2026-12-28, before any verdict code was written.
 
 ## Where the two entry wordings differ
 
-They pick different ticks only when a tick lands on the exact start second. Second Look settles
-the trade under both. If they give different winners, the verdict is **can't be proven**.
+They pick different ticks only when a price lands on the exact start second. The trading terms are the
+binding text, so they decide. When the glossary would pick another tick, staff see a note with both quotes
+and links. It never changes a verdict.
 
 ## What the tick history does, tested
 
