@@ -47,11 +47,12 @@ summary { cursor: pointer; color: var(--price); padding: 4px 0; }
 footer { padding-block: 20px 28px; font-size: var(--s1); color: var(--ink-2); }
 
 /* client view */
-.client-view { display: grid; grid-template-columns: 380px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: "chat head" "chat stage" "chat trade"; gap: 8px 16px; height: calc(100vh - 92px); min-height: 640px; }
+.client-view { display: grid; grid-template-columns: 420px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: "chat head" "chat stage" "chat trade"; gap: 8px 16px; height: calc(100vh - 92px); min-height: 640px; }
 .head { grid-area: head; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
 .headline { min-width: 0; }
 .headline h2 { font-size: var(--s4); font-weight: 700; line-height: 1.2; }
 .headline p { font-size: var(--s3); color: var(--ink-2); width: fit-content; }
+.facts { flex-basis: 100%; font-size: var(--s2); font-variant-numeric: tabular-nums; }
 .pill { display: inline-flex; align-items: center; gap: 8px; width: max-content; padding: 5px 16px; border-radius: 999px; border: 2px solid currentColor; background: var(--panel); font-weight: 600; color: var(--unproven); }
 .pill.client_right { color: var(--right); }
 .pill.trade_correct { color: var(--correct); }
@@ -59,14 +60,13 @@ footer { padding-block: 20px 28px; font-size: var(--s1); color: var(--ink-2); }
 .stagebox { background: var(--panel); border-radius: 12px; padding: 16px; min-width: 0; }
 .stage .stagebox { flex: 1; min-height: 0; overflow: auto; }
 .stagebox.asking { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 24px; text-align: center; }
+.stage .stagebox.asking { flex: 0 1 auto; padding-block: 48px; }
 .stagebox.asking h2 { font-size: var(--s4); }
 .previews { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; width: 100%; }
-.preview, .option { display: flex; flex-direction: column; gap: 2px; text-align: start; background: var(--panel); border: 1px solid var(--ink-2); border-radius: 10px; }
+.preview { display: flex; flex-direction: column; gap: 2px; text-align: start; background: var(--panel); border: 1px solid var(--ink-2); border-radius: 10px; }
 .preview { flex: 0 1 280px; padding: 18px; }
 .preview strong { font-size: var(--s3); font-weight: 600; }
-.option { padding: 10px 14px; width: 100%; font-size: var(--s1); }
-.option strong { font-size: var(--s2); font-weight: 600; }
-.preview:hover, .option:hover { border-color: var(--price); background: #EEF3FD; }
+.preview:hover { border-color: var(--price); background: #EEF3FD; }
 .tradeline { grid-area: trade; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 20px; font-size: var(--s1); color: var(--ink-2); }
 
 .chat { grid-area: chat; display: flex; flex-direction: column; min-height: 0; min-width: 0; background: var(--panel); border-radius: 12px; }
@@ -81,7 +81,6 @@ footer { padding-block: 20px 28px; font-size: var(--s1); color: var(--ink-2); }
 .msg.ours { margin-inline-start: 24px; }
 .msg.ours .bubble { background: #E4ECFB; border-end-end-radius: 4px; }
 .english, .inenglish { color: var(--ink-2); font-size: var(--s1); border-top: 1px solid var(--line); margin-top: 8px; padding-top: 6px; }
-.options { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
 .composer { border-top: 1px solid var(--line); padding: 10px 14px; }
 .composer label { display: block; font-size: var(--s1); margin-bottom: 4px; }
 textarea { display: block; flex: 1; min-width: 0; border: 1px solid var(--ink-2); border-radius: 8px; padding: 8px 10px; resize: vertical; max-height: 160px; }
@@ -143,12 +142,14 @@ dd { margin: 0; overflow-wrap: anywhere; }
 @media (max-width: 900px) {
   body { padding: 0 12px; }
   .top { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "brand views" "cases cases" "demo demo"; gap: 8px; }
+  .wide-only { display: none; }
   .switcher button { padding: 6px 10px; }
   .switcher select { flex: 1; }
   .client-view { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: "head" "stage" "chat" "trade"; height: auto; min-height: 0; gap: 10px; }
   .stage .stagebox { flex: none; overflow: visible; }
   .stagebox { padding: 12px; }
-  .stagebox.asking { min-height: 0; }
+  .stage .stagebox.asking { min-height: 0; padding-block: 20px; }
+  .head { gap: 6px 16px; }
   .preview { flex-basis: 100%; }
   .thread { flex: none; overflow: visible; }
   .sheet { padding: 14px 12px; }

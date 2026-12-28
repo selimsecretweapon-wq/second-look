@@ -1,6 +1,6 @@
 // Client view. The stage shows the latest turn of the conversation.
 import { createReplay } from './replay.js';
-import { $, el, getJson, startSwitcher, verdictPill, isEnglish, theirs, when, side, duration, outcomeWords, tradeLine } from './common.js';
+import { $, el, getJson, startSwitcher, verdictPill, isEnglish, theirs, when, side, duration, outcomeWords, clientTradeLine, gap } from './common.js';
 
 const stacks = new Map();   // case id -> turns, the first one is the saved sample
 const accounts = new Map(); // client id -> account
@@ -16,13 +16,13 @@ function optionParts(trade, client, now) {
   return [
     el('strong', {}, `${when(trade.start_time, client.time_zone, now)} your time`),
     el('span', {}, `${side(trade)} on ${trade.symbol_name}, ${trade.stake} ${trade.currency}`),
-    el('span', { class: 'quiet' }, outcomeWords(trade)),
+    el('span', { class: 'quiet' }, `${outcomeWords(trade)}. In ${trade.recorded.entry_price}, out ${trade.recorded.exit_price}`),
   ];
 }
 
-function optionButtons(result, className) {
+function optionButtons(result) {
   return result.question.options.map(({ contract_id, trade }) => {
-    const button = el('button', { type: 'button', class: className }, optionParts(trade, result.client, result.received_at));
+    const button = el('button', { type: 'button', class: 'preview' }, optionParts(trade, result.client, result.received_at));
     button.addEventListener('click', () => pick(result, contract_id, trade));
     return button;
   });
@@ -48,8 +48,24 @@ function ourBubble(result) {
     el('div', { class: 'bubble' },
       el('p', theirs(c), reply.client),
       !isEnglish(c.lang) && reply.en ? el('p', { class: 'english', lang: 'en', dir: 'ltr' }, reply.en) : null),
-    question && result.question.options.length ? el('div', { class: 'options' }, optionButtons(result, 'option')) : null,
+    question && result.question.options.length ? el('p', { class: 'quiet' }, 'Pick one, or answer in your own words.') : null,
     question && !result.question.options.length ? el('p', { class: 'quiet' }, 'Answer in the box below, in your own words.') : null);
+}
+
+/* What the prices did, and what happens to the money, in one line each. */
+function plainFacts(result) {
+  const { replay: r, trade, verdict } = result;
+  const facts = [];
+  if (r?.what_if && result.scene === 'delay') {
+    facts.push(`Opened when you say you pressed, it would have ${r.what_if.outcome}. It opened ${r.what_if.delay_seconds} s later and ${r.outcome}.`);
+  } else if (r?.entry && r?.exit) {
+    facts.push(`${side(trade)}: in at ${r.entry.p}, out at ${r.exit.p}, ${gap(r.entry.p, r.exit.p)}, so it ${r.outcome}.`);
+  }
+  const next = verdict.code === 'client_right' ? [`${verdict.amount_due} is due to you.`, ' Next, staff correct the record with this evidence.']
+    : verdict.code === 'trade_correct' ? ['Nothing is due.', ' Did we miss something? Write again and we look again.']
+      : result.scene === 'delay' ? ['This needs a person.', ` Only the order log of ${trade.contract_id} shows when you pressed. Staff can open it.`]
+        : ['This needs a person.', ' Staff get your words and everything found here.'];
+  return [facts.length ? el('p', {}, facts) : null, el('p', {}, el('strong', {}, next[0]), next[1])];
 }
 
 function turnNode(turn, index) {
@@ -97,7 +113,8 @@ function renderStage() {
     el('div', { class: 'headline' },
       el('h2', { lang: 'en' }, result.headline.en),
       !isEnglish(c.lang) && result.headline.client ? el('p', theirs(c), result.headline.client) : null),
-    verdictPill(result.verdict),
+    verdictPill(result.verdict.code === 'client_right' ? { ...result.verdict, label: 'You are right' } : result.verdict),
+    el('div', { class: 'facts' }, plainFacts(result)),
   ]));
 
   if (question) {
@@ -105,10 +122,10 @@ function renderStage() {
     const options = result.question.options.slice(0, 4);
     stage.append(el('h2', {}, 'Which trade do you mean?'),
       options.length
-        ? el('div', { class: 'previews' }, optionButtons({ ...result, question: { ...result.question, options } }, 'preview'))
+        ? el('div', { class: 'previews' }, optionButtons({ ...result, question: { ...result.question, options } }))
         : el('p', { class: 'quiet' }, 'Tell us a little more in the box, such as the day, the time or the amount.'));
   } else if (result.replay?.ticks?.length) {
-    replay = createReplay(stage, result, { autoplay: true });
+    replay = createReplay(stage, result, { autoplay: true, timeZone: result.client.time_zone });
   } else {
     stage.classList.add('asking');
     stage.append(el('p', {}, `There is no replay for this one. ${result.verdict.reason}`));
@@ -118,7 +135,7 @@ function renderStage() {
   const extra = turns().length > 1;
   if (extra) sessionStorage.setItem('second-look-turn', JSON.stringify({ caseId, result }));
   $('tradeline').replaceChildren(
-    ...(trade ? [el('span', {}, tradeLine(trade, result.received_at))] : []),
+    ...(trade ? [el('span', {}, clientTradeLine(trade, result.client, result.received_at))] : []),
     el('a', { href: `staff.html?case=${caseId}${extra ? '&turn=1' : ''}` }, 'See the evidence'));
   $('reset').hidden = !extra;
 }

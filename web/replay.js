@@ -5,14 +5,14 @@
 const FONT = 'Rubik, system-ui, sans-serif';
 
 // Playback in seconds: fast through the middle, slow into the line, freeze, then the twist.
-const FAST = 2.4, SLOW = 1.9, FREEZE = 0.5, TWIST = 1.5;
+const FAST = 1.6, SLOW = 1.3, FREEZE = 0.4, TWIST = 1.2; // the whole story in 4.5 seconds
 const STAMP_AT = FAST + SLOW, TWIST_AT = STAMP_AT + FREEZE, TOTAL = TWIST_AT + TWIST;
 
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const lerp = (a, b, k) => a + (b - a) * k;
 const ease = (k) => { const x = clamp(k, 0, 1); return x * x * (3 - 2 * x); };
 const pad2 = (n) => String(n).padStart(2, '0');
-const gmt = (t) => {
+const hms = (t) => {
   const d = new Date(Math.floor(t) * 1000);
   return `${pad2(d.getUTCHours())}:${pad2(d.getUTCMinutes())}:${pad2(d.getUTCSeconds())}`;
 };
@@ -144,7 +144,17 @@ function placer(width, height) {
   return { add, line, place };
 }
 
-export function createReplay(host, result, { autoplay = true } = {}) {
+/* Seconds a time zone is ahead of GMT at a moment. */
+function ahead(timeZone, t) {
+  try {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone, year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric', hourCycle: 'h23' })
+      .formatToParts(new Date(t * 1000)).map((x) => [x.type, Number(x.value)]));
+    return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second) / 1000 - t;
+  } catch { return null; }
+}
+
+/* With a timeZone every time on the picture is the client's own clock, otherwise GMT. */
+export function createReplay(host, result, { autoplay = true, timeZone = null } = {}) {
   const replay = result && result.replay;
   if (!replay || !replay.ticks || !replay.entry || !replay.exit) return { play() {}, pause() {}, destroy() {} };
 
@@ -154,6 +164,10 @@ export function createReplay(host, result, { autoplay = true } = {}) {
   const end = replay.end_time;
   const start = replay.start_time || trade.start_time || entry.t - 1;
   const duration = end - start;
+  const shiftBy = timeZone ? ahead(timeZone, start) : null;
+  const local = (t) => t + (shiftBy || 0);
+  const gmt = (t) => hms(local(t));
+  const ZONE = shiftBy === null ? 'GMT' : 'your time';
   const fall = (replay.contract_type || trade.contract_type) === 'PUT';
   const winning = (p, from) => (fall ? +p < +from : +p > +from);
   const outcome = replay.outcome || (winning(exit.p, entry.p) ? 'won' : 'lost');
@@ -211,7 +225,7 @@ export function createReplay(host, result, { autoplay = true } = {}) {
   let playing = false, raf = 0, stamp = 0, visible = false, started = false, hover = null;
 
   function sentence() {
-    const out = `${fall ? 'Fall' : 'Rise'} trade. It started at ${entry.p} and ended at ${exit.p} at ${gmt(end)} GMT, so it ${outcome}.`;
+    const out = `${fall ? 'Fall' : 'Rise'} trade. It started at ${entry.p} and ended at ${exit.p} at ${gmt(end)} ${ZONE}, so it ${outcome}.`;
     if (lateExit) return `${out} The record used ${rec.exit.p} from ${gmt(rec.exit.t)}, which is ${exitGap().text}, and says ${rec.status}.`;
     if (lateEntry) return `${out} The record started from ${rec.entry.p}, a later price, and says ${rec.status}.`;
     if (scene === 'wrong_status') return `${out} The record says ${rec.status}.`;
@@ -349,9 +363,7 @@ export function createReplay(host, result, { autoplay = true } = {}) {
     if (lateEntry) P.add(lane.x(rec.entry.t) - 11, lane.y(+rec.entry.p) - 11, 22, 22, 300);
     if (what) {
       P.add(lane.x(what.start_time) - 4, 0, 8, plot, 40);
-      P.add(lane.x(what.end_time) - 4, 0, 8, plot, 40);
-      P.line(lane.x(what.entry.t), lane.y(+what.entry.p), lane.x(what.end_time), lane.y(+what.entry.p), 8);
-      P.add(lane.x(what.end_time) - 12, lane.y(+what.exit.p) - 12, 24, 24, 300);
+      P.add(lane.x(start) - 3, 0, 6, plot, 40);
     }
     if (quoted) P.add(lane.x(quoted.t) - 14, lane.y(+quoted.p) - 14, 28, 28, 300);
     P.add(lane.x(entry.t) - 8, lane.y(+entry.p) - 8, 16, 16, 300);
@@ -373,7 +385,7 @@ export function createReplay(host, result, { autoplay = true } = {}) {
       };
     }
 
-    out.labels.end = label(P, [`End ${gmt(end)} GMT`], fx, away < 0 ? plot - 16 : 16, C.ink, { size, weight: 600, bounds: away < 0 ? [0, plot - 46, W, plot] : [0, 0, W, 46] });
+    out.labels.end = label(P, [`End ${gmt(end)} ${ZONE}`], fx, away < 0 ? plot - 16 : 16, C.ink, { size, weight: 600, bounds: away < 0 ? [0, plot - 46, W, plot] : [0, 0, W, 46] });
     out.labels.entry = label(P, [`In ${entry.p}`], lane.x(entry.t) + (narrow ? 36 : 56), zeroY + (winning(exit.p, entry.p) === fall ? -18 : 18), C.ink, {
       size, weight: 600, bounds: [0, zeroY - 46, Math.max(130, lane.x(entry.t) + 140), zeroY + 46],
     });
@@ -403,15 +415,12 @@ export function createReplay(host, result, { autoplay = true } = {}) {
       out.labels.tie = label(P, wrap('Same price. A tie does not win.', narrow), fx - (narrow ? 90 : 160), zeroY + (zone[1] > zeroY ? 1 : -1) * 34, C.ink, { size: size + 2, weight: 700 });
     }
     if (what) {
-      const beside = (text, t, y, colour) => {
+      const beside = (lines, t, y, colour) => {
         const x = lane.x(t) + 4;
-        return label(P, [text], x + 40, y, colour, { size, weight: 700, bounds: [x, 0, x + measure(text, size, 700) + 16, plot] });
+        return label(P, lines, x + 60, y, colour, { size, weight: 700, bounds: [x, 0, x + Math.max(...lines.map((l) => measure(l, size, 700))) + 16, plot] });
       };
-      out.labels.pressed = beside('You pressed', what.start_time, away < 0 ? plot - 20 : 20, C.client);
-      out.labels.opened = beside(`Opened ${what.delay_seconds} s later`, start, away < 0 ? plot - 48 : 48, C.ink);
-      const wy = lane.y(+what.exit.p), up = what.outcome === 'won' ? !fall : fall;
-      out.stamps.ghost = stampBox(P, `Would have ${what.outcome === 'won' ? 'WON' : 'LOST'}?`, null,
-        lane.x(what.end_time) - (narrow ? 80 : 110), wy + (up ? -54 : 54), C.client, { big, kind: 'ghost' });
+      out.labels.pressed = beside(['You say you pressed here'], what.start_time, away < 0 ? plot - 22 : 22, C.client);
+      out.labels.opened = beside([`It opened ${what.delay_seconds} s later`], start, away < 0 ? plot - 58 : 58, C.ink);
     }
     if (quoted) {
       const up = lane.y(+quoted.p) < zeroY;
@@ -486,7 +495,7 @@ export function createReplay(host, result, { autoplay = true } = {}) {
     const realAbove = (outcome === 'won') === winTop;
     out.stamps.real = stampBox(P, WORD, `Out ${exit.p}`, fx + (narrow ? 52 : 90), top.y(+exit.p) + (realAbove ? -44 : 44), outcome === 'won' ? C.win : C.lose, { bounds: zoneOf(top, realAbove), big });
     const rose = other.word === 'Rose';
-    out.stamps.other = stampBox(P, other.word, null, fx + (narrow ? 52 : 90), bottom.y(+other.exit.p) + (rose ? -36 : 36), C.client, { bounds: [0, bottom.top, W, bottom.top + plot], big, kind: 'ghost' });
+    out.stamps.other = stampBox(P, `This one ${other.word === 'Rose' ? 'rose' : other.word === 'Fell' ? 'fell' : 'stayed level'}`, null, fx + (narrow ? 52 : 90), bottom.y(+other.exit.p) + (rose ? -36 : 36), C.client, { bounds: [0, bottom.top, W, bottom.top + plot], big, kind: 'ghost' });
     out.labels.entry = label(P, [`In ${entry.p}`], top.x(entry.t) + (narrow ? 36 : 56), zeroY + (realAbove ? 18 : -18), C.ink, { size, weight: 600, bounds: [0, top.top, W, top.top + plot] });
     out.quoteLabels = quotes.map((q) => {
       const up = bottom.y(+q.p) < bottom.y(+other.entry.p);
@@ -494,8 +503,8 @@ export function createReplay(host, result, { autoplay = true } = {}) {
     });
     const where = scene === 'wrong_hour' ? `${side.apart} ${side.when}` : side.symbol_name;
     out.titles = [
-      { y: 0, text: 'Your trade', sub: scene === 'wrong_hour' ? `${gmt(start)} GMT` : `${trade.symbol_name || ''}`, clock: start, colour: C.ink },
-      { y: plot + head + gapY, text: `What you were looking at, ${where}`, sub: scene === 'wrong_hour' ? `${gmt(side.start)} GMT` : '', clock: side.start, colour: C.client },
+      { y: 0, text: 'Your trade', sub: scene === 'wrong_hour' ? `${gmt(start)} ${ZONE}` : `${trade.symbol_name || ''}`, clock: start, colour: C.ink },
+      { y: plot + head + gapY, text: `What you were looking at, ${where}`, sub: scene === 'wrong_hour' ? `${gmt(side.start)} ${ZONE}` : '', clock: side.start, colour: C.client },
     ];
     out.times = [];
     return out;
@@ -694,24 +703,9 @@ export function createReplay(host, result, { autoplay = true } = {}) {
     }
 
     if (what) {
-      const wx = lane.x(what.start_time), wend = lane.x(what.end_time);
+      const wx = lane.x(what.start_time);
       if (T >= what.start_time) segment(wx, 0, wx, lane.height, C.client, 3);
       if (T >= start) segment(lane.x(start), 0, lane.x(start), lane.height, C.ink, 1.5);
-      if (T >= what.entry.t) {
-        const wy = lane.y(+what.entry.p);
-        segment(lane.x(what.entry.t), wy, lane.x(Math.min(T, what.end_time)), wy, C.client, 2.5, [7, 5]);
-        circle(lane.x(what.entry.t), wy, 4.5, C.client, C.panel, 2);
-      }
-      if (T >= what.end_time) segment(wend, 0, wend, lane.height, C.client, 2, [3, 4]);
-      if (T >= what.start_time) {
-        const at = Math.min(T, what.end_time);
-        const k = T >= what.end_time ? what.exit : lastAt(ticks, at);
-        if (k) {
-          const gy = lane.y(+k.p);
-          if (T >= what.end_time) circle(lane.x(at), gy, 8, C.client, C.panel, 2);
-          else circle(lane.x(at), gy, 15, null, C.client, 3);
-        }
-      }
     }
 
     ball(b);
@@ -795,7 +789,7 @@ export function createReplay(host, result, { autoplay = true } = {}) {
   }
 
   function clockFace(x, y, t, colour) {
-    const d = new Date(t * 1000);
+    const d = new Date(local(t) * 1000);
     const h = (d.getUTCHours() % 12) + d.getUTCMinutes() / 60, m = d.getUTCMinutes();
     circle(x, y, 15, C.panel, colour, 2.5);
     const hand = (turn, len, width) => {
@@ -908,7 +902,7 @@ export function createReplay(host, result, { autoplay = true } = {}) {
   canvas.addEventListener('pointerleave', () => { hover = null; if (!playing) draw(); });
 
   /* Width comes from the host. On a wide screen a host that is stretched taller than
-     the default (a grid or flex column) is filled, up to 560px. */
+     the default (a grid or flex column) is filled, up to 760px. */
   function resize() {
     const w = Math.round(root.clientWidth);
     if (!w) return;
@@ -921,7 +915,7 @@ export function createReplay(host, result, { autoplay = true } = {}) {
       const box = getComputedStyle(host);
       const room = host.clientHeight - parseFloat(box.paddingTop) - parseFloat(box.paddingBottom);
       const rest = root.getBoundingClientRect().bottom - host.getBoundingClientRect().top - parseFloat(box.paddingTop) - base;
-      h = clamp(Math.floor(room - rest), base, 560);
+      h = clamp(Math.floor(room - rest), base, 760);
     }
     canvas.style.height = `${h}px`;
     const r = window.devicePixelRatio || 1;

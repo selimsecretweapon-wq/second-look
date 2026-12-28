@@ -20,7 +20,7 @@
     <a data-page="index.html" href="index.html" aria-current="page">Client view</a>
     <a data-page="staff.html" href="staff.html">Staff view</a>
   </nav>
-  <p class="demo">Demo. Clients and trades are invented, the prices are real.</p>
+  <p class="demo"><span class="wide-only">Finds the trade a client complains about and replays it on real published prices. </span>Demo: clients, trades and errors are invented. <a href="staff.html#all">Scores for all 25 cases</a></p>
 </header>
 
 <p id="status" class="status" role="status">Loading the cases.</p>
@@ -35,7 +35,7 @@
     <form id="composer" class="composer">
       <label for="say" id="say-label">Write in any language</label>
       <div class="send-row">
-        <textarea id="say" rows="2" maxlength="1500" dir="auto" required></textarea>
+        <textarea id="say" rows="1" maxlength="1500" dir="auto" required></textarea>
         <button type="submit" class="primary" id="send">Send</button>
       </div>
       <button type="button" class="plain" id="reset" hidden>Back to the sample</button>

@@ -64,8 +64,9 @@ function said(result) {
       el('td', {}, el('p', { class: 'quote', ...theirs(c) }, point.quote), !isEnglish(c.lang) ? el('p', { class: 'quiet' }, point.meaning_en) : null),
       el('td', {}, el('p', { class: `stance ${key}` }, icon(STANCES[key].path), STANCES[key].label), el('p', {}, match?.why)),
       el('td', {},
-        fresh.map((e) => el('p', { class: 'finding' }, el('strong', {}, `${e.title}. `), e.finding)),
-        seen.length ? el('p', { class: 'finding' }, `See above: ${seen.map((e) => e.title).join(', ')}`) : null));
+        fresh.length ? el('details', {}, el('summary', {}, fresh.map((e) => e.title).join(', ')),
+          fresh.map((e) => el('p', { class: 'finding' }, el('strong', {}, `${e.title}. `), e.finding))) : null,
+        seen.length ? el('p', { class: 'finding quiet' }, `See above: ${seen.map((e) => e.title).join(', ')}`) : null));
   });
   return section('What the client said', table(['Their words', 'Stance and why', 'Evidence'], rows, 'stack said'));
 }
@@ -121,18 +122,17 @@ async function show(result, notice) {
         result.question.options.length
           ? el('ul', {}, result.question.options.map(({ contract_id, trade }) => el('li', {}, `${contract_id}: ${tradeLine(trade, result.received_at)}. ${outcomeWords(trade)}`)))
           : null]
-      : [el('h2', {}, result.headline.en), verdictPill(result.verdict),
-        el('p', {}, result.verdict.reason),
-        el('p', { class: 'due' }, result.verdict.amount_due ? `Amount due to the client: ${result.verdict.amount_due}` : 'Nothing due to the client.')]);
+      : [el('h2', {}, result.verdict.amount_due ? `${result.verdict.amount_due} due to the client` : 'Nothing due to the client'), verdictPill(result.verdict),
+        el('p', {}, result.verdict.reason)]);
 
   const host = el('div', { class: 'stagebox' });
   const hasReplay = !question && result.replay?.ticks?.length;
   $('view').replaceChildren(...[
     top,
-    found(result, account),
     question ? null : recordAgainstReplay(result),
-    said(result),
     hasReplay ? section('Replay', host) : null,
+    said(result),
+    found(result, account),
     question ? null : ruleNote(result),
     everyPrice(result),
     rawFacts(result),
@@ -171,7 +171,7 @@ async function scores() {
     return;
   }
   const { open, exam } = score.totals;
-  const sentence = (t) => `AI: ${t.ai} of ${t.cases}. Keyword rules: ${t.keywords} of ${t.cases}.`;
+  const sentence = (t) => `AI ${t.ai} of ${t.cases}, keyword rules ${t.keywords} of ${t.cases}.`;
   const block = (set, heading) => {
     const rows = score.cases.filter((k) => k.set === set).map((k) => {
       const cell = (label, ...content) => el('td', { 'data-label': label }, content);
@@ -183,10 +183,12 @@ async function scores() {
     return rows.length ? [el('h3', {}, heading), table(['Case', 'Language', 'Kind', 'Expected', 'AI', 'Keyword rules'], rows, 'stack scores')] : [];
   };
   box.replaceChildren(...[title,
-    el('p', { class: 'total' }, sentence(open)),
-    exam ? el('p', { class: 'total' }, `Hidden exam, ${exam.cases} cases written by a separate AI and opened once. ${sentence(exam)}`)
+    exam ? el('p', { class: 'total' }, `Hidden exam: ${sentence(exam)}`) : null,
+    el('p', { class: 'total' }, `Used while building: ${sentence(open)}`),
+    exam ? el('p', {}, 'The hidden cases were written by a separate AI and run once, after the code was frozen. The two columns are close because code does the price and time maths and gives the verdict in both. The AI reads rough words in any language and writes the answer.')
       : el('p', {}, 'The hidden exam has not been run yet.'),
-    block('open', 'Cases written while building'), block('exam', 'Hidden exam')].flat());
+    block('exam', 'Hidden exam'), block('open', 'Cases used while building')].flat().filter(Boolean));
+  if (location.hash === '#all') box.scrollIntoView();
   markRow($('view').dataset.case);
 }
 

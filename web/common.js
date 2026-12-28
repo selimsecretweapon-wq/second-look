@@ -79,6 +79,20 @@ export function outcomeWords(trade) {
 export const tradeLine = (trade, now) =>
   `${side(trade)} on ${trade.symbol_name}, ${duration(trade.duration_seconds)}, ${trade.stake} ${trade.currency}, ${when(trade.start_time, 'UTC', now)} GMT`;
 
+/* The same, on the client's own clock, with GMT next to it. */
+export const clientTradeLine = (trade, client, now) =>
+  `${side(trade)} on ${trade.symbol_name}, ${duration(trade.duration_seconds)}, ${trade.stake} ${trade.currency}, ${when(trade.start_time, client.time_zone, now)} your time (${when(trade.start_time).split(', ')[1]} GMT)`;
+
+/* "0.04 lower", in exact decimal steps. */
+export function gap(from, to) {
+  const places = Math.max(...[from, to].map((p) => (String(p).split('.')[1] || '').length));
+  const steps = (p) => { const [a, b = ''] = String(p).split('.'); return BigInt(a + b.padEnd(places, '0')); };
+  const d = steps(to) - steps(from);
+  if (d === 0n) return 'the same price';
+  const digits = String(d < 0n ? -d : d).padStart(places + 1, '0');
+  return `${places ? `${digits.slice(0, -places)}.${digits.slice(-places)}` : digits} ${d > 0n ? 'higher' : 'lower'}`;
+}
+
 export const caseNo = (id) => {
   const [set, n] = String(id).split('-');
   return set === 'exam' ? `Hidden exam case ${Number(n)}` : `Case ${Number(n)}`;

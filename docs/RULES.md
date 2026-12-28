@@ -22,12 +22,13 @@ and links. It never changes a verdict.
 
 - No login: `wss://api.derivws.com/trading/v1/options/ws/public`, `ticks_history`.
 - History goes back 365 days. **Ask for anything older and it returns today's prices with no error.**
-  Every response is checked against the window that was asked for.
+  A trade older than that is refused before any price is asked for, and every response is also checked against
+  the window that was asked for.
 - A window that crosses the 365-day limit is cut at the limit, also with no error. A trade is only settled
   when there is a price at or before its start and one after its end.
 - At most 2,000 ticks per call, and when there are more it keeps the latest ones.
 
-## Not covered in this pilot
+## Not covered
 
 Tick-length contracts, "Allow equals", forward starts, early sell-back, contracts of a day or more, and
 every type other than Rise/Fall. These come back as **can't be proven**, never as a guess.

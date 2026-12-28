@@ -1,78 +1,90 @@
 # Second Look
 
-A trader complains about a trade in messy words, in any language. Second Look turns that into exact
-points, replays the trade on Deriv's published prices, and matches the evidence to each thing they said.
+**A trader says "you cheated me". Second Look finds the trade, replays it on Deriv's real published prices,
+and shows both sides what happened.**
 
-The answer is one of three: **client right**, **trade correct**, or **can't be proven**. The client gets a
-few plain sentences in their own language and a replay they can press play on.
+"It was above my entry when the timer hit zero!!" To answer that, support has to find the trade, sort out time zones
+and compare ticks, and the client gets a paragraph they may not believe. Here the client gets a replay that makes sense
+in about five seconds and a short answer in their own language. Staff get the evidence, point by point.
 
-![The replay page](docs/screenshot.png)
+![A trade that won, but the record used a price from one second too late](docs/screenshot.png)
 
-## Open it
+## Run it
 
-You need Node 22.13 or newer. Nothing to install.
+Node 22.13 or newer. Nothing to install, no key, no account, no internet.
 
 ```
-npm start        # the replay page, with the three saved cases. No AI and no internet needed.
-npm run demo     # runs all three complaints from start to finish and scores them. About 20 seconds.
-npm test         # price and time maths, settlement, verdict rules
+npm run demo     # all 25 cases from saved AI answers, scored, in a few seconds
+npm start        # the client page and the staff page
 ```
 
-`npm run demo` and the "Try it in your own words" box need [Claude Code](https://claude.com/claude-code), signed in.
+## Results
 
-## The three cases
-
-The trades are invented. The prices are real Deriv ticks from December 2026.
-
-| | The client says | What the replay finds |
+| | AI | Keyword rules |
 |---|---|---|
-| A, Russian | "The chart shows it went up and you say I lost" | **Trade correct.** The prices they quote are real, but from three hours before the trade. Their chart was on UTC+3, the trade record on GMT. |
-| B, English | "It was above my entry when the timer hit zero" | **Client right.** The record used a price from one second after the end. |
-| C, Arabic | "The app froze and my trade opened late" | **Can't be proven.** An earlier start would have won, so it matters, but published prices don't show when a button was pressed. |
+| 15 open cases, used while building | 15 | 15 |
+| **10 hidden cases**, opened once after the code froze | **10** | **9** |
 
-## Who does what
+Right means the right trade out of about 30, the right verdict and the right amount, or a question when two
+trades fit. Nothing was changed after the hidden run.
 
-| Step | Done by |
+**What this says about the AI, honestly:** on the score, not much. Most of a verdict is price and time maths, which is
+code in both columns, and the author of the keyword rules had seen the open complaints. The rules also only cover
+the phrasings someone listed. On six rougher complaints, tried before the freeze and not part of the score, the AI got
+six and the rules three ([details](docs/EXAM.md)). And rules cannot write the answer.
+
+The languages are English, Russian, Arabic, Hindi, Spanish, Vietnamese, French and Portuguese.
+
+## How it works
+
+| Step | Who |
 |---|---|
-| Read the complaint into exact points, each tied to the client's own words | AI |
-| Fetch prices, find entry and exit, settle, find the client's timezone, replay "what if it had opened on time" | Code |
-| Match evidence to each point | AI |
-| Decide the verdict | Code. The AI can only push it towards "can't be proven". |
-| Write the answer in the client's language | AI, without numbers |
+| Turn messy words into exact points and clues, each tied to a quote | AI |
+| Find the trade in the history, or ask one short question | AI, and code checks that no other trade fits as well |
+| Fetch prices, settle, test 40 time zones and 9 other indexes against the prices they quote | Code |
+| Match the evidence to each point | AI |
+| **Decide: client right, trade correct, or can't be proven** | **Code** |
+| Write the answer in the client's language | AI, with blanks where code fills in every number |
 
-**The AI cannot make up a number.** It writes `{{entry_price}}`, and code fills in the value. An answer with
-a typed digit is rejected. A quote that isn't in the complaint word for word is rejected. If the AI fails the
-check twice, the client gets the plain verdict sentence instead.
+- **The AI cannot make up a price.** A typed digit, or a quote that isn't in the complaint, is rejected.
+- **The pipeline cannot read the answer key.** Node's permission sandbox blocks it, and each run proves that first.
+- **Saved runs are real runs.** Only the AI's answers and the prices are read from disk (`saved/`). All other code runs.
+- **Prices are never older than 365 days.** Asked for more, Deriv's feed returns today's prices without an error, so
+  Second Look refuses instead.
 
-**The timezone is found, not guessed.** Code takes the prices the client quoted and looks for them at that
-clock time in 40 timezones. It only counts when every quoted price fits and exactly one timezone does.
+The rules it applies, with quotes and links, are in [docs/RULES.md](docs/RULES.md).
 
-**The answer key is out of reach.** It was written by hand and committed before the pipeline existed (see
-`git log`). The demo runs the pipeline in Node's permission sandbox without access to `answer-key/`. It tries
-to open the key first and stops if it can. The `claude` program itself runs outside that sandbox, with every
-tool switched off and in an empty working folder.
+## Limits
 
-## What it does not do
+- It checks published prices and published rules. It does not judge whether the price feed is fair, and it never accuses anyone.
+- Clients, trades and errors are invented. No real complaint has been through it yet.
+- 25 cases is a small test, and both the cases and the system were written by AI models from the same family.
+- Rise/Fall with a time length only. No early sale, tick trades or "Allow equals".
+- When a client says they pressed earlier, only Deriv's order log can prove it. Second Look says so and stops there.
 
-- It checks published prices and published rules. It does not judge whether the price feed is fair.
-- It never accuses anyone. When the record and the rules differ, it says so and asks for a review.
-- Rise/Fall with a time length only. Tick-length trades, "Allow equals" and early sell-back are not covered.
-- It starts from a trade record it is given. It does not log in to an account or look trades up.
+## Your own complaint
 
-Deriv describes the entry price in two slightly different ways. Second Look settles under both, and if they
-give different winners it says "can't be proven". The sources are in [docs/RULES.md](docs/RULES.md).
+Write one in the box on the client page. This needs [Claude Code](https://claude.com/claude-code), signed in, and about 20 seconds.
+`npm run live` asks the AI all 25 cases again.
 
-## Swapping in an API key
+An Anthropic API key can replace Claude Code. The path is written, with a hard spending limit, but **has never been run
+against the real API**:
 
-All AI calls go through `ask()` in [src/ai.mjs](src/ai.mjs), which runs `claude -p`. Replace the body of that
-one function to use an API. There are no keys in this repo.
+```
+npm install @anthropic-ai/sdk
+SECOND_LOOK_AI=api SECOND_LOOK_MAX_USD=2 npm start     # reads ANTHROPIC_API_KEY from your environment
+```
+
+## Which AI did what
+
+- **Claude Sonnet** is the AI inside the product, called through Claude Code.
+- **Claude Opus** (in Claude Code) designed it, wrote the pipeline, the verdict rules, the 15 open cases and their key.
+- **Claude Sonnet** subagents wrote the replay, the pages, the account builder and the keyword rules. A separate one
+  wrote the hidden exam without seeing the code. Two more played an annoyed trader and a tired CTO, and the pages were
+  changed after what they said.
+- **Selim** set the goal, the rules and the limits.
 
 ## Credits
 
-- Prices: Deriv's public WebSocket API. Not made by or for Deriv.
-- Typeface: [Rubik](https://github.com/googlefonts/rubik), SIL Open Font License 1.1 (`web/fonts/OFL.txt`).
-- No other third-party code. GitHub was searched for an existing trade-dispute replay and none turned up.
-  [Lightweight Charts](https://github.com/tradingview/lightweight-charts) (Apache-2.0) was considered, but the
-  slow-motion finish line needed its own drawing.
-
-MIT licence.
+Prices and rules from [Deriv](https://deriv.com)'s public API and pages. Not made by or for Deriv. Typeface
+[Rubik](https://github.com/googlefonts/rubik) (SIL Open Font License, `web/fonts/OFL.txt`). No other third-party code. MIT licence.
