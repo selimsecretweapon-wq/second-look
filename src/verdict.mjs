@@ -37,6 +37,6 @@ export function decide({ points, trade, found, matches = [] }) {
   if (stuck.length) return say('cant_be_proven', 'The result matches the published prices, but part of what the client says has no evidence either way.');
 
   return say('trade_correct', replay.client_window
-    ? `The result matches the published prices and rules. The prices the client quotes are real, but from ${facts.apart} ${replay.client_window.start < trade.start_time ? 'earlier' : 'later'}.`
+    ? `The result matches the published prices and rules. The prices the client quotes are real, but from ${replay.client_window.apart} ${replay.client_window.start < trade.start_time ? 'earlier' : 'later'}.`
     : 'The result matches the published prices and rules.');
 }

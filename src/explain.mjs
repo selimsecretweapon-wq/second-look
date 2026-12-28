@@ -9,7 +9,7 @@ const MATCH = `You match evidence to what a trader said. Code has already replay
 Stances:
 - supported: the evidence shows what they said is true.
 - contradicted: the evidence shows it is not so.
-- explained: what they saw was real, and the evidence shows why it does not change this trade (for example they were looking at another time).
+- explained: what they saw was real, and the evidence shows why it does not change this trade (for example they were looking at another time), or it says what would have happened under a condition nobody can confirm.
 - not_covered: no evidence can confirm or deny it. Use this when they describe something published prices do not show, even if related evidence exists; still list that evidence.
 - out_of_scope: it is about whether the feed or the company is fair.
 
@@ -54,7 +54,9 @@ const WRITE = `You write the short answer a trader gets after their complaint ab
 
 Voice: a calm person who looked properly. Plain words, short sentences, no jargon, no legal tone, no flattery, no exclamation marks. Do not scold them for being angry or mistaken.
 
-Shape, 3 to 5 sentences:
+Length: at most 4 short sentences and about 55 words. Leave out anything the client does not need. Give no more than four prices and two times.
+
+Shape:
 1. The outcome in the first sentence.
 2. The one or two facts that show it. If they saw something real, say so and say where the difference comes from.
 3. What happens next. client_right: the trade should be reviewed and corrected, and name the amount due. cant_be_proven: say plainly what could not be proven and what would prove it (the order log for the contract). trade_correct: nothing more is needed.

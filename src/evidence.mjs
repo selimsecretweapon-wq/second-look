@@ -139,13 +139,13 @@ export async function gather(points, trade) {
       } else {
         const ws = first + (start % 60), away = Math.abs(start - ws);
         facts.hours_apart = String(+(away / 3600).toFixed(2));
-        facts.apart = plural(+facts.hours_apart, 'hour');
+        const apart = plural(+facts.hours_apart, 'hour');
         facts.looked_from = `${hms(ws)} GMT`;
         const win = await getTicks({ symbol: trade.symbol, start: ws - PAD, end: ws + dur + PAD });
         const there = settle({ ticks: win.ticks, start_time: ws, duration_seconds: dur, contract_type: trade.contract_type });
-        replay.client_window = { offset_label: tz, offset_hours: h.offset, start: ws, end: ws + dur, ticks: win.ticks, quoted: h.quoted };
+        replay.client_window = { offset_label: tz, offset_hours: h.offset, start: ws, end: ws + dur, ticks: win.ticks, quoted: h.quoted, apart };
         add('client_clock', 'Two different clocks',
-          `The quoted prices (${list}) are real, but only on a clock set to ${tz}. Out of ${tried} timezones tried, no other fits both. That is ${hm(ws)} GMT, ${facts.apart} ${ws < start ? 'before' : 'after'} this trade, which started at ${hm(start)} GMT. In that earlier stretch the price went from ${there.entry.p} to ${there.exit.p}.`.replace('earlier', ws < start ? 'earlier' : 'later'));
+          `The quoted prices (${list}) are real, but only on a clock set to ${tz}. Out of ${tried} timezones tried, no other fits both. That is ${hm(ws)} GMT, ${apart} ${ws < start ? 'before' : 'after'} this trade, which started at ${hm(start)} GMT. In that earlier stretch the price went from ${there.entry.p} to ${there.exit.p}.`.replace('earlier', ws < start ? 'earlier' : 'later'));
       }
     } else if (hits.length === 0) {
       add('client_clock', 'The quoted prices', `The quoted prices (${list}) were not published at those times in any of the ${tried} timezones tried.`);

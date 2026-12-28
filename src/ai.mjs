@@ -5,7 +5,11 @@ import { tmpdir } from 'node:os';
 
 export const MODEL = process.env.SECOND_LOOK_MODEL || 'sonnet';
 
-export class AiError extends Error {}
+export class AiError extends Error { name = 'AiError'; }
+
+// Closing the app also closes an AI step that is still running.
+const running = new Set();
+process.on('exit', () => running.forEach(c => c.kill()));
 
 export function ask({ system, prompt, schema }) {
   const args = ['-p', '--model', MODEL, '--output-format', 'json', '--tools', '', '--strict-mcp-config',
@@ -15,6 +19,7 @@ export function ask({ system, prompt, schema }) {
   const env = { ...process.env, NODE_OPTIONS: '' };
   return new Promise((resolve, reject) => {
     const child = spawn('claude', args, { cwd: tmpdir(), env, stdio: ['pipe', 'pipe', 'pipe'] });
+    running.add(child);
     let out = '', err = '';
     const timer = setTimeout(() => { child.kill(); reject(new AiError('The AI step took longer than 90 seconds.')); }, 90_000);
     child.stdout.on('data', d => (out += d));
@@ -27,6 +32,7 @@ export function ask({ system, prompt, schema }) {
         : `The AI step could not start: ${e.message}`));
     });
     child.on('close', () => {
+      running.delete(child);
       clearTimeout(timer);
       try {
         const reply = JSON.parse(out);

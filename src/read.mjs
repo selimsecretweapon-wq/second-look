@@ -1,5 +1,5 @@
 // AI step 1: messy words in any language become exact points. It never sees the trade record.
-import { askChecked } from './ai.mjs';
+import { askChecked, AiError } from './ai.mjs';
 import { isQuoteOf, numbersIn, inventedNumbers, direction } from './text.mjs';
 
 export const TOPICS = ['result_wrong', 'price_was', 'opened_late', 'wrong_direction', 'payout_wrong', 'platform_problem', 'fairness', 'other'];
@@ -16,7 +16,7 @@ Topics:
 - payout_wrong: they say a won trade paid the wrong amount.
 - platform_problem: the app, site or connection froze or failed, and they do not say the trade opened late because of it.
 - fairness: they say the prices or the company are rigged, fake or unfair.
-- other: anything else that matters to the complaint. Skip greetings, insults and plain refund demands.
+- other: anything else that matters to the complaint. Skip greetings, insults, plain refund demands and mentions of screenshots or other proof they hold.
 
 Rules:
 - quote: copied character for character from the complaint, short, one continuous piece. Never fix spelling.
@@ -83,6 +83,6 @@ export async function readComplaint(text) {
   // Whatever still fails after one retry is dropped, not trusted.
   const points = reply.points.filter(p => isQuoteOf(p.quote, text))
     .map((p, i) => ({ id: `p${i + 1}`, ...p, stated: p.stated.filter(s => statedOk(s, said)) }));
-  if (!points.length) throw new Error('The complaint could not be turned into anything checkable.');
+  if (!points.length) throw new AiError('Nothing in that could be checked. Say what happened with the trade.');
   return { complaint: { text, lang: reply.lang, lang_name: reply.lang_name, dir: direction(reply.lang), english: reply.english }, points };
 }

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Look</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%2316203A'/%3E%3Cpath d='M11 2v12' stroke='%23C4123F' stroke-width='2'/%3E%3Cpath d='M2 11h3V7h3V5h2' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Second Look</h1>
+    <p>Tell us what went wrong with a trade. We replay it on Deriv's published prices and show you what happened.</p>
+  </div>
+  <p class="demo">Demo. The trades are invented, the prices are real.</p>
+</header>
+
+<div id="tabs" class="tabs" role="tablist" aria-label="Sample complaints"></div>
+
+<p id="status" class="status" role="status">Loading the sample complaints.</p>
+
+<main id="view" role="tabpanel" hidden>
+  <div class="grid">
+    <div class="talk">
+      <section id="complaint" class="panel complaint" aria-labelledby="complaint-h"></section>
+      <section id="answer" class="panel answer" aria-labelledby="answer-h"></section>
+    </div>
+    <div class="proof">
+      <section id="verdict" class="verdict" aria-labelledby="verdict-h"></section>
+      <section id="replay" class="panel replay" aria-label="Replay of the trade"></section>
+    </div>
+    <section id="points" class="panel points" aria-labelledby="points-h"></section>
+  </div>
+
+  <section class="panel try" aria-labelledby="try-h">
+    <h2 id="try-h">Try it in your own words</h2>
+    <p id="try-trade" class="quiet"></p>
+    <form id="try-form">
+      <label for="try-text">Your complaint about this trade, in any language</label>
+      <textarea id="try-text" rows="3" maxlength="1500" dir="auto" required></textarea>
+      <div class="try-row">
+        <button type="submit" class="primary">Look again</button>
+        <button type="button" id="try-reset" class="plain" hidden>Bring back the sample complaint</button>
+        <p id="try-status" role="status"></p>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p>Second Look checks published prices and Deriv's published rules. It does not judge whether the price feed is fair.</p>
+  <p><a href="https://deriv.com/terms-and-conditions/trading-terms" target="_blank" rel="noopener noreferrer">Deriv's trading terms</a></p>
+  <p>Not made by or for Deriv.</p>
+</footer>
+</body>
+</html>
