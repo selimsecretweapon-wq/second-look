@@ -1,6 +1,6 @@
 // Client view. The stage shows the latest turn of the conversation.
 import { createReplay } from './replay.js';
-import { $, el, getJson, startSwitcher, verdictPill, isEnglish, theirs, when, side, duration, outcomeWords, clientTradeLine, gap, pictureUrl, pictureId } from './common.js';
+import { $, DEMO, el, getJson, startSwitcher, verdictPill, isEnglish, theirs, when, side, duration, outcomeWords, clientTradeLine, gap, pictureUrl, pictureId } from './common.js';
 
 const stacks = new Map();   // case id -> turns, the first one is the saved sample
 const accounts = new Map(); // client id -> account
@@ -51,8 +51,8 @@ function ourBubble(result) {
     el('div', { class: 'bubble' },
       el('p', theirs(c), reply.client),
       !isEnglish(c.lang) && reply.en ? el('p', { class: 'english', lang: 'en', dir: 'ltr' }, reply.en) : null),
-    question && result.question.options.length ? el('p', { class: 'quiet' }, 'Pick one, or answer in your own words.') : null,
-    question && !result.question.options.length ? el('p', { class: 'quiet' }, 'Answer in the box below, in your own words.') : null);
+    question && result.question.options.length ? el('p', { class: 'quiet' }, DEMO ? 'Pick one.' : 'Pick one, or answer in your own words.') : null,
+    question && !result.question.options.length && !DEMO ? el('p', { class: 'quiet' }, 'Answer in the box below, in your own words.') : null);
 }
 
 /* What the prices did, and what happens to the money, in one line each. */
@@ -65,7 +65,7 @@ function plainFacts(result) {
     facts.push(`${side(trade)}: in at ${r.entry.p}, out at ${r.exit.p}, ${gap(r.entry.p, r.exit.p)}, so it ${r.outcome}.`);
   }
   const next = verdict.code === 'client_right' ? [`${verdict.amount_due} is due to you.`, ' Next, staff correct the record with this evidence.']
-    : verdict.code === 'trade_correct' ? ['Nothing is due.', ' Did we miss something? Write again and we look again.']
+    : verdict.code === 'trade_correct' ? ['Nothing is due.', DEMO ? '' : ' Did we miss something? Write again and we look again.']
       : result.scene === 'delay' ? ['This needs a person.', ` Only the order log of ${trade.contract_id} shows when you pressed. Staff can open it.`]
         : ['This needs a person.', ' Staff get your words and everything found here.'];
   return [facts.length ? el('p', {}, facts) : null, el('p', {}, el('strong', {}, next[0]), next[1])];
@@ -143,7 +143,7 @@ function renderStage() {
     stage.append(el('h2', {}, 'Which trade do you mean?'),
       options.length
         ? el('div', { class: 'previews' }, optionButtons({ ...result, question: { ...result.question, options } }))
-        : el('p', { class: 'quiet' }, 'Tell us a little more in the box, such as the day, the time or the amount.'));
+        : el('p', { class: 'quiet' }, `Tell us a little more${DEMO ? '' : ' in the box'}, such as the day, the time or the amount.`));
   } else if (result.replay?.ticks?.length) {
     replay = createReplay(stage, result, { autoplay: true, timeZone: result.client.time_zone });
   } else {
@@ -301,6 +301,12 @@ $('reset').addEventListener('click', () => {
   status('');
   renderAll();
 });
+
+if (DEMO) {
+  $('composer').hidden = true;
+  $('composer').after(el('p', { class: 'composer' }, 'Your own complaints work when you run it locally. ',
+    el('a', { href: 'https://github.com/selimsecretweapon-wq/second-look#your-own-complaint' }, 'How to run it')));
+}
 
 startSwitcher({
   page: 'index.html',

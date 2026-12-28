@@ -2,6 +2,10 @@
 
 export const $ = (id) => document.getElementById(id);
 
+/* True on the online demo, which is only files: saved cases, no server and no AI (tools/build-site.mjs). */
+export const DEMO = document.documentElement.hasAttribute('data-demo');
+const address = (url) => (DEMO ? url.replace(/^\/api\/(\w+)\?id=([\w-]+)$/, 'data/$1/$2.json').replace(/^\/api\/(\w+)$/, 'data/$1.json') : url);
+
 export function el(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
   for (const [key, value] of Object.entries(attrs)) {
@@ -102,18 +106,18 @@ export const caseNo = (id) => {
 /* ---- server ---- */
 /* The picture a saved result points to, or null. A live result has no file. */
 export function pictureUrl(picture) {
-  const id = /^pictures\/((?:case|exam|exam2)-\d\d)\.png$/.exec(picture?.file || '')?.[1];
-  return id ? `/api/picture?id=${id}` : null;
+  const id = pictureId(picture);
+  return id && (DEMO ? `pictures/${id}.png` : `/api/picture?id=${id}`);
 }
-export const pictureId = (picture) => pictureUrl(picture)?.split('=')[1] || null;
+export const pictureId = (picture) => /^pictures\/((?:case|exam|exam2)-\d\d)\.png$/.exec(picture?.file || '')?.[1] || null;
 
 export async function getJson(url, options) {
   let response, body;
   try {
-    response = await fetch(url, options);
+    response = await fetch(address(url), options);
     body = await response.json();
   } catch {
-    throw new Error('The server could not be reached. Check that it is still running.');
+    throw new Error(DEMO ? 'This could not be loaded. Check your connection and reload the page.' : 'The server could not be reached. Check that it is still running.');
   }
   if (!response.ok) throw Object.assign(new Error(body.error || 'Something went wrong.'), { status: response.status });
   return body;

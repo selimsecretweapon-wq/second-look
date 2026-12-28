@@ -1,5 +1,7 @@
 # Second Look
 
+**[Open the demo](https://second-look-e3e.pages.dev)**: 48 saved cases, nothing to install.
+
 **A trader says "you cheated me". Second Look finds the trade, replays it on Deriv's real published prices,
 and shows both sides what happened.**
 
@@ -14,6 +16,7 @@ in about five seconds and a short answer in their own language. Staff get the ev
 Node 22.13 or newer. Nothing to install, no key, no account, no internet.
 
 ```
+git clone https://github.com/selimsecretweapon-wq/second-look && cd second-look
 npm run demo     # all 48 cases from saved AI answers, scored, in a few seconds
 npm start        # the client page and the staff page
 ```
@@ -97,7 +100,8 @@ The rules it applies, with quotes and links, are in [docs/RULES.md](docs/RULES.m
 
 ## Your own complaint
 
-Write one in the box on the client page. This needs [Claude Code](https://claude.com/claude-code), signed in, and about 20 seconds.
+The online demo has saved cases only. On your own computer, run `npm start` and write one in the box on the client page.
+This needs [Claude Code](https://claude.com/claude-code), signed in, and about 20 seconds.
 `npm run live` asks the AI all 48 cases again.
 
 An Anthropic API key can replace Claude Code. The path is written, with a hard spending limit, but **has never been run
@@ -120,4 +124,8 @@ SECOND_LOOK_AI=api SECOND_LOOK_MAX_USD=2 npm start     # reads ANTHROPIC_API_KEY
 ## Credits
 
 Prices and rules from [Deriv](https://deriv.com)'s public API and pages. Not made by or for Deriv. Typeface
-[Rubik](https://github.com/googlefonts/rubik) (SIL Open Font License, `web/fonts/OFL.txt`). No other third-party code. MIT licence.
+[Rubik](https://github.com/googlefonts/rubik) (SIL Open Font License, `web/fonts/OFL.txt`). No other third-party code.
+
+## Licence
+
+All rights reserved. Hackathon reviewers may clone it, run it and evaluate it. See [LICENSE](LICENSE).

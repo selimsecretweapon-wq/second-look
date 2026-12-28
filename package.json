@@ -4,7 +4,7 @@
   "private": true,
   "description": "A trader complains in messy words. Second Look replays the trade on Deriv's published prices and answers with evidence.",
   "type": "module",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "engines": {
     "node": ">=22.13"
   },
@@ -12,6 +12,7 @@
     "demo": "node src/run.mjs",
     "start": "node src/server.mjs",
     "live": "node src/run.mjs --live",
-    "test": "node --test test/*.test.mjs"
+    "test": "node --test test/*.test.mjs",
+    "site": "node tools/build-site.mjs"
   }
 }

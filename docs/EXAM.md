@@ -31,7 +31,7 @@ rests on. Code worked out the true answers (`tools/make-key.mjs`).
 
 1. The fingerprint was committed in `answer-key/EXAM-SEAL.md`, and the code frozen: tag `code-freeze-2`.
 2. The folder was opened, copied in and run once. **AI 20 of 20, keyword rules 8 of 20.** The next commit holds that result.
-3. Nothing in `src/` or `web/` has changed since. `src/keywords.mjs` has not changed since the first exam.
+3. Nothing in `src/` has changed since. `web/` changed only so the same pages can also run as an online demo. `src/keywords.mjs` has not changed since the first exam.
 
 **What went wrong with it.** The writer was not supposed to know about the keyword rules or our scores. When it finished, it
 reported that the text of the project goal had been passed to it with its instructions. So it had seen that the rules
