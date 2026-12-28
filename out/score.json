@@ -626,7 +626,7 @@
    "picture": false,
    "miss": {
     "ai": null,
-    "keywords": null
+    "keywords": "Found no clue it could use: \"two ups back to back\", \"the second\" and \"fast 100\" are not on any list, and it took 100 for a price."
    },
    "kind": "false_claim",
    "language": "en",
@@ -662,7 +662,7 @@
    "picture": true,
    "miss": {
     "ai": null,
-    "keywords": null
+    "keywords": "The words only say \"the little one-minute one\". Market, stake and exit price are in the picture, which rules cannot read."
    },
    "kind": "false_claim",
    "language": "fr",
@@ -812,7 +812,7 @@
    "picture": false,
    "miss": {
     "ai": null,
-    "keywords": null
+    "keywords": "Read the stake as 4 instead of 40, so no trade fitted."
    },
    "kind": "false_claim",
    "language": "es",
@@ -1153,7 +1153,7 @@
    "picture": true,
    "miss": {
     "ai": null,
-    "keywords": null
+    "keywords": "Two losing 20 dollar Rise trades fitted. It did not understand \"on 50\" or \"a bit after 2\", and cannot see the picture."
    },
    "kind": "honest_mistake",
    "language": "en",
@@ -1192,7 +1192,7 @@
    "picture": true,
    "miss": {
     "ai": null,
-    "keywords": null
+    "keywords": "The message only says \"look at the print, how is that a loss\". Everything else is in the picture."
    },
    "kind": "honest_mistake",
    "language": "pt",
@@ -1228,7 +1228,7 @@
    "picture": false,
    "miss": {
     "ai": null,
-    "keywords": null
+    "keywords": "Read \"8:01:36 pm exactly\" as some time that evening, so two trades fitted, and missed the claim that the trade started late."
    },
    "kind": "unprovable",
    "language": "en",
@@ -1339,7 +1339,7 @@
    "picture": false,
    "miss": {
     "ai": null,
-    "keywords": null
+    "keywords": "Checked the losing trade before it, which the client had set aside, and called it correct. The client was owed 10.00 USD on the other one."
    },
    "kind": "real_error",
    "language": "id",
@@ -1415,7 +1415,7 @@
    "picture": false,
    "miss": {
     "ai": null,
-    "keywords": null
+    "keywords": "Swahili is not on its lists, and it took the 18.89 USD payout for a market price."
    },
    "kind": "honest_mistake",
    "language": "sw",
@@ -1451,7 +1451,7 @@
    "picture": true,
    "miss": {
     "ai": null,
-    "keywords": null
+    "keywords": "The message only says \"and this? I was winning almost all the time\". The trade is in the picture."
    },
    "kind": "honest_mistake",
    "language": "es",
@@ -1487,7 +1487,7 @@
    "picture": false,
    "miss": {
     "ai": null,
-    "keywords": null
+    "keywords": "Right trade, wrong verdict: missed that the client pressed sell and it kept loading, so it said correct instead of can't be proven."
    },
    "kind": "unprovable",
    "language": "id",
@@ -1569,7 +1569,7 @@
    "picture": true,
    "miss": {
     "ai": null,
-    "keywords": null
+    "keywords": "Three trades fitted. It missed the stake in \"15 dolarlık\", took 100 for a price, and cannot see the picture. The client was owed 28.34 USD."
    },
    "kind": "real_error",
    "language": "tr",
@@ -1609,7 +1609,7 @@
    "picture": false,
    "miss": {
     "ai": null,
-    "keywords": null
+    "keywords": "Two losing Rise trades fitted. It missed \"40 conto\" (slang for 40) and \"no 75\". The client was owed 75.56 USD."
    },
    "kind": "real_error",
    "language": "pt",
@@ -1686,7 +1686,7 @@
    "picture": false,
    "miss": {
     "ai": null,
-    "keywords": null
+    "keywords": "Right trade, wrong verdict: missed \"tapped sell like five times, nothing\", so it said correct instead of can't be proven."
    },
    "kind": "unprovable",
    "language": "en",
@@ -1767,7 +1767,7 @@
    "picture": false,
    "miss": {
     "ai": null,
-    "keywords": null
+    "keywords": "Three trades that morning fitted. It missed the market in \"75'te\" and the direction in \"yükselişe\", because of their Turkish endings."
    },
    "kind": "unprovable",
    "language": "tr",
@@ -1807,7 +1807,7 @@
    "picture": false,
    "miss": {
     "ai": null,
-    "keywords": null
+    "keywords": "Three losing trades fitted. It took 444 for a quoted price but did not see that a same start and finish singles out one trade."
    },
    "kind": "honest_mistake",
    "language": "en",

@@ -6,7 +6,7 @@ Accounts, cases and keys are described in CASES.md.
 ## Result file, out/<case id>.json
 ```json
 {
-  "id": "case-01", "set": "open|exam", "received_at": "2026-12-28T09:12:00Z",
+  "id": "case-01", "set": "open|exam|exam2", "received_at": "2026-12-28T09:12:00Z",
   "client": { "id": "mira", "name": "Mira", "country": "Belarus", "time_zone": "Europe/Minsk" },
   "status": "answered|question",
   "complaint": { "text": "...", "lang": "ru", "lang_name": "Russian", "dir": "ltr", "english": "..." },
@@ -41,6 +41,12 @@ With `status: "question"`: `question` is `{ "client": "...", "en": "...", "optio
 }
 ```
 `ticks` runs from at least 30 s before the start to 30 s after the end. `client_window`, `what_if` and `quoted` are null when they do not apply. `client_window` is also used for `wrong_index`: same moment, another index, `apart` is null.
+
+### Pictures, trades considered, explanations
+- `complaint.picture`: null, or `{ "file": "pictures/case-17.png", "lines": ["Exit 70.4824"], "shows": "...", "unreadable": ["the entry price"] }`. `file` is null for an uploaded picture.
+- `points[].from`: `words` or `picture`.
+- `found.considered`: `[ { "contract_id": "SL-3017", "kept": false, "why": "..." } ]`. Code sets `kept`.
+- `explanations`: `[ { "idea": "...", "kept": false, "why": "...", "evidence": ["E4"] } ]`. Each cites evidence other than the picture.
 
 ## Scores, out/score.json
 ```json

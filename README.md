@@ -14,35 +14,67 @@ in about five seconds and a short answer in their own language. Staff get the ev
 Node 22.13 or newer. Nothing to install, no key, no account, no internet.
 
 ```
-npm run demo     # all 25 cases from saved AI answers, scored, in a few seconds
+npm run demo     # all 48 cases from saved AI answers, scored, in a few seconds
 npm start        # the client page and the staff page
 ```
+
+## What would break without the AI?
+
+We ran plain keyword rules on the same complaints. They use the same price maths and the same verdict code; only the
+reading is different. On 20 new complaints written the way people really complain, the AI got 20 right and the rules 8.
+
+- **Clients who are owed money get missed.** In 3 of the 6 cases where the client was right, the rules did not see it:
+  113.90 USD in all. One client was told the trade was correct, because the rules checked the wrong trade.
+- **Clients get asked what they already said.** 9 times the rules asked which trade, when the message or the picture settled it.
+- **Claims that prices can't prove get a flat "correct".** Twice the rules missed "I tapped sell and nothing happened".
+- **Pictures and answers disappear.** Rules cannot read a screenshot, or write a reply in the client's language.
+
+What would not break: the replay, the settlement and the verdict. Those are code.
 
 ## Results
 
 | | AI | Keyword rules |
 |---|---|---|
-| 15 open cases, used while building | 15 | 15 |
-| **10 hidden cases**, opened once after the code froze | **10** | **9** |
+| **Second hidden exam, 20 cases** | **20** | **8** |
+| of those, words only (15) | 15 | 7 |
+| of those, with a picture (5) | 5 | 1 |
+| **First hidden exam, 10 cases** | **10** | **9** |
+| Open cases, used while building (18) | 18 | 16 |
 
-Right means the right trade out of about 30, the right verdict and the right amount, or a question when two
-trades fit. Nothing was changed after the hidden run.
+Right means the right trade out of about 30, the right verdict and the right amount, or a question when two trades fit.
+Each hidden exam was sealed, then run once after the code froze. The first was run again when pictures were added, with
+the same score. The keyword rules have not changed since the first exam. `npm run demo` prints every miss with its reason.
 
-**What this says about the AI, honestly:** on the score, not much. Most of a verdict is price and time maths, which is
-code in both columns, and the author of the keyword rules had seen the open complaints. The rules also only cover
-the phrasings someone listed. On six rougher complaints, tried before the freeze and not part of the score, the AI got
-six and the rules three ([details](docs/EXAM.md)). And rules cannot write the answer.
+The complaints are in English, Russian, Arabic, Hindi, Spanish, Vietnamese, French, Portuguese, Turkish, Indonesian and
+Swahili, some of them mixed.
 
-The languages are English, Russian, Arabic, Hindi, Spanish, Vietnamese, French and Portuguese.
+**Read these scores with care:**
+- The first exam was too easy: tidy complaints that rules can read. The second was made harder on purpose.
+- The writer of the second exam was meant to know nothing about the keyword rules. By our mistake it saw that they exist
+  and how they scored on the first exam. It says it did not aim at them. We cannot prove that ([details](docs/EXAM.md)).
+- Right is not perfect. In `exam2-02` the client sent a chart of a different market. The AI got the trade and the verdict
+  right, but never told them it was the wrong chart. The score does not catch that. We did not fix it after the exam.
+
+## Pictures
+
+A client can attach a screenshot. The AI reads the market, times and prices from it, and says what it could not read. Those
+are claims to check, never proof, and Second Look does not judge whether a picture is real. Here the client's price
+is real, but from 2 seconds after the end:
+
+![A client's chart, and the replay showing that the price in it came 2 seconds after the end](docs/picture-case.png)
+
+The staff page shows the AI's work in plain lines:
+
+![What the AI understood, which trades it considered, which explanations it tested and dropped](docs/ai-work.png)
 
 ## How it works
 
 | Step | Who |
 |---|---|
-| Turn messy words into exact points and clues, each tied to a quote | AI |
+| Turn messy words and pictures into exact points and clues, each tied to a quote | AI |
 | Find the trade in the history, or ask one short question | AI, and code checks that no other trade fits as well |
 | Fetch prices, settle, test 40 time zones and 9 other indexes against the prices they quote | Code |
-| Match the evidence to each point | AI |
+| Match the evidence to each point, test possible explanations and drop the ones it does not support | AI |
 | **Decide: client right, trade correct, or can't be proven** | **Code.** The AI's reading can only push it towards "can't be proven" |
 | Write the answer in the client's language | AI, with blanks where code fills in every number |
 
@@ -58,14 +90,15 @@ The rules it applies, with quotes and links, are in [docs/RULES.md](docs/RULES.m
 
 - It checks published prices and published rules. It does not judge whether the price feed is fair, and it never accuses anyone.
 - Clients, trades and errors are invented. No real complaint has been through it yet.
-- 25 cases is a small test, and both the cases and the system were written by AI models from the same family.
+- 48 cases is a small test, and both the cases and the system were written by AI models from the same family.
+- One disputed trade per message. Other complaints in it, such as a slow withdrawal, are not looked into.
 - Rise/Fall with a time length only. No early sale, tick trades or "Allow equals".
 - When a client says they pressed earlier, only Deriv's order log can prove it. Second Look says so and stops there.
 
 ## Your own complaint
 
 Write one in the box on the client page. This needs [Claude Code](https://claude.com/claude-code), signed in, and about 20 seconds.
-`npm run live` asks the AI all 25 cases again.
+`npm run live` asks the AI all 48 cases again.
 
 An Anthropic API key can replace Claude Code. The path is written, with a hard spending limit, but **has never been run
 against the real API**:
@@ -78,9 +111,9 @@ SECOND_LOOK_AI=api SECOND_LOOK_MAX_USD=2 npm start     # reads ANTHROPIC_API_KEY
 ## Which AI did what
 
 - **Claude Sonnet** is the AI inside the product, called through Claude Code.
-- **Claude Opus** (in Claude Code) designed it, wrote the pipeline, the verdict rules, the 15 open cases and their key.
+- **Claude Opus** (in Claude Code) designed it, wrote the pipeline, the verdict rules, the 18 open cases and their key.
 - **Claude Sonnet** subagents wrote the replay, the pages, the account builder and the keyword rules. A separate one
-  wrote the hidden exam without seeing the code. Two more played an annoyed trader and a tired CTO, and the pages were
+  wrote each hidden exam without seeing the code. Others made the picture tool and the picture view. Two more played an annoyed trader and a tired CTO, and the pages were
   changed after what they said.
 - **Selim** set the goal, the rules and the limits.
 
