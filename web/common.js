@@ -95,10 +95,18 @@ export function gap(from, to) {
 
 export const caseNo = (id) => {
   const [set, n] = String(id).split('-');
-  return set === 'exam' ? `Hidden exam case ${Number(n)}` : `Case ${Number(n)}`;
+  const exam = { exam: 'First hidden exam', exam2: 'Second hidden exam' }[set];
+  return exam ? `${exam}, case ${Number(n)}` : `Case ${Number(n)}`;
 };
 
 /* ---- server ---- */
+/* The picture a saved result points to, or null. A live result has no file. */
+export function pictureUrl(picture) {
+  const id = /^pictures\/((?:case|exam|exam2)-\d\d)\.png$/.exec(picture?.file || '')?.[1];
+  return id ? `/api/picture?id=${id}` : null;
+}
+export const pictureId = (picture) => pictureUrl(picture)?.split('=')[1] || null;
+
 export async function getJson(url, options) {
   let response, body;
   try {
@@ -123,7 +131,8 @@ export async function startSwitcher({ page, onCase }) {
     return;
   }
   // The isolation marks keep right-to-left words from reordering the English around them.
-  select.replaceChildren(...list.map((c, i) => el('option', { value: c.id }, `${i + 1} of ${list.length}, ${c.lang_name}: \u2068${c.first_words}\u2069`)));
+  const option = (c, i) => `${i + 1} of ${list.length}, ${c.lang_name}${c.picture ? ', with picture' : ''}${c.first_words ? `: \u2068${c.first_words}\u2069` : ''}`;
+  select.replaceChildren(...list.map((c, i) => el('option', { value: c.id }, option(c, i))));
 
   let index = 0;
   let wanted = 0;
@@ -154,9 +163,9 @@ export async function startSwitcher({ page, onCase }) {
   document.addEventListener('keydown', (e) => {
     const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
     if (!step || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    if (e.target.closest?.('input, textarea, select, [contenteditable], .scroll')) return;
+    if (e.target.closest?.('input, textarea, select, dialog, [contenteditable], .scroll')) return;
     e.preventDefault();
     go(index + step, true);
   });
-  await go(indexOf(new URLSearchParams(location.search).get('case')), false);
+  await go(indexOf(new URLSearchParams(location.search).get('case') || 'case-16'), false);
 }

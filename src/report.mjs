@@ -18,35 +18,45 @@ function isRight(got, key) {
 }
 
 export function score(root) {
-  const cases = [], totals = {};
-  for (const [set, file] of [['open', 'key.json'], ['exam', 'exam-key.json']]) {
+  const cases = [], totals = {}, extra = f => (existsSync(`${root}answer-key/${f}`) ? read(`${root}answer-key/${f}`) : {});
+  const misses = extra('misses.json'), first_runs = extra('first-runs.json');
+  for (const [set, file] of [['open', 'key.json'], ['exam', 'exam-key.json'], ['exam2', 'exam2-key.json']]) {
     if (!existsSync(`${root}answer-key/${file}`)) continue;
     const key = read(`${root}answer-key/${file}`), t = (totals[set] = { cases: 0, ai: 0, keywords: 0 });
     for (const [id, k] of Object.entries(key)) {
-      if (!/^(case|exam)-\d\d$/.test(id) || !existsSync(`${root}out/${id}.json`)) continue;
+      if (!/^(case|exam|exam2)-\d\d$/.test(id) || !existsSync(`${root}out/${id}.json`)) continue;
       const r = read(`${root}out/${id}.json`), ai = verdictOf(r), keywords = read(`${root}out/${id}.keywords.json`);
       ai.right = isRight(ai, k); keywords.right = isRight(keywords, k);
-      t.cases++; t.ai += ai.right; t.keywords += keywords.right;
-      cases.push({ id, set, kind: k.kind, language: k.language, expected: { action: k.action, contract_id: k.contract_id ?? null, candidates: k.candidates ?? [], verdict: k.verdict ?? null, amount_due: k.amount_due ?? null }, ai, keywords });
+      const picture = Boolean(k.picture);
+      const groups = [t, ...(set === 'exam2' ? [t[picture ? 'pictures' : 'words'] ??= { cases: 0, ai: 0, keywords: 0 }] : [])];
+      for (const g of groups) { g.cases++; g.ai += ai.right; g.keywords += keywords.right; }
+      cases.push({ id, set, picture, miss: { ai: (!ai.right && misses[id]?.ai) || null, keywords: (!keywords.right && misses[id]?.keywords) || null }, kind: k.kind, language: k.language, expected: { action: k.action, contract_id: k.contract_id ?? null, candidates: k.candidates ?? [], verdict: k.verdict ?? null, amount_due: k.amount_due ?? null }, ai, keywords });
     }
   }
-  const scores = { totals, cases };
+  const scores = { totals, first_runs, cases };
   writeFileSync(`${root}out/score.json`, JSON.stringify(scores, null, 1) + '\n');
   return scores;
 }
 
 const short = x => (x.action === 'ask' ? 'asks which trade' : x.action === 'failed' ? 'failed' : `${(x.verdict ?? '').replaceAll('_', ' ')}`);
 
-export function printTable({ totals, cases }) {
-  const row = (...c) => console.log(c.map((x, i) => String(x).padEnd([9, 5, 16, 18, 26, 26][i])).join(''));
+export function printTable({ totals, first_runs, cases }) {
+  const row = (...c) => console.log(c.map((x, i) => String(x).padEnd([10, 5, 16, 18, 26, 26][i])).join(''));
   console.log(); row('case', 'lang', 'kind', 'right answer', 'AI', 'keyword rules');
   const mark = (x, e) => `${x.right ? 'right' : 'WRONG'}  ${x.right ? '' : x.verdict === e.verdict && x.action === e.action ? 'wrong trade' : short(x)}`;
   for (const c of cases) row(c.id, c.language, c.kind.replace('_', ' '), short(c.expected), mark(c.ai, c.expected), mark(c.keywords, c.expected));
-  const line = (name, t) => t && console.log(`${name.padEnd(48)}AI ${`${t.ai} of ${t.cases}`.padEnd(12)}keyword rules ${t.keywords} of ${t.cases}`);
+  const line = (name, t) => t && console.log(`${name.padEnd(50)}AI ${`${t.ai} of ${t.cases}`.padEnd(12)}keyword rules ${t.keywords} of ${t.cases}`);
   console.log();
   line('Open cases, used while building', totals.open);
-  line('Hidden exam, opened once after the code froze', totals.exam);
-  if (totals.exam) line('All', { cases: totals.open.cases + totals.exam.cases, ai: totals.open.ai + totals.exam.ai, keywords: totals.open.keywords + totals.exam.keywords });
+  line('First hidden exam, run now', totals.exam);
+  line('First hidden exam, the one time it was opened', first_runs.exam);
+  line('Second hidden exam, run now', totals.exam2);
+  line('  the cases in words only', totals.exam2?.words);
+  line('  the cases with a picture', totals.exam2?.pictures);
+  line('Second hidden exam, the one time it was opened', first_runs.exam2);
+  const missed = cases.flatMap(c => ['ai', 'keywords'].filter(k => !c[k].right).map(k => `  ${c.id.padEnd(10)}${(k === 'ai' ? 'AI' : 'keyword rules').padEnd(15)}${c.miss[k] ?? 'not explained yet'}`));
+  if (missed.length) console.log(`\nEvery miss\n${missed.join('\n')}`);
+  if (totals.exam2?.pictures) console.log('\nThe keyword rules cannot read pictures. They get the words only.');
   console.log('\nSee one case in full: npm run demo -- case-01      Open the pages: npm start');
 }
 
@@ -57,6 +67,7 @@ export function printCase(root, id, { cases }) {
   console.log(`\n${id}  ${r.client.name}, ${r.client.country} (${r.complaint.lang_name})\n${wrap(r.complaint.text)}`);
   if (r.complaint.lang !== 'en') console.log(`\n${wrap(r.complaint.english)}`);
   console.log('\nCLAIM'); for (const p of r.points) console.log(wrap(`${p.id}  ${p.meaning_en}  [${p.topic}${p.matters ? '' : ', side remark'}]`));
+  if (r.complaint.picture) console.log(`\nPICTURE\n${wrap(r.complaint.picture.shows)}\n${wrap(`Could not be read: ${r.complaint.picture.unreadable.join(', ') || 'nothing'}`)}`);
   console.log(`\nFOUND  ${r.found.candidates.join(', ') || 'no trade'} out of ${r.found.searched}. ${r.found.why}`);
   if (r.status === 'question') console.log(`\nQUESTION\n${wrap(r.question.client)}\n${wrap(r.question.en)}`);
   else {
@@ -65,6 +76,7 @@ export function printCase(root, id, { cases }) {
     if (p?.entry) console.log(`  replay   ${p.entry.p} to ${p.exit.p}, ${p.outcome}   (scene: ${r.scene})`);
     console.log('\nEVIDENCE'); for (const e of r.evidence) console.log(wrap(`${e.id}  ${e.finding}`));
     console.log('\nMATCHED'); for (const m of r.matches) console.log(wrap(`${m.point} + ${m.evidence.join(', ') || 'nothing'}: ${STANCE[m.stance]}. ${m.why}`));
+    if (r.explanations?.length) { console.log('\nEXPLANATIONS TESTED'); for (const x of r.explanations) console.log(wrap(`${x.kept ? 'kept   ' : 'dropped'}  ${x.idea.replace(/\.$/, '')}: ${x.why}`)); }
     console.log(`\nVERDICT  ${r.verdict.label}. ${r.verdict.reason}${r.verdict.amount_due ? ` Due: ${r.verdict.amount_due}.` : ''}\n\nHEADLINE  ${r.headline.client}  /  ${r.headline.en}\n\nANSWER\n${wrap(r.answer.client)}`);
     if (r.complaint.lang !== 'en') console.log(wrap(r.answer.en));
   }

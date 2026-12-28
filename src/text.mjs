@@ -17,7 +17,7 @@ export const inventedNumbers = (text, ...sources) => {
 const flat = s => asciiDigits(s).replace(/\s+/g, ' ').trim();
 export const isQuoteOf = (quote, text) => flat(quote).length > 0 && flat(text).includes(flat(quote));
 
-const ACCUSING = /fraud|scam|cheat|rigged|manipulat|\bsteal|\bstole|мошенн|обман|манипул|украл|احتيال|تلاعب|غش|سرق/i;
+const ACCUSING = /fraud|scam|cheat|rigged|manipulat|photoshop|doctored|\bfaked?\b|\bsteal|\bstole|мошенн|обман|манипул|украл|احتيال|تلاعب|غش|سرق/i;
 export const accuses = text => ACCUSING.test(text);
 
 const RTL = new Set(['ar', 'he', 'fa', 'ur', 'ps', 'sd', 'ug', 'yi', 'ckb']);

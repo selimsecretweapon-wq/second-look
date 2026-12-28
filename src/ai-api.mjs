@@ -25,7 +25,9 @@ export function budget(limit, spent = 0, onChange = () => {}) {
 }
 
 // A token is never shorter than one byte, so bytes are a safe upper bound for the input.
-export const mostItCanCost = text => Buffer.byteLength(text) * USD_PER_TOKEN.input + MAX_TOKENS * USD_PER_TOKEN.output;
+// A picture is billed by its size in pixels; 5,000 tokens is above the most one can cost.
+const PICTURE_TOKENS = 5000;
+export const mostItCanCost = (text, picture = null) => (picture ? PICTURE_TOKENS * USD_PER_TOKEN.input : 0) + Buffer.byteLength(text) * USD_PER_TOKEN.input + MAX_TOKENS * USD_PER_TOKEN.output;
 
 let purse;
 function openPurse() {
@@ -34,12 +36,12 @@ function openPurse() {
   return budget(Number(process.env.SECOND_LOOK_MAX_USD), spent, usd => writeFileSync(LEDGER, JSON.stringify({ usd }) + '\n'));
 }
 
-export async function askApi({ system, prompt, schema }) {
+export async function askApi({ system, prompt, schema, picture = null }) {
   let Anthropic;
   try { ({ default: Anthropic } = await import('@anthropic-ai/sdk')); }
   catch { throw new AiError('The API path needs one package: npm install @anthropic-ai/sdk'); }
   purse ??= openPurse();
-  const most = mostItCanCost(system + prompt + JSON.stringify(schema));
+  const most = mostItCanCost(system + prompt + JSON.stringify(schema), picture);
   const settle = purse.reserve(most);
   let cost = most; // if anything goes wrong before the bill is known, assume the worst
   try {
@@ -48,7 +50,8 @@ export async function askApi({ system, prompt, schema }) {
     const r = await client.messages.create({
       model: MODEL, max_tokens: MAX_TOKENS, system,
       output_config: { effort: 'low', format: { type: 'json_schema', schema } },
-      messages: [{ role: 'user', content: prompt }],
+      messages: [{ role: 'user', content: picture
+        ? [{ type: 'image', source: { type: 'base64', media_type: picture.media_type, data: picture.data } }, { type: 'text', text: prompt }] : prompt }],
     });
     const u = r.usage;
     cost = (u.input_tokens + (u.cache_creation_input_tokens ?? 0) * 2 + (u.cache_read_input_tokens ?? 0)) * USD_PER_TOKEN.input + u.output_tokens * USD_PER_TOKEN.output;

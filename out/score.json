@@ -1,10 +1,17 @@
 {
  "totals": {
   "open": {
-   "cases": 15,
-   "ai": 15,
-   "keywords": 15
+   "cases": 18,
+   "ai": 18,
+   "keywords": 16
   },
+  "exam": {
+   "cases": 10,
+   "ai": 10,
+   "keywords": 9
+  }
+ },
+ "first_runs": {
   "exam": {
    "cases": 10,
    "ai": 10,
@@ -15,6 +22,11 @@
   {
    "id": "case-01",
    "set": "open",
+   "picture": false,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
    "kind": "honest_mistake",
    "language": "ru",
    "expected": {
@@ -48,6 +60,11 @@
   {
    "id": "case-02",
    "set": "open",
+   "picture": false,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
    "kind": "real_error",
    "language": "en",
    "expected": {
@@ -81,6 +98,11 @@
   {
    "id": "case-03",
    "set": "open",
+   "picture": false,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
    "kind": "unprovable",
    "language": "ar",
    "expected": {
@@ -114,6 +136,11 @@
   {
    "id": "case-04",
    "set": "open",
+   "picture": false,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
    "kind": "real_error",
    "language": "es",
    "expected": {
@@ -147,6 +174,11 @@
   {
    "id": "case-05",
    "set": "open",
+   "picture": false,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
    "kind": "honest_mistake",
    "language": "vi",
    "expected": {
@@ -180,6 +212,11 @@
   {
    "id": "case-06",
    "set": "open",
+   "picture": false,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
    "kind": "honest_mistake",
    "language": "hi",
    "expected": {
@@ -213,6 +250,11 @@
   {
    "id": "case-07",
    "set": "open",
+   "picture": false,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
    "kind": "vague",
    "language": "en",
    "expected": {
@@ -251,6 +293,11 @@
   {
    "id": "case-08",
    "set": "open",
+   "picture": false,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
    "kind": "honest_mistake",
    "language": "es",
    "expected": {
@@ -284,6 +331,11 @@
   {
    "id": "case-09",
    "set": "open",
+   "picture": false,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
    "kind": "false_claim",
    "language": "ru",
    "expected": {
@@ -317,6 +369,11 @@
   {
    "id": "case-10",
    "set": "open",
+   "picture": false,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
    "kind": "vague",
    "language": "ar",
    "expected": {
@@ -346,6 +403,11 @@
   {
    "id": "case-11",
    "set": "open",
+   "picture": false,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
    "kind": "real_error",
    "language": "vi",
    "expected": {
@@ -379,6 +441,11 @@
   {
    "id": "case-12",
    "set": "open",
+   "picture": false,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
    "kind": "false_claim",
    "language": "hi",
    "expected": {
@@ -412,6 +479,11 @@
   {
    "id": "case-13",
    "set": "open",
+   "picture": false,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
    "kind": "unprovable",
    "language": "en",
    "expected": {
@@ -445,6 +517,11 @@
   {
    "id": "case-14",
    "set": "open",
+   "picture": false,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
    "kind": "unprovable",
    "language": "fr",
    "expected": {
@@ -478,6 +555,11 @@
   {
    "id": "case-15",
    "set": "open",
+   "picture": false,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
    "kind": "honest_mistake",
    "language": "ru",
    "expected": {
@@ -509,8 +591,123 @@
    }
   },
   {
+   "id": "case-16",
+   "set": "open",
+   "picture": false,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
+   "kind": "false_claim",
+   "language": "en",
+   "expected": {
+    "action": "answer",
+    "contract_id": "SL-3018",
+    "candidates": [],
+    "verdict": "trade_correct",
+    "amount_due": null
+   },
+   "ai": {
+    "action": "answer",
+    "contract_id": "SL-3018",
+    "candidates": [
+     "SL-3018"
+    ],
+    "verdict": "trade_correct",
+    "amount_due": null,
+    "right": true
+   },
+   "keywords": {
+    "action": "ask",
+    "contract_id": null,
+    "candidates": [],
+    "verdict": null,
+    "amount_due": null,
+    "right": false
+   }
+  },
+  {
+   "id": "case-17",
+   "set": "open",
+   "picture": true,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
+   "kind": "false_claim",
+   "language": "fr",
+   "expected": {
+    "action": "answer",
+    "contract_id": "SL-4029",
+    "candidates": [],
+    "verdict": "trade_correct",
+    "amount_due": null
+   },
+   "ai": {
+    "action": "answer",
+    "contract_id": "SL-4029",
+    "candidates": [
+     "SL-4029"
+    ],
+    "verdict": "trade_correct",
+    "amount_due": null,
+    "right": true
+   },
+   "keywords": {
+    "action": "ask",
+    "contract_id": null,
+    "candidates": [],
+    "verdict": null,
+    "amount_due": null,
+    "right": false
+   }
+  },
+  {
+   "id": "case-18",
+   "set": "open",
+   "picture": true,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
+   "kind": "honest_mistake",
+   "language": "hi",
+   "expected": {
+    "action": "answer",
+    "contract_id": "SL-7029",
+    "candidates": [],
+    "verdict": "trade_correct",
+    "amount_due": null
+   },
+   "ai": {
+    "action": "answer",
+    "contract_id": "SL-7029",
+    "candidates": [
+     "SL-7029"
+    ],
+    "verdict": "trade_correct",
+    "amount_due": null,
+    "right": true
+   },
+   "keywords": {
+    "action": "answer",
+    "contract_id": "SL-7029",
+    "candidates": [
+     "SL-7029"
+    ],
+    "verdict": "trade_correct",
+    "amount_due": null,
+    "right": true
+   }
+  },
+  {
    "id": "exam-01",
    "set": "exam",
+   "picture": false,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
    "kind": "real_error",
    "language": "ar",
    "expected": {
@@ -544,6 +741,11 @@
   {
    "id": "exam-02",
    "set": "exam",
+   "picture": false,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
    "kind": "honest_mistake",
    "language": "hi",
    "expected": {
@@ -577,6 +779,11 @@
   {
    "id": "exam-03",
    "set": "exam",
+   "picture": false,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
    "kind": "false_claim",
    "language": "es",
    "expected": {
@@ -608,6 +815,11 @@
   {
    "id": "exam-04",
    "set": "exam",
+   "picture": false,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
    "kind": "vague",
    "language": "fr",
    "expected": {
@@ -646,6 +858,11 @@
   {
    "id": "exam-05",
    "set": "exam",
+   "picture": false,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
    "kind": "unprovable",
    "language": "hi",
    "expected": {
@@ -679,6 +896,11 @@
   {
    "id": "exam-06",
    "set": "exam",
+   "picture": false,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
    "kind": "honest_mistake",
    "language": "es",
    "expected": {
@@ -712,6 +934,11 @@
   {
    "id": "exam-07",
    "set": "exam",
+   "picture": false,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
    "kind": "honest_mistake",
    "language": "fr",
    "expected": {
@@ -745,6 +972,11 @@
   {
    "id": "exam-08",
    "set": "exam",
+   "picture": false,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
    "kind": "real_error",
    "language": "pt",
    "expected": {
@@ -778,6 +1010,11 @@
   {
    "id": "exam-09",
    "set": "exam",
+   "picture": false,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
    "kind": "vague",
    "language": "en",
    "expected": {
@@ -807,6 +1044,11 @@
   {
    "id": "exam-10",
    "set": "exam",
+   "picture": false,
+   "miss": {
+    "ai": null,
+    "keywords": null
+   },
    "kind": "false_claim",
    "language": "en",
    "expected": {

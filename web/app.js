@@ -1,12 +1,14 @@
 // Client view. The stage shows the latest turn of the conversation.
 import { createReplay } from './replay.js';
-import { $, el, getJson, startSwitcher, verdictPill, isEnglish, theirs, when, side, duration, outcomeWords, clientTradeLine, gap } from './common.js';
+import { $, el, getJson, startSwitcher, verdictPill, isEnglish, theirs, when, side, duration, outcomeWords, clientTradeLine, gap, pictureUrl, pictureId } from './common.js';
 
 const stacks = new Map();   // case id -> turns, the first one is the saved sample
 const accounts = new Map(); // client id -> account
 let caseId = null;
 let replay = null;
 let busy = false;
+let attached = null;        // { url, media_type, data } waiting to be sent
+let choosing = 0;
 
 const turns = () => stacks.get(caseId);
 const latest = () => turns().at(-1).result;
@@ -35,8 +37,9 @@ function pick(result, contractId, trade) {
     lang: 'en', dir: 'ltr',
   };
   const ready = result.follow_ups?.[contractId];
-  if (ready) addTurn(caseId, { result: { client: result.client, received_at: result.received_at, ...ready }, said });
-  else look(result.complaint.text, said, contractId);
+  const { send } = turns().at(-1);
+  if (ready) addTurn(caseId, { result: { client: result.client, received_at: result.received_at, ...ready }, said, send });
+  else look(result.complaint.text, said, contractId, send);
 }
 
 function ourBubble(result) {
@@ -68,15 +71,32 @@ function plainFacts(result) {
   return [facts.length ? el('p', {}, facts) : null, el('p', {}, el('strong', {}, next[0]), next[1])];
 }
 
+/* The picture inside the client's own bubble. It opens larger on a click. */
+function thumbNode(url, picture) {
+  if (!url) return null;
+  const alt = picture?.shows || 'The picture you sent';
+  const button = el('button', { type: 'button', class: 'thumb' }, el('img', { src: url, alt }));
+  button.addEventListener('click', () => {
+    $('zoom-img').src = url;
+    $('zoom-img').alt = alt;
+    $('zoom').showModal();
+  });
+  const missed = picture?.unreadable || [];
+  return [button, missed.length ? el('p', { class: 'unread', lang: 'en', dir: 'ltr' }, `We could not read: ${missed.join(', ')}.`) : null];
+}
+
 function turnNode(turn, index) {
   const { result, said } = turn;
   const c = result.complaint;
   let theirBubble;
   if (said) {
-    theirBubble = el('div', { class: 'bubble' }, el('p', { lang: said.lang, dir: said.dir }, said.text));
+    theirBubble = el('div', { class: 'bubble' },
+      said.text ? el('p', { lang: said.lang, dir: said.dir }, said.text) : null,
+      thumbNode(said.thumb, c.picture));
   } else {
     theirBubble = el('div', { class: 'bubble' },
-      el('p', theirs(c), c.text),
+      c.text ? el('p', theirs(c), c.text) : null,
+      thumbNode(pictureUrl(c.picture), c.picture),
       !isEnglish(c.lang) && c.english
         ? el('details', { class: 'inenglish', open: true }, el('summary', {}, 'In English'), el('p', { lang: 'en', dir: 'ltr' }, c.english))
         : null);
@@ -184,7 +204,7 @@ function status(text, error = false) {
 }
 
 /* Sends words to the live pipeline and adds the reply as a new turn. */
-async function look(complaint, said, contractId) {
+async function look(complaint, said, contractId, send) {
   if (busy) return false;
   busy = true;
   const id = caseId;
@@ -198,11 +218,11 @@ async function look(complaint, said, contractId) {
     const result = await getJson('/api/look', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ client, complaint, contract_id: contractId }),
+      body: JSON.stringify({ client, complaint, contract_id: contractId, ...send }),
     });
     clearInterval(timer);
     status('');
-    addTurn(id, { result, said });
+    addTurn(id, { result, said, send });
     return true;
   } catch (error) {
     clearInterval(timer);
@@ -215,16 +235,65 @@ async function look(complaint, said, contractId) {
   }
 }
 
+function attach(picture) {
+  attached = picture;
+  choosing++;
+  if (picture) $('picture-preview').src = picture.url;
+  else $('picture-preview').removeAttribute('src');
+  $('picture-preview').hidden = $('picture-remove').hidden = $('picture-note').hidden = !picture;
+  $('picture-file').value = '';
+}
+
+/* Redrawn here before it is sent: at most 1400 px, and without location data. */
+async function redraw(file) {
+  const image = await createImageBitmap(file);
+  const k = Math.min(1, 1400 / Math.max(image.width, image.height));
+  const canvas = el('canvas', { width: Math.max(1, Math.round(image.width * k)), height: Math.max(1, Math.round(image.height * k)) });
+  const g = canvas.getContext('2d');
+  g.fillStyle = '#fff';
+  g.fillRect(0, 0, canvas.width, canvas.height);
+  g.drawImage(image, 0, 0, canvas.width, canvas.height);
+  image.close();
+  const url = canvas.toDataURL('image/jpeg', 0.9);
+  return { url, media_type: 'image/jpeg', data: url.slice(url.indexOf(',') + 1) };
+}
+
+$('add-picture').addEventListener('click', () => $('picture-file').click());
+$('picture-remove').addEventListener('click', () => { attach(null); $('add-picture').focus(); });
+$('picture-file').addEventListener('change', async () => {
+  const file = $('picture-file').files[0];
+  if (!file) return;
+  const ticket = ++choosing;
+  try {
+    if (!/^image\/(png|jpeg|webp)$/.test(file.type)) throw new Error('type');
+    const picture = await redraw(file);
+    if (ticket !== choosing) return;
+    attach(picture);
+    status('');
+  } catch {
+    if (ticket !== choosing) return;
+    attach(null);
+    status('That picture could not be read. Choose a PNG, JPEG or WebP.', true);
+  }
+});
+$('zoom').addEventListener('click', (e) => { if (e.target === $('zoom')) $('zoom').close(); });
+
 $('composer').addEventListener('submit', async (e) => {
   e.preventDefault();
   const text = $('say').value.trim();
-  if (!text) return status('Write what went wrong first.', true);
+  const picture = attached;
+  if (!text && !picture) return status('Write what went wrong first.', true);
   const result = latest();
-  // A reply to our question is read together with what was said before it.
-  const joined = `${result.complaint.text}\n\n${text}`;
-  const complaint = result.status === 'question' && joined.length <= 1500 ? joined : text;
+  const question = result.status === 'question';
+  // A reply to our question is read together with what was said before it, picture included.
+  const joined = [result.complaint.text, text].filter(Boolean).join('\n\n');
+  const complaint = question && joined.length <= 1500 ? joined : text;
+  const send = picture ? { picture: { media_type: picture.media_type, data: picture.data } } : question ? turns().at(-1).send : undefined;
   const rtl = /^[^A-Za-zÀ-ӿ]*[\u0590-\u08FF]/.test(text);
-  if (await look(complaint, { text, dir: rtl ? 'rtl' : 'ltr' })) $('say').value = '';
+  if (await look(complaint, { text, dir: rtl ? 'rtl' : 'ltr', thumb: picture?.url }, undefined, send)) {
+    $('say').value = '';
+    if (attached === picture) attach(null);
+  }
 });
 
 $('reset').addEventListener('click', () => {
@@ -237,8 +306,10 @@ startSwitcher({
   page: 'index.html',
   onCase(result) {
     caseId = result.id;
-    if (!stacks.has(caseId)) stacks.set(caseId, [{ result }]);
+    const sample = pictureId(result.complaint.picture);
+    if (!stacks.has(caseId)) stacks.set(caseId, [{ result, send: sample ? { picture_of: sample } : undefined }]);
     $('say').value = '';
+    attach(null);
     if (!busy) status('');
     $('say-label').textContent = `Write as ${result.client.name}, in any language`;
     renderAll();

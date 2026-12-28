@@ -1,6 +1,6 @@
 // Staff view: what a support agent needs to decide, in the order they need it.
 import { createReplay } from './replay.js';
-import { $, el, icon, getJson, startSwitcher, verdictPill, isEnglish, theirs, when, clock, side, duration, outcomeWords, tradeLine, caseNo, STANCES, VERDICTS, MARKS } from './common.js';
+import { $, el, icon, getJson, startSwitcher, verdictPill, isEnglish, theirs, when, clock, side, duration, outcomeWords, tradeLine, caseNo, pictureUrl, STANCES, VERDICTS, MARKS } from './common.js';
 
 let replay = null;
 
@@ -10,6 +10,32 @@ const table = (head, rows, className) => el('table', { class: className },
   el('tbody', {}, rows));
 const scroller = (label, node) => el('div', { class: 'scroll', tabindex: 0, role: 'group', 'aria-label': label }, node);
 const at = (p) => (p ? `${p.p} at ${clock(p.t)}` : 'none');
+
+const keptFirst = (list) => [...list].sort((a, b) => Boolean(b.kept) - Boolean(a.kept));
+const verdictOn = (kept) => el('strong', {}, kept ? 'Kept' : 'Dropped');
+
+/* The reading and the choosing, which are the AI's part. */
+function whatTheAiDid(result, account) {
+  const f = result.found || {};
+  const picture = result.complaint.picture;
+  const trades = new Map((account?.trades || []).map((t) => [t.contract_id, t]));
+  const points = (result.points || []).map((p) => el('li', {}, p.meaning_en, p.matters === false ? el('span', { class: 'quiet' }, ' (side remark)') : null));
+  const considered = keptFirst(f.considered || []).map((c) => {
+    const trade = trades.get(c.contract_id);
+    return el('li', {}, `${c.contract_id}${trade ? `: ${tradeLine(trade, result.received_at)}` : ''}. `, verdictOn(c.kept), `. ${c.why || ''}`);
+  });
+  const tested = keptFirst(result.explanations || []).map((x) =>
+    el('li', {}, `${String(x.idea).replace(/\.$/, '')}. `, verdictOn(x.kept), `. ${x.why || ''}`));
+  return section('What the AI did',
+    el('h3', {}, 'What it understood'),
+    points.length ? el('ul', { class: 'plainlist' }, points) : null,
+    picture?.shows ? el('p', {}, picture.shows) : null,
+    picture?.unreadable?.length ? el('p', {}, `Could not read: ${picture.unreadable.join(', ')}.`) : null,
+    el('h3', {}, 'Trades it considered'),
+    considered.length ? el('ul', { class: 'plainlist' }, considered) : el('p', {}, f.why),
+    tested.length ? [el('h3', {}, 'Explanations it tested'), el('ul', { class: 'plainlist' }, tested)] : null,
+    el('p', { class: 'quiet by-code' }, 'Prices, times, payouts and the verdict come from code.'));
+}
 
 function found(result, account) {
   const f = result.found || {};
@@ -22,7 +48,6 @@ function found(result, account) {
       el('td', {}, `${side(t)} on ${t.symbol_name}, ${duration(t.duration_seconds)}`), el('td', {}, `${t.stake} ${t.currency}`), el('td', {}, outcomeWords(t)), el('td', {}, mark));
   });
   return section('How the trade was found',
-    el('p', {}, f.why),
     el('p', { class: 'quiet' }, `${f.searched} trades searched for ${result.client.name}, ${result.client.country} (${tz}).`
       + (f.contract_id ? ` Found ${f.contract_id}.` : candidates.size ? ` Candidates: ${[...candidates].join(', ')}.` : '')),
     rows.length
@@ -49,8 +74,12 @@ function recordAgainstReplay(result) {
 }
 
 function said(result) {
-  if (!result.points?.length || !result.matches?.length) return null;
   const c = result.complaint;
+  const url = pictureUrl(c.picture);
+  const picture = url
+    ? el('p', {}, el('a', { class: 'thumb', href: url, target: '_blank', rel: 'noopener' }, el('img', { src: url, alt: c.picture.shows || 'The picture the client sent' })))
+    : null;
+  if (!result.points?.length || !result.matches?.length) return picture ? section('What the client said', c.text ? el('p', theirs(c), c.text) : null, picture) : null;
   const evidence = new Map((result.evidence || []).map((e) => [e.id, e]));
   const shown = new Set(); // a finding is written out once, then named
   const rows = result.points.map((point) => {
@@ -68,7 +97,7 @@ function said(result) {
           fresh.map((e) => el('p', { class: 'finding' }, el('strong', {}, `${e.title}. `), e.finding))) : null,
         seen.length ? el('p', { class: 'finding quiet' }, `See above: ${seen.map((e) => e.title).join(', ')}`) : null));
   });
-  return section('What the client said', table(['Their words', 'Stance and why', 'Evidence'], rows, 'stack said'));
+  return section('What the client said', picture, table(['Their words', 'Stance and why', 'Evidence'], rows, 'stack said'));
 }
 
 function ruleNote(result) {
@@ -127,9 +156,11 @@ async function show(result, notice) {
 
   const host = el('div', { class: 'stagebox' });
   const hasReplay = !question && result.replay?.ticks?.length;
+  const compared = question ? null : recordAgainstReplay(result);
   $('view').replaceChildren(...[
     top,
-    question ? null : recordAgainstReplay(result),
+    compared,
+    whatTheAiDid(result, account),
     hasReplay ? section('Replay', host) : null,
     said(result),
     found(result, account),
@@ -161,6 +192,29 @@ function markRow(id) {
   for (const row of document.querySelectorAll('#all tr[data-case]')) row.classList.toggle('mark', row.dataset.case === id);
 }
 
+function totalsTable({ totals, first_runs: first = {} }) {
+  const row = (name, t) => (t ? el('tr', {}, el('th', { scope: 'row' }, name), el('td', {}, String(t.cases)), el('td', {}, String(t.ai)), el('td', {}, String(t.keywords))) : null);
+  const firstRun = (name, set) => {
+    const a = first[set], b = totals[set];
+    return a && (!b || ['cases', 'ai', 'keywords'].some((key) => a[key] !== b[key])) ? row(`${name}, first run`, a) : null;
+  };
+  return table(['', 'Cases', 'AI', 'Keyword rules'], [
+    row('First hidden exam', totals.exam), firstRun('First hidden exam', 'exam'),
+    row('Second hidden exam, words only', totals.exam2?.words), row('Second hidden exam, with pictures', totals.exam2?.pictures),
+    row('Second hidden exam, all', totals.exam2), firstRun('Second hidden exam', 'exam2'),
+    row('Cases used while building', totals.open),
+  ], 'totals');
+}
+
+/* One line for every miss, in either column. */
+function misses(score) {
+  const rows = score.cases.flatMap((k) => [['ai', 'AI'], ['keywords', 'Keyword rules']]
+    .filter(([key]) => !k[key]?.right)
+    .map(([key, name]) => el('li', {}, el('a', { href: `staff.html?case=${k.id}` }, caseNo(k.id)), `, ${name}: `,
+      k.miss?.[key] || `expected ${outcome(k.expected)}; got ${outcome(k[key])}`)));
+  return [el('h3', {}, 'Every miss'), rows.length ? el('ul', { class: 'plainlist' }, rows) : el('p', {}, 'None.')];
+}
+
 async function scores() {
   const box = $('all');
   const title = el('h2', { id: 'all-h' }, 'All cases');
@@ -170,9 +224,7 @@ async function scores() {
     box.replaceChildren(title, el('p', {}, error.status === 404 ? 'No scores yet. They appear here once all cases have been run.' : error.message));
     return;
   }
-  const { open, exam } = score.totals;
-  const sentence = (t) => `AI ${t.ai} of ${t.cases}, keyword rules ${t.keywords} of ${t.cases}.`;
-  const block = (set, heading) => {
+  const detail = (set, heading) => {
     const rows = score.cases.filter((k) => k.set === set).map((k) => {
       const cell = (label, ...content) => el('td', { 'data-label': label }, content);
       return el('tr', { 'data-case': k.id },
@@ -180,14 +232,19 @@ async function scores() {
         cell('Language', languageName(k.language)), cell('Kind', KINDS[k.kind] || k.kind),
         cell('Expected', outcome(k.expected)), cell('AI', graded(k.ai)), cell('Keyword rules', graded(k.keywords)));
     });
-    return rows.length ? [el('h3', {}, heading), table(['Case', 'Language', 'Kind', 'Expected', 'AI', 'Keyword rules'], rows, 'stack scores')] : [];
+    return rows.length
+      ? el('details', { class: 'set' }, el('summary', {}, `${heading}, every case`), table(['Case', 'Language', 'Kind', 'Expected', 'AI', 'Keyword rules'], rows, 'stack scores'))
+      : null;
   };
   box.replaceChildren(...[title,
-    exam ? el('p', { class: 'total' }, `Hidden exam: ${sentence(exam)}`) : null,
-    el('p', { class: 'total' }, `Used while building: ${sentence(open)}`),
-    exam ? el('p', {}, 'The hidden cases were written by a separate AI and run once, after the code was frozen. The two columns are close because code does the price and time maths and gives the verdict in both. The AI reads rough words in any language and writes the answer.')
-      : el('p', {}, 'The hidden exam has not been run yet.'),
-    block('exam', 'Hidden exam'), block('open', 'Cases used while building')].flat().filter(Boolean));
+    totalsTable(score),
+    score.totals.exam || score.totals.exam2
+      ? el('p', {}, 'Each hidden exam was written by a separate AI and first run after the code was frozen.')
+      : el('p', {}, 'No hidden exam has been run yet.'),
+    score.cases.some((k) => k.picture) || score.totals.exam2?.pictures ? el('p', {}, 'The keyword rules cannot read pictures.') : null,
+    el('p', {}, 'Code does the price and time maths and gives the verdict in both columns.'),
+    misses(score),
+    detail('exam', 'First hidden exam'), detail('exam2', 'Second hidden exam'), detail('open', 'Cases used while building')].flat().filter(Boolean));
   if (location.hash === '#all') box.scrollIntoView();
   markRow($('view').dataset.case);
 }

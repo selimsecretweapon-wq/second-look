@@ -250,12 +250,12 @@ export function createReplay(host, result, { autoplay = true, timeZone = null } 
   /* ---------- geometry, computed once per size ---------- */
 
   function knots(z, narrow) {
-    const F = narrow ? 0.66 : 0.73;
+    const F = what && W < 330 ? 0.58 : narrow ? 0.66 : 0.73;
     let t0 = start - Math.max(2, duration * 0.04);
     const base = [[t0, 0.025], [end, F], [tailEnd, 0.965]];
     if (what) {
       t0 = what.start_time - Math.max(2, duration * 0.04);
-      const span = narrow ? 0.17 : 0.13;
+      const span = narrow ? 0.22 : 0.13;
       return [[t0, 0.025], [what.start_time, 0.09], [start, 0.09 + span], [what.end_time, F - span], [end, F], [tailEnd, 0.965]];
     }
     if (quoted) {
@@ -309,11 +309,15 @@ export function createReplay(host, result, { autoplay = true, timeZone = null } 
     return { ticks: list, x: x.x, inverse: x.t, y, top, height, entry: entryTick, exit: exitTick };
   }
 
+  /* On a phone the two moments of a delayed trade are named above the plot, not on it. */
+  const keyHeight = () => (what && W < 560 ? 48 : 0);
+
   function singleLayout(z) {
     const narrow = W < 560;
+    const tall = H - keyHeight();
     const big = narrow ? (W < 330 ? 24 : 28) : 40, size = narrow ? 13 : 15;
     const below = scene === 'led_then_lost' ? 62 : 24;
-    const plot = H - below;
+    const plot = tall - below;
     const xs = scaleX(knots(z, narrow), W);
     const keys = [+exit.p - +entry.p];
     const prices = [+entry.p, +exit.p];
@@ -331,13 +335,13 @@ export function createReplay(host, result, { autoplay = true, timeZone = null } 
     });
     const out = { narrow, big, size, lane, lanes: [lane], plot, labels: {}, stamps: {} };
 
-    const P = placer(W, H);
+    const P = placer(W, tall);
     const zeroY = lane.y(+entry.p), fx = lane.x(end), bx = fx, by = lane.y(+exit.p);
-    P.add(0, plot, W, H - plot, 1000);
+    P.add(0, plot, W, tall - plot, 1000);
     P.add(fx - 8, 0, 16, plot, 120);
     P.add(bx - 15, by - 15, 30, 30, 300);
     P.line(0, zeroY, W, zeroY, 8);
-    trace(P, lane, t0, end);
+    trace(P, lane, t0, keyHeight() ? tailEnd : end);
 
     // The big words, set into each zone.
     const winTop = !fall;
@@ -389,6 +393,20 @@ export function createReplay(host, result, { autoplay = true, timeZone = null } 
     out.labels.entry = label(P, [`In ${entry.p}`], lane.x(entry.t) + (narrow ? 36 : 56), zeroY + (winning(exit.p, entry.p) === fall ? -18 : 18), C.ink, {
       size, weight: 600, bounds: [0, zeroY - 46, Math.max(130, lane.x(entry.t) + 140), zeroY + 46],
     });
+    if (what && narrow) {
+      // Between the two upright lines, on the side of the entry line the price had not reached yet.
+      const from = lane.x(what.start_time) + 4, to = lane.x(start) - 4;
+      const up = +what.entry.p <= +entry.p;
+      const lines = measure(`In ${entry.p}`, size, 600) + 12 <= to - from ? [`In ${entry.p}`] : ['In', entry.p];
+      out.labels.entry = label(P, lines, (from + to) / 2, zeroY + (up ? -28 : 28), C.ink, {
+        size, weight: 600, bounds: up ? [from, zeroY - 52, to, zeroY - 4] : [from, zeroY + 4, to, zeroY + 52],
+      });
+      // Beside the finish line, where no price has been drawn.
+      const x = fx + 10;
+      out.labels.end = label(P, [`End ${gmt(end)}`, ZONE], W, away < 0 ? plot - 24 : 24, C.ink, {
+        size, weight: 600, bounds: away < 0 ? [x, plot - 70, W, plot] : [x, 0, W, 70],
+      });
+    }
 
     if (lateExit && z) {
       const gapInfo = exitGap();
@@ -414,7 +432,7 @@ export function createReplay(host, result, { autoplay = true, timeZone = null } 
     if (scene === 'tie') {
       out.labels.tie = label(P, wrap('Same price. A tie does not win.', narrow), fx - (narrow ? 90 : 160), zeroY + (zone[1] > zeroY ? 1 : -1) * 34, C.ink, { size: size + 2, weight: 700 });
     }
-    if (what) {
+    if (what && !narrow) {
       const beside = (lines, t, y, colour) => {
         const x = lane.x(t) + 4;
         return label(P, lines, x + 60, y, colour, { size, weight: 700, bounds: [x, 0, x + Math.max(...lines.map((l) => measure(l, size, 700))) + 16, plot] });
@@ -676,6 +694,11 @@ export function createReplay(host, result, { autoplay = true, timeZone = null } 
     if (!L) return;
     g.setTransform(ratio, 0, 0, ratio, 0, 0);
     g.clearRect(0, 0, W, H);
+    const key = keyHeight();
+    if (key) {
+      drawKey();
+      g.translate(0, key); // everything else is the plot, below the key
+    }
     const twist = clamp((s - TWIST_AT) / TWIST, 0, 1);
     const z = zooms ? ease(twist / 0.6) : 1;
     const v = view(z);
@@ -763,9 +786,17 @@ export function createReplay(host, result, { autoplay = true, timeZone = null } 
     if (quoted) drawLabel(v.labels.saw, after >= quoted.t ? twisted(0.1) : 0);
     if (v.money) drawMoney(v.money, twisted(0.05, 0.25), twisted(0.2, 0.7));
 
-    for (const t of v.times) write(t.text, t.x, H - 4, C.quiet, 13, 400, 'left', 'bottom');
+    for (const t of v.times) write(t.text, t.x, H - key - 4, C.quiet, 13, 400, 'left', 'bottom');
     drawHover(v);
     return undefined;
+  }
+
+  function drawKey() {
+    [[`You say you pressed, ${gmt(what.start_time)}`, C.client], [`It opened, ${what.delay_seconds} s later`, C.ink]].forEach(([text, colour], i) => {
+      g.fillStyle = colour;
+      g.fillRect(4, 3 + i * 21, 4, 15);
+      write(text, 16, 11 + i * 21, colour, 14, 600, 'left', 'middle');
+    });
   }
 
   function drawMoney(m, alpha, grow) {
@@ -843,9 +874,10 @@ export function createReplay(host, result, { autoplay = true, timeZone = null } 
 
   function drawHover(v) {
     if (!hover || playing) return;
-    const lane = v.lanes.find((l) => hover.y >= l.top && hover.y <= l.top + l.height);
+    const at = { x: hover.x, y: hover.y - keyHeight() };
+    const lane = v.lanes.find((l) => at.y >= l.top && at.y <= l.top + l.height);
     if (!lane) return;
-    const t = lane.inverse(hover.x);
+    const t = lane.inverse(at.x);
     const k = lastAt(lane.ticks, t);
     if (!k) return;
     const x = lane.x(Math.max(k.t, lane.inverse(0))), y = lane.y(+k.p);
@@ -907,7 +939,7 @@ export function createReplay(host, result, { autoplay = true, timeZone = null } 
     const w = Math.round(root.clientWidth);
     if (!w) return;
     const narrow = w < 560;
-    const base = side && other ? (narrow ? 500 : 540) : narrow ? 380 : 420;
+    const base = side && other ? (narrow ? 500 : 540) : narrow ? (what ? 428 : 380) : 420;
     let h = base;
     if (!narrow) {
       // Measured with the canvas at its default, so our own height cannot feed back.

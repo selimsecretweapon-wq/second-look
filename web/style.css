@@ -95,6 +95,18 @@ textarea { display: block; flex: 1; min-width: 0; border: 1px solid var(--ink-2)
 .history li { padding: 6px 0; border-bottom: 1px solid var(--line); }
 .history li strong { display: block; font-weight: 500; }
 
+.attach { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 8px; font-size: var(--s1); }
+.attach img { height: 40px; max-width: 80px; object-fit: cover; border: 1px solid var(--line); border-radius: 6px; }
+#picture-note { font-size: var(--s1); margin-top: 4px; }
+.thumb { display: block; width: fit-content; max-width: 100%; padding: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.thumb img { display: block; max-width: 100%; max-height: 180px; }
+.bubble p + .thumb { margin-top: 8px; }
+.unread { color: var(--ink-2); font-size: var(--s1); margin-top: 4px; }
+dialog { padding: 0; border: 0; border-radius: 12px; max-width: min(1100px, calc(100vw - 24px)); max-height: calc(100vh - 24px); }
+dialog::backdrop { background: rgb(22 32 58 / 0.7); }
+dialog form { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; padding: 12px; }
+dialog img { display: block; max-width: 100%; max-height: calc(100vh - 110px); }
+
 /* staff view */
 .sheet { background: var(--panel); border-radius: 8px; padding: 16px 20px; margin-top: 12px; min-width: 0; }
 .sheet > h2 { margin-bottom: 8px; }
@@ -135,7 +147,13 @@ figcaption { font-size: var(--s1); }
 dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 20px; font-size: var(--s1); }
 dt { color: var(--ink-2); }
 dd { margin: 0; overflow-wrap: anywhere; }
-.total { font-size: var(--s3); font-weight: 600; }
+.plainlist { margin: 0; padding-inline-start: 20px; max-width: 90ch; }
+.plainlist li + li { margin-top: 4px; }
+.by-code { margin-top: 14px; }
+table.totals { max-width: 640px; margin-bottom: 10px; }
+table.totals td, table.totals th:not([scope="row"]):not(:first-child) { text-align: end; }
+details.set { margin-top: 12px; }
+details.set summary { font-weight: 600; }
 #all:empty { display: none; }
 
 .staff-view .stagebox { padding: 0; max-width: 900px; }

@@ -52,10 +52,12 @@ export async function gather({ points, trade, account, received }) {
   const { start_time: start, duration_seconds: dur, recorded: rec } = trade;
   const end = start + dur, rise = trade.contract_type === 'CALL', side = rise ? 'Rise' : 'Fall';
   const home = local(start, account.time_zone);
+  // Facts go into the answer, so they are on the client's own clock. Evidence is for staff and stays in GMT.
+  const mine = t => hms(t + home.offset * 3600), day = t => dayText(t + home.offset * 3600);
   const facts = {
-    contract_id: trade.contract_id, index_name: trade.symbol_name, trade_date: dayText(start), direction: side,
+    contract_id: trade.contract_id, index_name: trade.symbol_name, trade_date: day(start), direction: side,
     stake: `${trade.stake} ${trade.currency}`, payout: `${trade.payout} ${trade.currency}`, paid: `${rec.paid} ${trade.currency}`,
-    start_time: `${hms(start)} GMT`, end_time: `${hms(end)} GMT`, start_time_at_home: home.clock,
+    start_time: mine(start), end_time: mine(end),
   };
   if (dur % 60 === 0) facts.length_in_minutes = String(dur / 60);
   const evidence = [];
@@ -101,7 +103,7 @@ export async function gather({ points, trade, account, received }) {
     client_window: null, what_if: null, quoted: null, ahead_seconds: 0,
   };
   if (m.outcome === 'refund') return stop("Fewer than two prices were published while the trade was open. Deriv's rules call for a refund, and a person should look at it.", replay);
-  Object.assign(facts, { entry_price: m.entry.p, entry_time: `${hms(m.entry.t)} GMT`, exit_price: m.exit.p, exit_time: `${hms(m.exit.t)} GMT` });
+  Object.assign(facts, { entry_price: m.entry.p, entry_time: mine(m.entry.t), exit_price: m.exit.p, exit_time: mine(m.exit.t) });
 
   const move = Math.sign(Number(m.exit.p) - Number(m.entry.p));
   const tie = move === 0;
@@ -113,11 +115,11 @@ export async function gather({ points, trade, account, received }) {
   const offEnd = rec.exit_time - end;
   const diffs = [];
   if (wrongEntry) {
-    Object.assign(facts, { recorded_entry_price: rec.entry_price, recorded_entry_time: `${hms(rec.entry_time)} GMT` });
+    Object.assign(facts, { recorded_entry_price: rec.entry_price, recorded_entry_time: mine(rec.entry_time) });
     diffs.push(`its entry is ${rec.entry_price} at ${hms(rec.entry_time)}, the rule gives ${m.entry.p} at ${hms(m.entry.t)}`);
   }
   if (wrongExit) {
-    Object.assign(facts, { recorded_exit_price: rec.exit_price, recorded_exit_time: `${hms(rec.exit_time)} GMT` });
+    Object.assign(facts, { recorded_exit_price: rec.exit_price, recorded_exit_time: mine(rec.exit_time) });
     if (offEnd > 0) facts.seconds_after_the_end = String(offEnd); else facts.seconds_before_the_end = String(-offEnd);
     diffs.push(`its exit is ${rec.exit_price} at ${hms(rec.exit_time)}, ${offEnd > 0 ? `${plural(offEnd, 'second')} after the trade had ended` : `${plural(m.exit.t - rec.exit_time, 'second')} before the last price`}, the rule gives ${m.exit.p} at ${hms(m.exit.t)}`);
   }
@@ -138,7 +140,18 @@ export async function gather({ points, trade, account, received }) {
   if (m.outcome === 'lost') {
     facts.time_ahead = minutesText(ahead);
     add('path', 'Ahead and behind', `The trade was ahead for ${minutesText(ahead)} of its ${minutesText(dur)}. Only the last price at the end decides.`);
+    // What someone watching could have seen: just before the end, and just after it.
+    const good = x => (rise ? Number(x.p) > Number(m.entry.p) : Number(x.p) < Number(m.entry.p));
+    const before = inside.findLast(good), after = got.ticks.find(x => x.t > end && good(x));
+    if (before) facts.last_ahead_seconds_before_the_end = String(end - before.t);
+    if (after) Object.assign(facts, { ahead_again_price: after.p, ahead_again_seconds_after_the_end: String(after.t - end) });
+    add('around_end', 'Just before and just after the end', `${before ? `Before the end it was last ahead at ${hms(before.t)} GMT, ${plural(end - before.t, 'second')} before the end, at ${before.p}.` : 'It was never ahead while it was open.'} ${after
+      ? `After the end the price got to the winning side at ${hms(after.t)} GMT, ${plural(after.t - end, 'second')} after the trade was over, at ${after.p}.` : `In the ${plural(got.ticks.at(-1).t - end, 'second')} after the end the price did not get to the winning side.`}`);
   }
+  // People mix up trades made close together.
+  const close = account.trades.filter(t => t !== trade && t.contract_id !== trade.contract_id && Math.abs(t.start_time - start) <= 3600)
+    .sort((a, b) => Math.abs(a.start_time - start) - Math.abs(b.start_time - start)).slice(0, 2);
+  if (close.length) add('neighbours', 'Trades close to this one', close.map(t => `${minutesText(Math.abs(t.start_time - start))} ${t.start_time < start ? 'earlier' : 'later'}: ${t.contract_type === 'CALL' ? 'Rise' : 'Fall'} on ${t.symbol_name}, recorded as ${t.recorded.status}.`).join(' '));
 
   // Prices quoted without a time.
   const loose = [...new Map(points.flatMap(p => p.stated).filter(s => s.price && !s.clock).map(s => [Number(s.price), s])).values()];
@@ -191,7 +204,7 @@ export async function gather({ points, trade, account, received }) {
     } else if (h) {
       const { from, win, there } = await lookedAt(h, trade.symbol);
       const tz = offsetLabel(h.offset), when = from < start ? 'earlier' : 'later', apart = plural(+(Math.abs(start - from) / 3600).toFixed(2), 'hour');
-      Object.assign(facts, { client_clock: tz, hours_apart: String(+(Math.abs(start - from) / 3600).toFixed(2)), looked_from: `${hm(from)} GMT` });
+      Object.assign(facts, { hours_apart: String(+(Math.abs(start - from) / 3600).toFixed(2)), looked_from: mine(from).slice(0, 5), ...(h.offset === home.offset ? {} : { chart_clock: tz }) });
       replay.client_window = { offset_label: tz, apart, when, start: from, end: from + dur, ticks: win.ticks, quoted: h.quoted, symbol_name: trade.symbol_name };
       const others = hits.length - 1;
       add('client_clock', 'Two different clocks',
@@ -216,7 +229,7 @@ export async function gather({ points, trade, account, received }) {
 
   if (pressedAt !== null) {
     const delay = start - pressedAt;
-    Object.assign(facts, { pressed_time: `${hms(pressedAt)} GMT`, delay_in_seconds: String(delay) });
+    Object.assign(facts, { pressed_time: mine(pressedAt), delay_in_seconds: String(delay) });
     if (delay > 0) {
       const win = await getTicks({ symbol: trade.symbol, start: pressedAt - 10, end: pressedAt + dur + PAD });
       const w = settle({ ticks: win.ticks, start_time: pressedAt, duration_seconds: dur, contract_type: trade.contract_type });

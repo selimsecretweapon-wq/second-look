@@ -20,7 +20,7 @@
     <a data-page="index.html" href="index.html" aria-current="page">Client view</a>
     <a data-page="staff.html" href="staff.html">Staff view</a>
   </nav>
-  <p class="demo"><span class="wide-only">Finds the trade a client complains about and replays it on real published prices. </span>Demo: clients, trades and errors are invented. <a href="staff.html#all">Scores for all 25 cases</a></p>
+  <p class="demo"><span class="wide-only">Finds the trade a client complains about and replays it on real published prices. </span>Demo: clients, trades and errors are invented. <a href="staff.html#all">Scores for all cases</a></p>
 </header>
 
 <p id="status" class="status" role="status">Loading the cases.</p>
@@ -35,9 +35,16 @@
     <form id="composer" class="composer">
       <label for="say" id="say-label">Write in any language</label>
       <div class="send-row">
-        <textarea id="say" rows="1" maxlength="1500" dir="auto" required></textarea>
+        <textarea id="say" rows="1" maxlength="1500" dir="auto"></textarea>
         <button type="submit" class="primary" id="send">Send</button>
       </div>
+      <div class="attach">
+        <button type="button" class="plain" id="add-picture">Add a picture</button>
+        <input type="file" id="picture-file" accept="image/png,image/jpeg,image/webp" hidden>
+        <img id="picture-preview" alt="The picture you are about to send" hidden>
+        <button type="button" class="linklike" id="picture-remove" hidden>Remove</button>
+      </div>
+      <p id="picture-note" class="quiet" hidden>The AI reads it as something to check, not as proof.</p>
       <button type="button" class="plain" id="reset" hidden>Back to the sample</button>
       <p id="send-status" role="status"></p>
     </form>
@@ -46,6 +53,12 @@
   <p id="tradeline" class="tradeline"></p>
 </main>
 <p id="announce" class="sr" aria-live="polite"></p>
+<dialog id="zoom" aria-label="The picture, larger">
+  <form method="dialog">
+    <button class="plain">Close</button>
+    <img id="zoom-img" alt="">
+  </form>
+</dialog>
 
 <footer>
   <p>Second Look checks published prices and Deriv's published rules. It does not judge whether the price feed is fair. Not made by or for Deriv. <a href="https://deriv.com/terms-and-conditions/trading-terms" target="_blank" rel="noopener noreferrer">Deriv's trading terms</a></p>
