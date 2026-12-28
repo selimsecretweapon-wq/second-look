@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const WEB = join(ROOT, 'web');
-const CASES = join(ROOT, 'cases');
+const ACCOUNTS = resolve(ROOT, process.env.ACCOUNTS_DIR || 'accounts');
 const RESULTS = resolve(ROOT, process.env.RESULTS_DIR || 'out');
 
 const TYPES = {
@@ -29,15 +29,39 @@ function send(res, status, body, type = 'application/json; charset=utf-8') {
 const json = (res, status, value) => send(res, status, JSON.stringify(value));
 const fail = (res, status, error) => json(res, status, { error });
 
-async function allResults() {
+const RESULT_ID = /^(case|exam)-\d\d$/;
+const ACCOUNT_ID = /^[a-z]{2,20}$/;
+
+const readJson = async (file) => JSON.parse(await readFile(file, 'utf8'));
+
+function firstWords(text) {
+  const words = String(text).trim().split(/\s+/);
+  let out = words.shift() || '';
+  while (words.length && out.length + words[0].length < 40) out += ` ${words.shift()}`;
+  return out.length > 48 ? `${out.slice(0, 48)}…` : words.length ? `${out}…` : out;
+}
+
+/* The switcher needs only a line per case, the page asks for one case at a time. */
+async function caseList() {
   let names = [];
   try { names = await readdir(RESULTS); } catch { return []; }
-  const results = [];
-  for (const name of names.filter((n) => /^case-.*\.json$/.test(n))) {
-    try { results.push(JSON.parse(await readFile(join(RESULTS, name), 'utf8'))); }
-    catch (error) { console.error(`Skipped ${name}: ${error.message}`); }
+  const list = [];
+  for (const name of names.filter((n) => n.endsWith('.json') && RESULT_ID.test(n.slice(0, -5)))) {
+    const id = name.slice(0, -5);
+    try {
+      const result = await readJson(join(RESULTS, name));
+      list.push({ id, set: id.startsWith('exam') ? 'exam' : 'open', lang_name: result.complaint.lang_name, first_words: firstWords(result.complaint.text) });
+    } catch (error) { console.error(`Skipped ${name}: ${error.message}`); }
   }
-  return results.sort((a, b) => String(a.id).localeCompare(String(b.id)));
+  return list.sort((a, b) => (a.set === b.set ? a.id.localeCompare(b.id) : a.set === 'open' ? -1 : 1));
+}
+
+async function sendFile(res, file, missing) {
+  try { json(res, 200, await readJson(file)); }
+  catch (error) {
+    if (error.code !== 'ENOENT') console.error(error.message);
+    fail(res, 404, missing);
+  }
 }
 
 function readBody(req, limit = 16_000) {
@@ -55,11 +79,10 @@ function readBody(req, limit = 16_000) {
 
 let busy = false;
 
+const localHost = (req) => /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(req.headers.host || '');
+
 async function handleLook(req, res) {
   // The Host and content-type checks stop other web pages from starting a run on this machine.
-  if (!/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(req.headers.host || '')) {
-    return fail(res, 403, 'This server only answers requests made on this computer.');
-  }
   if (!/^application\/json\b/i.test(req.headers['content-type'] || '')) {
     return fail(res, 415, 'Send the request as JSON.');
   }
@@ -67,20 +90,25 @@ async function handleLook(req, res) {
   try { body = JSON.parse(await readBody(req)); }
   catch { return fail(res, 400, 'The request could not be read.'); }
 
-  const id = body?.case_id;
+  const clientId = body?.client;
+  const contractId = body?.contract_id ?? undefined;
   const complaint = typeof body?.complaint === 'string' ? body.complaint.trim() : '';
-  if (typeof id !== 'string' || !/^case-[a-z]$/.test(id)) return fail(res, 400, 'Choose one of the sample trades.');
+  if (typeof clientId !== 'string' || !ACCOUNT_ID.test(clientId)) return fail(res, 400, 'Choose one of the sample clients.');
   if (!complaint) return fail(res, 400, 'Write what went wrong first.');
   if (complaint.length > 1500) return fail(res, 400, 'Keep it to 1500 characters or fewer.');
   if (busy) return fail(res, 429, 'Another check is still running. Try again in a few seconds.');
 
   busy = true;
   try {
-    let trade;
-    try { trade = JSON.parse(await readFile(join(CASES, `${id}.json`), 'utf8')).trade; }
-    catch { return fail(res, 404, 'That sample trade does not exist.'); }
+    let client;
+    try { client = await readJson(join(ACCOUNTS, `${clientId}.json`)); }
+    catch { return fail(res, 404, 'That sample client does not exist.'); }
+    if (contractId !== undefined && !client.trades.some((t) => t.contract_id === contractId)) {
+      return fail(res, 400, 'That trade is not in this account.');
+    }
+    process.env.SECOND_LOOK_AI ??= 'claude';
     const { look } = await import('./pipeline.mjs');
-    json(res, 200, await look({ id, complaint, trade }));
+    json(res, 200, await look({ id: 'live', set: 'open', client, received_at: new Date().toISOString(), complaint, contract_id: contractId }));
   } catch (error) {
     console.error(error);
     const known = ['AiError', 'TicksError'].includes(error?.name);
@@ -102,10 +130,21 @@ async function serveStatic(res, pathname) {
 
 const server = createServer(async (req, res) => {
   try {
-    const pathname = (req.url || '/').split('?')[0];
+    if (!localHost(req)) return fail(res, 403, 'This server only answers requests made on this computer.');
+    const { pathname, searchParams } = new URL(req.url || '/', 'http://localhost');
+    const id = searchParams.get('id') || '';
     if (pathname === '/api/look' && req.method === 'POST') return await handleLook(req, res);
     if (req.method !== 'GET' && req.method !== 'HEAD') return fail(res, 405, 'Method not allowed.');
-    if (pathname === '/api/cases') return json(res, 200, await allResults());
+    if (pathname === '/api/cases') return json(res, 200, await caseList());
+    if (pathname === '/api/case') {
+      if (!RESULT_ID.test(id)) return fail(res, 404, 'That case does not exist.');
+      return await sendFile(res, join(RESULTS, `${id}.json`), 'That case does not exist.');
+    }
+    if (pathname === '/api/account') {
+      if (!ACCOUNT_ID.test(id)) return fail(res, 404, 'That account does not exist.');
+      return await sendFile(res, join(ACCOUNTS, `${id}.json`), 'That account does not exist.');
+    }
+    if (pathname === '/api/score') return await sendFile(res, join(RESULTS, 'score.json'), 'No scores yet.');
     await serveStatic(res, pathname);
   } catch (error) {
     console.error(error);

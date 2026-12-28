@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Second Look, staff view</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%2316203A'/%3E%3Cpath d='M11 2v12' stroke='%23C4123F' stroke-width='2'/%3E%3Cpath d='M2 11h3V7h3V5h2' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="staff.js"></script>
+</head>
+<body class="staff">
+<header class="top">
+  <h1>Second Look</h1>
+  <nav class="switcher" aria-label="Cases">
+    <button type="button" id="prev">Previous</button>
+    <select id="case-select" aria-label="Choose a case"></select>
+    <button type="button" id="next">Next</button>
+  </nav>
+  <nav class="views-nav" aria-label="Views">
+    <a data-page="index.html" href="index.html">Client view</a>
+    <a data-page="staff.html" href="staff.html" aria-current="page">Staff view</a>
+  </nav>
+  <p class="demo">Demo. Clients and trades are invented, the prices are real.</p>
+</header>
+
+<p id="status" class="status" role="status">Loading the cases.</p>
+
+<main id="view" class="staff-view" hidden></main>
+<section id="all" class="sheet" aria-labelledby="all-h"></section>
+
+<footer>
+  <p>Second Look checks published prices and Deriv's published rules. It does not judge whether the price feed is fair. Not made by or for Deriv. <a href="https://deriv.com/terms-and-conditions/trading-terms" target="_blank" rel="noopener noreferrer">Deriv's trading terms</a></p>
+</footer>
+</body>
+</html>

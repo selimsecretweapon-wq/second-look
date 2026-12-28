@@ -1,8 +1,6 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
+import { mode, recall, remember } from './tape.mjs';
 
 const ENDPOINT = 'wss://api.derivws.com/trading/v1/options/ws/public';
-const DATA_DIR = fileURLToPath(new URL('../data/ticks/', import.meta.url));
 const TIMEOUT_MS = 8000;
 const MAX_IN_FLIGHT = 10;
 const CAP = 2000; // most ticks one call returns; the earliest are dropped beyond it
@@ -160,46 +158,39 @@ export function joinSeries(a, b) {
   return { pip: a.pip, times, prices: times.map((t) => byTime.get(t)) };
 }
 
-async function readSaved(path, { symbol, start, end }) {
-  try {
-    const s = JSON.parse(await readFile(path, 'utf8'));
-    const ok = s.symbol === symbol && s.start === start && s.end === end && Number.isInteger(s.pip)
-      && Array.isArray(s.times) && Array.isArray(s.prices) && s.times.length === s.prices.length
-      && s.times.length > 0 && s.times.every((t) => Number.isInteger(t) && t >= start && t <= end)
-      && s.prices.every((p) => typeof p === 'string');
-    return ok ? s : null;
-  } catch {
-    return null;
-  }
+function validCopy(s, { symbol, start, end }) {
+  const ok = s && s.symbol === symbol && s.start === start && s.end === end && Number.isInteger(s.pip)
+    && Array.isArray(s.times) && Array.isArray(s.prices) && s.times.length === s.prices.length
+    && s.times.length > 0 && s.times.every((t) => Number.isInteger(t) && t >= start && t <= end)
+    && s.prices.every((p) => typeof p === 'string');
+  return ok ? s : null;
 }
 
+// Inside a recorded case, the prices are kept next to the AI answers (tape.mjs). A saved run never touches the network.
 export async function getTicks({ symbol, start, end }) {
   if (typeof symbol !== 'string' || !/^\w{2,30}$/.test(symbol)) throw new TicksError('bad_symbol');
   if (!Number.isInteger(start) || !Number.isInteger(end) || start < 0 || end < start) {
     throw new TicksError('outside_window', 'invalid time window');
   }
-  const path = `${DATA_DIR}${symbol}_${start}_${end}.json`;
-  const saved = await readSaved(path, { symbol, start, end });
+  const key = `${symbol}:${start}:${end}`;
+  const saved = validCopy(recall('prices', key), { symbol, start, end });
 
   let live = null;
   let liveError = null;
-  try {
-    live = await fetchLive(symbol, start, end);
-  } catch (err) {
-    if (!(err instanceof TicksError)) throw err;
-    liveError = err;
+  if (mode() === 'saved') liveError = new TicksError('unreachable', 'saved run, no network');
+  else {
+    try {
+      live = await fetchLive(symbol, start, end);
+    } catch (err) {
+      if (!(err instanceof TicksError)) throw err;
+      liveError = err;
+    }
   }
 
   const { series, source, checked_live } = reconcile(live, liveError, saved);
   if (series.times.length === 0) throw new TicksError('no_ticks', 'no ticks in this window');
-
-  // A window that has not finished yet is incomplete, so it is never saved.
-  if (source === 'live' && !saved && end < nowSeconds() - 5) {
-    try {
-      await mkdir(DATA_DIR, { recursive: true });
-      await writeFile(path, JSON.stringify({ symbol, start, end, pip: series.pip, times: series.times, prices: series.prices }));
-    } catch { /* the saved copy is optional */ }
-  }
+  // A window that has not finished yet is incomplete, so it is never kept.
+  if (end < nowSeconds() - 5) remember('prices', key, { symbol, start, end, pip: series.pip, times: series.times, prices: series.prices });
 
   const ticks = series.times.map((t, i) => ({ t, p: series.prices[i] }));
   return { symbol, start, end, ticks, source, checked_live };

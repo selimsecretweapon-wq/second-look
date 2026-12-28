@@ -1,303 +1,230 @@
-// Page logic. All text from results goes in as text nodes, never as HTML.
-import { createReplay, el, gmt } from './replay.js';
+// Client view. The stage shows the latest turn of the conversation.
+import { createReplay } from './replay.js';
+import { $, el, getJson, startSwitcher, verdictPill, isEnglish, theirs, when, side, duration, outcomeWords, tradeLine } from './common.js';
 
-const $ = (id) => document.getElementById(id);
-
-const STANCES = {
-  supported: ['The prices back this', 'M4 10l4 4 8-9'],
-  contradicted: ['The prices say otherwise', 'M5 5l10 10M15 5L5 15'],
-  explained: ['Here is why it looked that way', 'M10 9v6M10 5v.5'],
-  not_covered: ["Prices can't show this", 'M7 7a3 3 0 1 1 4 3c-1 .5-1 1-1 2M10 15v.5'],
-  out_of_scope: ['Outside what we check', 'M4 10h12'],
-};
-const VERDICTS = {
-  client_right: ['Client right', 'M12 21l6 6 11-13'],
-  trade_correct: ['Trade correct', 'M11 17h18M11 24h18'],
-  cant_be_proven: ["Can't be proven", 'M15 15a5 5 0 1 1 7 5c-2 1-2 2-2 4M20 29v1'],
-};
-
-const cases = [];       // what is on screen, per tab
-const originals = [];   // the sample results, to bring back after "Look again"
-let current = 0;
+const stacks = new Map();   // case id -> turns, the first one is the saved sample
+const accounts = new Map(); // client id -> account
+let caseId = null;
 let replay = null;
+let busy = false;
 
-function icon(path, size, circle = false) {
-  const ns = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(ns, 'svg');
-  svg.setAttribute('viewBox', `0 0 ${size} ${size}`);
-  svg.setAttribute('aria-hidden', 'true');
-  const add = (tag, attrs) => {
-    const node = document.createElementNS(ns, tag);
-    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
-    svg.append(node);
+const turns = () => stacks.get(caseId);
+const latest = () => turns().at(-1).result;
+
+/* One option of a question, in plain words and the client's local time. */
+function optionParts(trade, client, now) {
+  return [
+    el('strong', {}, `${when(trade.start_time, client.time_zone, now)} your time`),
+    el('span', {}, `${side(trade)} on ${trade.symbol_name}, ${trade.stake} ${trade.currency}`),
+    el('span', { class: 'quiet' }, outcomeWords(trade)),
+  ];
+}
+
+function optionButtons(result, className) {
+  return result.question.options.map(({ contract_id, trade }) => {
+    const button = el('button', { type: 'button', class: className }, optionParts(trade, result.client, result.received_at));
+    button.addEventListener('click', () => pick(result, contract_id, trade));
+    return button;
+  });
+}
+
+function pick(result, contractId, trade) {
+  if (busy) return;
+  const said = {
+    text: `The ${side(trade)} trade on ${trade.symbol_name}, ${when(trade.start_time, result.client.time_zone, result.received_at)} my time`,
+    lang: 'en', dir: 'ltr',
   };
-  const stroke = { fill: 'none', stroke: 'currentColor', 'stroke-width': circle ? 3 : 2.2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' };
-  if (circle) add('circle', { cx: size / 2, cy: size / 2, r: size / 2 - 2, ...stroke });
-  add('path', { d: path, ...stroke });
-  return svg;
+  const ready = result.follow_ups?.[contractId];
+  if (ready) addTurn(caseId, { result: { client: result.client, received_at: result.received_at, ...ready }, said });
+  else look(result.complaint.text, said, contractId);
 }
 
-const dirOf = (text) => (/^[^A-Za-zЀ-ӿ]*[֐-ࣿ]/.test(text) ? 'rtl' : 'ltr');
-const theirs = (complaint, text) => ({ lang: complaint.lang, dir: complaint.dir || dirOf(text) });
-const isEnglish = (complaint) => String(complaint.lang).startsWith('en');
-
-function duration(seconds) {
-  if (seconds % 60 === 0) return `${seconds / 60} minute${seconds === 60 ? '' : 's'}`;
-  return `${seconds} seconds`;
-}
-function tradeSentence(trade) {
-  const side = trade.contract_type === 'PUT' ? 'Fall' : 'Rise';
-  const day = new Date(trade.start_time * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-  return `Invented trade ${trade.contract_id}: ${side} on ${trade.symbol_name} for ${duration(trade.duration_seconds)}, `
-    + `${trade.currency} ${trade.stake} to win a payout of ${trade.currency} ${trade.payout}. `
-    + `Opened ${day} at ${gmt(trade.start_time)} GMT. The record says ${trade.recorded.status}.`;
-}
-
-function selectPoint(id, scroll) {
-  for (const q of document.querySelectorAll('.q')) q.setAttribute('aria-pressed', String(q.dataset.point === id));
-  for (const row of document.querySelectorAll('.row')) {
-    const on = row.dataset.point === id;
-    row.classList.toggle('on', on);
-    if (on && scroll) row.scrollIntoView({ block: 'nearest' });
-  }
-}
-
-/* The complaint with each point's quote underlined. */
-function quoted(result) {
-  const { text } = result.complaint;
-  const spans = (result.points || [])
-    .map((p) => ({ id: p.id, at: p.quote ? text.indexOf(p.quote) : -1, length: p.quote?.length || 0 }))
-    .filter((s) => s.at >= 0)
-    .sort((a, b) => a.at - b.at);
-  const parts = [];
-  let used = 0;
-  for (const s of spans) {
-    if (s.at < used) continue;
-    parts.push(text.slice(used, s.at));
-    const q = el('span', { class: 'q', role: 'button', tabindex: 0, 'aria-pressed': 'false', 'data-point': s.id }, text.slice(s.at, s.at + s.length));
-    q.addEventListener('click', () => selectPoint(s.id, true));
-    q.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectPoint(s.id, true); }
-    });
-    parts.push(q);
-    used = s.at + s.length;
-  }
-  parts.push(text.slice(used));
-  return parts;
-}
-
-function renderComplaint(result) {
+function ourBubble(result) {
   const c = result.complaint;
-  const nodes = [
-    el('h2', { id: 'complaint-h' }, 'What the client wrote'),
-    el('blockquote', { lang: c.lang, dir: c.dir }, quoted(result)),
-  ];
-  if (!isEnglish(c) && c.english) {
-    const english = el('p', { class: 'english', lang: 'en', dir: 'ltr' }, c.english);
-    const toggle = el('button', { class: 'linklike', type: 'button', 'aria-expanded': 'true' }, 'Hide English');
-    toggle.addEventListener('click', () => {
-      english.hidden = !english.hidden;
-      toggle.textContent = english.hidden ? 'Show in English' : 'Hide English';
-      toggle.setAttribute('aria-expanded', String(!english.hidden));
-    });
-    nodes.push(toggle, english);
-  }
-  nodes.push(el('p', { class: 'tradeline' }, tradeSentence(result.trade)));
-  $('complaint').replaceChildren(...nodes);
+  const question = result.status === 'question';
+  const reply = question ? result.question : result.answer;
+  return el('div', { class: 'msg ours' },
+    el('p', { class: 'who' }, 'Second Look'),
+    el('div', { class: 'bubble' },
+      el('p', theirs(c), reply.client),
+      !isEnglish(c.lang) && reply.en ? el('p', { class: 'english', lang: 'en', dir: 'ltr' }, reply.en) : null),
+    question && result.question.options.length ? el('div', { class: 'options' }, optionButtons(result, 'option')) : null,
+    question && !result.question.options.length ? el('p', { class: 'quiet' }, 'Answer in the box below, in your own words.') : null);
 }
 
-function renderVerdict(result) {
-  const v = result.verdict;
-  const [fallback, path] = VERDICTS[v.code] || VERDICTS.cant_be_proven;
-  const box = $('verdict');
-  box.className = `verdict ${v.code}`;
-  box.replaceChildren(icon(path, 40, true), el('div', {},
-    el('h2', { id: 'verdict-h' }, v.label || fallback),
-    el('p', {}, v.reason),
-    v.amount_due ? el('p', { class: 'due' }, `Due to the client: ${result.trade.currency} ${String(v.amount_due).replace(/[^0-9.,]/g, '')}`) : null));
-}
-
-function renderAnswer(result) {
+function turnNode(turn, index) {
+  const { result, said } = turn;
   const c = result.complaint;
-  const nodes = [
-    el('h2', { id: 'answer-h' }, 'Our answer to the client'),
-    el('p', { class: 'said', ...theirs(c, result.answer.client) }, result.answer.client),
-  ];
-  if (!isEnglish(c) && result.answer.en) nodes.push(el('p', { class: 'said en', lang: 'en', dir: 'ltr' }, result.answer.en));
-  $('answer').replaceChildren(...nodes);
+  let theirBubble;
+  if (said) {
+    theirBubble = el('div', { class: 'bubble' }, el('p', { lang: said.lang, dir: said.dir }, said.text));
+  } else {
+    theirBubble = el('div', { class: 'bubble' },
+      el('p', theirs(c), c.text),
+      !isEnglish(c.lang) && c.english
+        ? el('details', { class: 'inenglish', open: true }, el('summary', {}, 'In English'), el('p', { lang: 'en', dir: 'ltr' }, c.english))
+        : null);
+  }
+  const node = el('div', { class: 'turn' },
+    el('div', { class: 'msg theirs' },
+      el('p', { class: 'who' }, index === 0 ? `${result.client.name}, ${result.client.country}` : result.client.name),
+      theirBubble),
+    ourBubble(result));
+  if (index > 0) {
+    const back = el('button', { type: 'button', class: 'linklike' },
+      turns()[index - 1].result.status === 'question' ? 'Back to the question' : 'Back');
+    back.addEventListener('click', () => {
+      turns().length = index;
+      renderAll();
+    });
+    node.append(back);
+  }
+  return node;
 }
 
-function renderReplay(result) {
+function renderStage() {
+  const result = latest();
+  const question = result.status === 'question';
   replay?.destroy();
   replay = null;
-  const host = $('replay');
-  host.replaceChildren();
-  if (result.replay?.ticks?.length && result.replay.entry && result.replay.exit) replay = createReplay(host, result);
-  else host.append(el('p', { class: 'noreplay' }, `There is no replay for this one. ${result.verdict.reason}`));
-}
+  const stage = $('stage');
+  stage.replaceChildren();
+  stage.className = 'stagebox';
 
-function renderPoints(result) {
   const c = result.complaint;
-  const evidence = new Map((result.evidence || []).map((e) => [e.id, e]));
-  const shown = new Set(); // a finding is written out once, then referred to by name
-  const findings = (list) => {
-    const fresh = list.filter((e) => !shown.has(e.id));
-    const seen = list.filter((e) => shown.has(e.id));
-    fresh.forEach((e) => shown.add(e.id));
-    const items = fresh.map((e) => el('li', {}, el('strong', {}, `${e.title}. `), e.finding));
-    if (seen.length) items.push(el('li', {}, `See above: ${seen.map((e) => e.title).join(', ')}.`));
-    return items;
-  };
-  const rows = (result.points || []).map((point) => {
-    const match = (result.matches || []).find((m) => m.point === point.id);
-    const stance = match?.stance in STANCES ? match.stance : 'not_covered';
-    const found = (match?.evidence || []).map((id) => evidence.get(id)).filter(Boolean);
-    const row = el('li', { class: 'row', 'data-point': point.id },
-      el('div', {},
-        el('blockquote', theirs(c, point.quote), point.quote),
-        point.meaning_en && !isEnglish(c) ? el('p', { class: 'meaning' }, point.meaning_en) : null),
-      el('div', {},
-        el('p', { class: `stance ${stance}` }, icon(STANCES[stance][1], 20), STANCES[stance][0]),
-        match?.why ? el('p', {}, match.why) : null,
-        found.length ? el('ul', { class: 'found' }, findings(found)) : null));
-    row.addEventListener('click', () => selectPoint(point.id, false));
-    return row;
-  });
-  $('points').replaceChildren(
-    el('h2', { id: 'points-h' }, 'What they said, and what the prices show'),
-    el('ul', { class: 'rows' }, rows),
-    el('details', { class: 'all' }, el('summary', {}, 'All evidence'),
-      el('dl', {}, [...evidence.values()].flatMap((e) => [el('dt', {}, e.title), el('dd', {}, e.finding)]))));
+  $('head').hidden = question;
+  $('head').replaceChildren(...(question ? [] : [
+    el('div', { class: 'headline' },
+      el('h2', { lang: 'en' }, result.headline.en),
+      !isEnglish(c.lang) && result.headline.client ? el('p', theirs(c), result.headline.client) : null),
+    verdictPill(result.verdict),
+  ]));
+
+  if (question) {
+    stage.classList.add('asking');
+    const options = result.question.options.slice(0, 4);
+    stage.append(el('h2', {}, 'Which trade do you mean?'),
+      options.length
+        ? el('div', { class: 'previews' }, optionButtons({ ...result, question: { ...result.question, options } }, 'preview'))
+        : el('p', { class: 'quiet' }, 'Tell us a little more in the box, such as the day, the time or the amount.'));
+  } else if (result.replay?.ticks?.length) {
+    replay = createReplay(stage, result, { autoplay: true });
+  } else {
+    stage.classList.add('asking');
+    stage.append(el('p', {}, `There is no replay for this one. ${result.verdict.reason}`));
+  }
+
+  const trade = question ? null : result.trade;
+  const extra = turns().length > 1;
+  if (extra) sessionStorage.setItem('second-look-turn', JSON.stringify({ caseId, result }));
+  $('tradeline').replaceChildren(
+    ...(trade ? [el('span', {}, tradeLine(trade, result.received_at))] : []),
+    el('a', { href: `staff.html?case=${caseId}${extra ? '&turn=1' : ''}` }, 'See the evidence'));
+  $('reset').hidden = !extra;
 }
 
-function show(index) {
-  current = index;
-  const result = cases[index];
-  [...$('tabs').children].forEach((tab, i) => {
-    tab.setAttribute('aria-selected', String(i === index));
-    tab.tabIndex = i === index ? 0 : -1;
-  });
-  $('view').setAttribute('aria-labelledby', `tab-${result.id}`);
-  $('view').hidden = false;
-  renderComplaint(result);
-  renderVerdict(result);
-  renderAnswer(result);
-  renderPoints(result);
-  renderReplay(result);
-  $('try-trade').textContent = tradeSentence(result.trade);
-  $('try-reset').hidden = result === originals[index];
+function renderAll() {
+  $('thread').replaceChildren(...turns().map(turnNode));
+  $('thread').scrollTop = 0;
+  renderStage();
 }
 
-function firstWords(text) {
-  const words = text.trim().split(/\s+/);
-  let out = words.shift() || '';
-  while (words.length && out.length + words[0].length < 30) out += ` ${words.shift()}`;
-  return words.length ? `${out}…` : out;
+function addTurn(id, turn) {
+  stacks.get(id).push(turn);
+  const { result } = turn;
+  if (id !== caseId) return;
+  const node = turnNode(turn, turns().length - 1);
+  $('thread').append(node);
+  renderStage();
+  $('announce').textContent = result.status === 'question' ? result.question.en : `${result.headline.en}. ${result.answer.en}`;
+  node.scrollIntoView({ block: 'nearest' });
+  $('thread').scrollTop = node.offsetTop - $('thread').offsetTop;
 }
 
-function buildTabs() {
-  const list = $('tabs');
-  list.replaceChildren(...cases.map((r, i) => {
-    const tab = el('button', { type: 'button', role: 'tab', id: `tab-${r.id}`, 'aria-controls': 'view' },
-      el('span', { class: 'words', lang: r.complaint.lang, dir: r.complaint.dir }, firstWords(r.complaint.text)),
-      el('span', { class: 'langname' }, r.complaint.lang_name));
-    tab.addEventListener('click', () => choose(i));
-    return tab;
-  }));
-  list.addEventListener('keydown', (e) => {
-    const n = cases.length;
-    const next = { ArrowRight: (current + 1) % n, ArrowLeft: (current + n - 1) % n, Home: 0, End: n - 1 }[e.key];
-    if (next === undefined) return;
-    e.preventDefault();
-    choose(next);
-    list.children[next].focus();
-  });
+async function renderHistory(client, now) {
+  $('history').open = false;
+  $('history-h').textContent = `What ${client.name} traded`;
+  const body = $('history-body');
+  body.replaceChildren();
+  try {
+    if (!accounts.has(client.id)) accounts.set(client.id, await getJson(`/api/account?id=${encodeURIComponent(client.id)}`));
+  } catch (error) {
+    body.replaceChildren(el('p', { class: 'quiet' }, error.message));
+    return;
+  }
+  if (latest().client.id !== client.id) return;
+  body.replaceChildren(
+    el('p', { class: 'quiet' }, `Newest first, in ${client.name}'s local time.`),
+    el('ul', { class: 'scroll', tabindex: 0 }, [...accounts.get(client.id).trades].reverse().map((t) =>
+      el('li', {},
+        el('strong', {}, when(t.start_time, client.time_zone, now)),
+        el('span', {}, `${side(t)} on ${t.symbol_name}, ${duration(t.duration_seconds)}, ${t.stake} ${t.currency}. ${outcomeWords(t)}`)))));
 }
 
-function choose(index) {
-  if (index === current) return;
-  $('try-text').value = '';
-  if (!running) setTryStatus('');
-  show(index);
-  history.replaceState(null, '', `?case=${encodeURIComponent(cases[index].id)}`);
+function status(text, error = false) {
+  $('send-status').textContent = text;
+  $('send-status').classList.toggle('error', error);
 }
 
-let running = false;
-function setTryStatus(text, error = false) {
-  $('try-status').textContent = text;
-  $('try-status').classList.toggle('error', error);
-}
-
-$('try-form').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  if (running) return;
-  const complaint = $('try-text').value.trim();
-  if (!complaint) { setTryStatus('Write what went wrong first.', true); return; }
-  const index = current;
-  const button = e.target.querySelector('[type="submit"]');
-  running = true;
-  button.disabled = true;
+/* Sends words to the live pipeline and adds the reply as a new turn. */
+async function look(complaint, said, contractId) {
+  if (busy) return false;
+  busy = true;
+  const id = caseId;
+  const client = latest().client.id;
+  $('send').disabled = true;
   const began = Date.now();
-  const progress = () => setTryStatus(
-    `Reading your words and checking them against the prices. This takes about 15 to 30 seconds. ${Math.round((Date.now() - began) / 1000)} so far.`);
+  const progress = () => status(`Finding the trade and checking it against the prices. This can take a minute or two. ${Math.round((Date.now() - began) / 1000)} seconds so far.`);
   progress();
   const timer = setInterval(progress, 1000);
   try {
-    const response = await fetch('/api/look', {
+    const result = await getJson('/api/look', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ case_id: cases[index].id, complaint }),
+      body: JSON.stringify({ client, complaint, contract_id: contractId }),
     });
-    const body = await response.json();
-    if (!response.ok) throw new Error(body.error);
-    cases[index] = body;
     clearInterval(timer);
-    if (current === index) {
-      show(index);
-      setTryStatus('Done. The page now shows the answer to your words.');
-      $('view').scrollIntoView();
-    } else {
-      setTryStatus('Done. Go back to that tab to see the answer.');
-    }
+    status('');
+    addTurn(id, { result, said });
+    return true;
   } catch (error) {
-    setTryStatus(error instanceof TypeError || error instanceof SyntaxError
-      ? 'The server could not be reached. Check that it is still running.'
-      : error.message, true);
+    clearInterval(timer);
+    status(error.message, true);
+    return false;
   } finally {
     clearInterval(timer);
-    running = false;
-    button.disabled = false;
+    busy = false;
+    $('send').disabled = false;
   }
-});
-
-$('try-reset').addEventListener('click', () => {
-  cases[current] = originals[current];
-  setTryStatus('');
-  show(current);
-});
-
-// Space plays and pauses, unless the focused control already uses it.
-document.addEventListener('keydown', (e) => {
-  if (e.code !== 'Space' || e.repeat || !replay) return;
-  if (e.target.closest('button, input:not([type="range"]), textarea, summary, a, [role="button"], .scroll')) return;
-  e.preventDefault();
-  replay.toggle();
-});
-
-try {
-  const response = await fetch('/api/cases');
-  if (!response.ok) throw new Error('bad response');
-  cases.push(...(await response.json()));
-  originals.push(...cases);
-  if (!cases.length) {
-    $('status').textContent = 'There are no results yet. Run "npm run demo" in the project folder, then reload this page.';
-  } else {
-    $('status').hidden = true;
-    buildTabs();
-    const wanted = cases.findIndex((r) => r.id === new URLSearchParams(location.search).get('case'));
-    show(Math.max(0, wanted));
-  }
-} catch (error) {
-  console.error(error);
-  $('status').textContent = 'The page could not load the results. Check that the server is running and reload.';
 }
+
+$('composer').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const text = $('say').value.trim();
+  if (!text) return status('Write what went wrong first.', true);
+  const result = latest();
+  // A reply to our question is read together with what was said before it.
+  const joined = `${result.complaint.text}\n\n${text}`;
+  const complaint = result.status === 'question' && joined.length <= 1500 ? joined : text;
+  const rtl = /^[^A-Za-zÀ-ӿ]*[\u0590-\u08FF]/.test(text);
+  if (await look(complaint, { text, dir: rtl ? 'rtl' : 'ltr' })) $('say').value = '';
+});
+
+$('reset').addEventListener('click', () => {
+  turns().length = 1;
+  status('');
+  renderAll();
+});
+
+startSwitcher({
+  page: 'index.html',
+  onCase(result) {
+    caseId = result.id;
+    if (!stacks.has(caseId)) stacks.set(caseId, [{ result }]);
+    $('say').value = '';
+    if (!busy) status('');
+    $('say-label').textContent = `Write as ${result.client.name}, in any language`;
+    renderAll();
+    renderHistory(result.client, result.received_at);
+  },
+});

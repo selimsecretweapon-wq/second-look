@@ -1,0 +1,507 @@
+{
+ "totals": {
+  "open": {
+   "cases": 15,
+   "ai": 15,
+   "keywords": 15
+  }
+ },
+ "cases": [
+  {
+   "id": "case-01",
+   "set": "open",
+   "kind": "honest_mistake",
+   "language": "ru",
+   "expected": {
+    "action": "answer",
+    "contract_id": "SL-2014",
+    "candidates": [],
+    "verdict": "trade_correct",
+    "amount_due": null
+   },
+   "ai": {
+    "action": "answer",
+    "contract_id": "SL-2014",
+    "candidates": [
+     "SL-2014"
+    ],
+    "verdict": "trade_correct",
+    "amount_due": null,
+    "right": true
+   },
+   "keywords": {
+    "action": "answer",
+    "contract_id": "SL-2014",
+    "candidates": [
+     "SL-2014"
+    ],
+    "verdict": "trade_correct",
+    "amount_due": null,
+    "right": true
+   }
+  },
+  {
+   "id": "case-02",
+   "set": "open",
+   "kind": "real_error",
+   "language": "en",
+   "expected": {
+    "action": "answer",
+    "contract_id": "SL-3016",
+    "candidates": [],
+    "verdict": "client_right",
+    "amount_due": "18.89"
+   },
+   "ai": {
+    "action": "answer",
+    "contract_id": "SL-3016",
+    "candidates": [
+     "SL-3016"
+    ],
+    "verdict": "client_right",
+    "amount_due": "18.89",
+    "right": true
+   },
+   "keywords": {
+    "action": "answer",
+    "contract_id": "SL-3016",
+    "candidates": [
+     "SL-3016"
+    ],
+    "verdict": "client_right",
+    "amount_due": "18.89",
+    "right": true
+   }
+  },
+  {
+   "id": "case-03",
+   "set": "open",
+   "kind": "unprovable",
+   "language": "ar",
+   "expected": {
+    "action": "answer",
+    "contract_id": "SL-4020",
+    "candidates": [],
+    "verdict": "cant_be_proven",
+    "amount_due": null
+   },
+   "ai": {
+    "action": "answer",
+    "contract_id": "SL-4020",
+    "candidates": [
+     "SL-4020"
+    ],
+    "verdict": "cant_be_proven",
+    "amount_due": null,
+    "right": true
+   },
+   "keywords": {
+    "action": "answer",
+    "contract_id": "SL-4020",
+    "candidates": [
+     "SL-4020"
+    ],
+    "verdict": "cant_be_proven",
+    "amount_due": null,
+    "right": true
+   }
+  },
+  {
+   "id": "case-04",
+   "set": "open",
+   "kind": "real_error",
+   "language": "es",
+   "expected": {
+    "action": "answer",
+    "contract_id": "SL-5027",
+    "candidates": [],
+    "verdict": "client_right",
+    "amount_due": "17.78"
+   },
+   "ai": {
+    "action": "answer",
+    "contract_id": "SL-5027",
+    "candidates": [
+     "SL-5027"
+    ],
+    "verdict": "client_right",
+    "amount_due": "17.78",
+    "right": true
+   },
+   "keywords": {
+    "action": "answer",
+    "contract_id": "SL-5027",
+    "candidates": [
+     "SL-5027"
+    ],
+    "verdict": "client_right",
+    "amount_due": "17.78",
+    "right": true
+   }
+  },
+  {
+   "id": "case-05",
+   "set": "open",
+   "kind": "honest_mistake",
+   "language": "vi",
+   "expected": {
+    "action": "answer",
+    "contract_id": "SL-6030",
+    "candidates": [],
+    "verdict": "trade_correct",
+    "amount_due": null
+   },
+   "ai": {
+    "action": "answer",
+    "contract_id": "SL-6030",
+    "candidates": [
+     "SL-6030"
+    ],
+    "verdict": "trade_correct",
+    "amount_due": null,
+    "right": true
+   },
+   "keywords": {
+    "action": "answer",
+    "contract_id": "SL-6030",
+    "candidates": [
+     "SL-6030"
+    ],
+    "verdict": "trade_correct",
+    "amount_due": null,
+    "right": true
+   }
+  },
+  {
+   "id": "case-06",
+   "set": "open",
+   "kind": "honest_mistake",
+   "language": "hi",
+   "expected": {
+    "action": "answer",
+    "contract_id": "SL-7025",
+    "candidates": [],
+    "verdict": "trade_correct",
+    "amount_due": null
+   },
+   "ai": {
+    "action": "answer",
+    "contract_id": "SL-7025",
+    "candidates": [
+     "SL-7025"
+    ],
+    "verdict": "trade_correct",
+    "amount_due": null,
+    "right": true
+   },
+   "keywords": {
+    "action": "answer",
+    "contract_id": "SL-7025",
+    "candidates": [
+     "SL-7025"
+    ],
+    "verdict": "trade_correct",
+    "amount_due": null,
+    "right": true
+   }
+  },
+  {
+   "id": "case-07",
+   "set": "open",
+   "kind": "vague",
+   "language": "en",
+   "expected": {
+    "action": "ask",
+    "contract_id": null,
+    "candidates": [
+     "SL-3029",
+     "SL-3030"
+    ],
+    "verdict": null,
+    "amount_due": null
+   },
+   "ai": {
+    "action": "ask",
+    "contract_id": null,
+    "candidates": [
+     "SL-3029",
+     "SL-3030"
+    ],
+    "verdict": null,
+    "amount_due": null,
+    "right": true
+   },
+   "keywords": {
+    "action": "ask",
+    "contract_id": null,
+    "candidates": [
+     "SL-3029",
+     "SL-3030"
+    ],
+    "verdict": null,
+    "amount_due": null,
+    "right": true
+   }
+  },
+  {
+   "id": "case-08",
+   "set": "open",
+   "kind": "honest_mistake",
+   "language": "es",
+   "expected": {
+    "action": "answer",
+    "contract_id": "SL-5030",
+    "candidates": [],
+    "verdict": "trade_correct",
+    "amount_due": null
+   },
+   "ai": {
+    "action": "answer",
+    "contract_id": "SL-5030",
+    "candidates": [
+     "SL-5030"
+    ],
+    "verdict": "trade_correct",
+    "amount_due": null,
+    "right": true
+   },
+   "keywords": {
+    "action": "answer",
+    "contract_id": "SL-5030",
+    "candidates": [
+     "SL-5030"
+    ],
+    "verdict": "trade_correct",
+    "amount_due": null,
+    "right": true
+   }
+  },
+  {
+   "id": "case-09",
+   "set": "open",
+   "kind": "false_claim",
+   "language": "ru",
+   "expected": {
+    "action": "answer",
+    "contract_id": "SL-2023",
+    "candidates": [],
+    "verdict": "trade_correct",
+    "amount_due": null
+   },
+   "ai": {
+    "action": "answer",
+    "contract_id": "SL-2023",
+    "candidates": [
+     "SL-2023"
+    ],
+    "verdict": "trade_correct",
+    "amount_due": null,
+    "right": true
+   },
+   "keywords": {
+    "action": "answer",
+    "contract_id": "SL-2023",
+    "candidates": [
+     "SL-2023"
+    ],
+    "verdict": "trade_correct",
+    "amount_due": null,
+    "right": true
+   }
+  },
+  {
+   "id": "case-10",
+   "set": "open",
+   "kind": "vague",
+   "language": "ar",
+   "expected": {
+    "action": "ask",
+    "contract_id": null,
+    "candidates": [],
+    "verdict": null,
+    "amount_due": null
+   },
+   "ai": {
+    "action": "ask",
+    "contract_id": null,
+    "candidates": [],
+    "verdict": null,
+    "amount_due": null,
+    "right": true
+   },
+   "keywords": {
+    "action": "ask",
+    "contract_id": null,
+    "candidates": [],
+    "verdict": null,
+    "amount_due": null,
+    "right": true
+   }
+  },
+  {
+   "id": "case-11",
+   "set": "open",
+   "kind": "real_error",
+   "language": "vi",
+   "expected": {
+    "action": "answer",
+    "contract_id": "SL-6027",
+    "candidates": [],
+    "verdict": "client_right",
+    "amount_due": "37.78"
+   },
+   "ai": {
+    "action": "answer",
+    "contract_id": "SL-6027",
+    "candidates": [
+     "SL-6027"
+    ],
+    "verdict": "client_right",
+    "amount_due": "37.78",
+    "right": true
+   },
+   "keywords": {
+    "action": "answer",
+    "contract_id": "SL-6027",
+    "candidates": [
+     "SL-6027"
+    ],
+    "verdict": "client_right",
+    "amount_due": "37.78",
+    "right": true
+   }
+  },
+  {
+   "id": "case-12",
+   "set": "open",
+   "kind": "false_claim",
+   "language": "hi",
+   "expected": {
+    "action": "answer",
+    "contract_id": "SL-7019",
+    "candidates": [],
+    "verdict": "trade_correct",
+    "amount_due": null
+   },
+   "ai": {
+    "action": "answer",
+    "contract_id": "SL-7019",
+    "candidates": [
+     "SL-7019"
+    ],
+    "verdict": "trade_correct",
+    "amount_due": null,
+    "right": true
+   },
+   "keywords": {
+    "action": "answer",
+    "contract_id": "SL-7019",
+    "candidates": [
+     "SL-7019"
+    ],
+    "verdict": "trade_correct",
+    "amount_due": null,
+    "right": true
+   }
+  },
+  {
+   "id": "case-13",
+   "set": "open",
+   "kind": "unprovable",
+   "language": "en",
+   "expected": {
+    "action": "answer",
+    "contract_id": "SL-3001",
+    "candidates": [],
+    "verdict": "cant_be_proven",
+    "amount_due": null
+   },
+   "ai": {
+    "action": "answer",
+    "contract_id": "SL-3001",
+    "candidates": [
+     "SL-3001"
+    ],
+    "verdict": "cant_be_proven",
+    "amount_due": null,
+    "right": true
+   },
+   "keywords": {
+    "action": "answer",
+    "contract_id": "SL-3001",
+    "candidates": [
+     "SL-3001"
+    ],
+    "verdict": "cant_be_proven",
+    "amount_due": null,
+    "right": true
+   }
+  },
+  {
+   "id": "case-14",
+   "set": "open",
+   "kind": "unprovable",
+   "language": "fr",
+   "expected": {
+    "action": "answer",
+    "contract_id": "SL-4026",
+    "candidates": [],
+    "verdict": "cant_be_proven",
+    "amount_due": null
+   },
+   "ai": {
+    "action": "answer",
+    "contract_id": "SL-4026",
+    "candidates": [
+     "SL-4026"
+    ],
+    "verdict": "cant_be_proven",
+    "amount_due": null,
+    "right": true
+   },
+   "keywords": {
+    "action": "answer",
+    "contract_id": "SL-4026",
+    "candidates": [
+     "SL-4026"
+    ],
+    "verdict": "cant_be_proven",
+    "amount_due": null,
+    "right": true
+   }
+  },
+  {
+   "id": "case-15",
+   "set": "open",
+   "kind": "honest_mistake",
+   "language": "ru",
+   "expected": {
+    "action": "answer",
+    "contract_id": "SL-2018",
+    "candidates": [],
+    "verdict": "trade_correct",
+    "amount_due": null
+   },
+   "ai": {
+    "action": "answer",
+    "contract_id": "SL-2018",
+    "candidates": [
+     "SL-2018"
+    ],
+    "verdict": "trade_correct",
+    "amount_due": null,
+    "right": true
+   },
+   "keywords": {
+    "action": "answer",
+    "contract_id": "SL-2018",
+    "candidates": [
+     "SL-2018"
+    ],
+    "verdict": "trade_correct",
+    "amount_due": null,
+    "right": true
+   }
+  }
+ ]
+}

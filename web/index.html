@@ -8,51 +8,47 @@
 <link rel="stylesheet" href="style.css">
 <script type="module" src="app.js"></script>
 </head>
-<body>
+<body class="client">
 <header class="top">
-  <div>
-    <h1>Second Look</h1>
-    <p>Tell us what went wrong with a trade. We replay it on Deriv's published prices and show you what happened.</p>
-  </div>
-  <p class="demo">Demo. The trades are invented, the prices are real.</p>
+  <h1>Second Look</h1>
+  <nav class="switcher" aria-label="Cases">
+    <button type="button" id="prev">Previous</button>
+    <select id="case-select" aria-label="Choose a case"></select>
+    <button type="button" id="next">Next</button>
+  </nav>
+  <nav class="views-nav" aria-label="Views">
+    <a data-page="index.html" href="index.html" aria-current="page">Client view</a>
+    <a data-page="staff.html" href="staff.html">Staff view</a>
+  </nav>
+  <p class="demo">Demo. Clients and trades are invented, the prices are real.</p>
 </header>
 
-<div id="tabs" class="tabs" role="tablist" aria-label="Sample complaints"></div>
+<p id="status" class="status" role="status">Loading the cases.</p>
 
-<p id="status" class="status" role="status">Loading the sample complaints.</p>
-
-<main id="view" role="tabpanel" hidden>
-  <div class="grid">
-    <div class="talk">
-      <section id="complaint" class="panel complaint" aria-labelledby="complaint-h"></section>
-      <section id="answer" class="panel answer" aria-labelledby="answer-h"></section>
-    </div>
-    <div class="proof">
-      <section id="verdict" class="verdict" aria-labelledby="verdict-h"></section>
-      <section id="replay" class="panel replay" aria-label="Replay of the trade"></section>
-    </div>
-    <section id="points" class="panel points" aria-labelledby="points-h"></section>
-  </div>
-
-  <section class="panel try" aria-labelledby="try-h">
-    <h2 id="try-h">Try it in your own words</h2>
-    <p id="try-trade" class="quiet"></p>
-    <form id="try-form">
-      <label for="try-text">Your complaint about this trade, in any language</label>
-      <textarea id="try-text" rows="3" maxlength="1500" dir="auto" required></textarea>
-      <div class="try-row">
-        <button type="submit" class="primary">Look again</button>
-        <button type="button" id="try-reset" class="plain" hidden>Bring back the sample complaint</button>
-        <p id="try-status" role="status"></p>
-      </div>
-    </form>
+<main id="view" class="client-view" hidden>
+  <div id="head" class="head"></div>
+  <section class="stage" aria-label="What happened">
+    <div id="stage" class="stagebox"></div>
   </section>
+  <section class="chat" aria-label="Conversation">
+    <div id="thread" class="thread" tabindex="0"></div>
+    <form id="composer" class="composer">
+      <label for="say" id="say-label">Write in any language</label>
+      <div class="send-row">
+        <textarea id="say" rows="2" maxlength="1500" dir="auto" required></textarea>
+        <button type="submit" class="primary" id="send">Send</button>
+      </div>
+      <button type="button" class="plain" id="reset" hidden>Back to the sample</button>
+      <p id="send-status" role="status"></p>
+    </form>
+    <details id="history" class="history"><summary id="history-h">Trades</summary><div id="history-body"></div></details>
+  </section>
+  <p id="tradeline" class="tradeline"></p>
 </main>
+<p id="announce" class="sr" aria-live="polite"></p>
 
 <footer>
-  <p>Second Look checks published prices and Deriv's published rules. It does not judge whether the price feed is fair.</p>
-  <p><a href="https://deriv.com/terms-and-conditions/trading-terms" target="_blank" rel="noopener noreferrer">Deriv's trading terms</a></p>
-  <p>Not made by or for Deriv.</p>
+  <p>Second Look checks published prices and Deriv's published rules. It does not judge whether the price feed is fair. Not made by or for Deriv. <a href="https://deriv.com/terms-and-conditions/trading-terms" target="_blank" rel="noopener noreferrer">Deriv's trading terms</a></p>
 </footer>
 </body>
 </html>

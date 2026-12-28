@@ -1,14 +1,17 @@
 {
   "name": "second-look",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "A trader complains in messy words. Second Look replays the trade on Deriv's published prices and answers with evidence.",
   "type": "module",
   "license": "MIT",
-  "engines": { "node": ">=22.13" },
+  "engines": {
+    "node": ">=22.13"
+  },
   "scripts": {
-    "demo": "node src/demo.mjs",
+    "demo": "node src/run.mjs",
     "start": "node src/server.mjs",
+    "live": "node src/run.mjs --live",
     "test": "node --test test/*.test.mjs"
   }
 }

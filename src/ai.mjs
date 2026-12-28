@@ -1,17 +1,37 @@
-// The only door to the AI. Swap the body of ask() for an API call and nothing else changes.
-// The model gets no tools, no files and no settings: text in, checked JSON out.
+// The only door to the AI. Three ways through it, chosen by SECOND_LOOK_AI:
+//   claude  runs the Claude Code program on this machine (what this project was built and scored with)
+//   api     uses an Anthropic API key, with a hard spending limit (prepared, never used so far)
+//   saved   no AI at all: the answers from the last recorded run (chosen by the runner, see tape.mjs)
+// The model gets no tools and no files: text in, checked JSON out.
 import { spawn } from 'node:child_process';
 import { tmpdir } from 'node:os';
+import { already, keyOf, mode, recall, remember } from './tape.mjs';
 
 export const MODEL = process.env.SECOND_LOOK_MODEL || 'sonnet';
-
 export class AiError extends Error { name = 'AiError'; }
+
+const viaApi = () => process.env.SECOND_LOOK_AI === 'api';
+export const source = () => (mode() === 'saved' ? 'saved' : viaApi() ? 'api' : 'claude');
+
+export async function ask({ step, system, prompt, schema }) {
+  const key = keyOf([system, prompt, schema]);
+  if (mode() === 'saved') {
+    const hit = recall('ai', key);
+    if (!hit) throw new AiError(`There is no saved answer for the "${step}" step. The question to the AI has changed since the last recorded run.`);
+    return structuredClone(hit.reply);
+  }
+  const asked = already('ai', key);
+  if (asked) return structuredClone(asked.reply);
+  const reply = await (viaApi() ? (await import('./ai-api.mjs')).askApi : askClaude)({ system, prompt, schema });
+  remember('ai', key, { step, model: MODEL, reply });
+  return structuredClone(reply);
+}
 
 // Closing the app also closes an AI step that is still running.
 const running = new Set();
 process.on('exit', () => running.forEach(c => c.kill()));
 
-export function ask({ system, prompt, schema }) {
+function askClaude({ system, prompt, schema }) {
   const args = ['-p', '--model', MODEL, '--output-format', 'json', '--tools', '', '--strict-mcp-config',
     '--setting-sources', '', '--disable-slash-commands', '--no-session-persistence',
     '--system-prompt', system, '--json-schema', JSON.stringify(schema)];
@@ -28,7 +48,7 @@ export function ask({ system, prompt, schema }) {
     child.on('error', e => {
       clearTimeout(timer);
       reject(new AiError(e.code === 'ENOENT'
-        ? 'The AI step needs Claude Code. Install it, sign in once with "claude", then try again.'
+        ? 'New complaints need the AI. Install Claude Code and sign in once with "claude", or see the README for using an API key. The sample cases work without it.'
         : `The AI step could not start: ${e.message}`));
     });
     child.on('close', () => {
@@ -47,13 +67,12 @@ export function ask({ system, prompt, schema }) {
 }
 
 // Ask, check with code, and give the model one chance to fix what the check found.
-export async function askChecked({ system, prompt, schema, check }) {
+export async function askChecked({ step, system, prompt, schema, check }) {
   let problems = [];
-  for (let attempt = 0; attempt < 2; attempt++) {
-    const extra = problems.length ? `\n\nYour last answer was rejected by a code check. Fix this:\n- ${problems.join('\n- ')}` : '';
-    const reply = await ask({ system, prompt: prompt + extra, schema });
-    problems = check(reply);
-    if (!problems.length) return { reply, problems };
-    if (attempt === 1) return { reply, problems };
+  for (let attempt = 0; ; attempt++) {
+    const extra = problems.length ? `\n\nYour last answer was sent back by a code check:\n- ${problems.join('\n- ')}` : '';
+    const reply = await ask({ step, system, prompt: prompt + extra, schema });
+    problems = check(reply, attempt);
+    if (!problems.length || attempt === 1) return { reply, problems };
   }
 }

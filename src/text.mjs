@@ -36,3 +36,12 @@ export function templateProblems(template, facts) {
   if (accuses(rest)) problems.push('Do not accuse anyone. Describe only what the prices, the rules and the record show.');
   return problems;
 }
+
+// People round: 42665 is a fair way to say 42665.9815. A quote fits a price if it is that price, cut or rounded to the decimals they gave.
+export function fitsPrice(quote, price) {
+  if (Number(quote) === Number(price)) return true;
+  const d = quote.split('.')[1]?.length ?? 0;
+  if (d >= (price.split('.')[1]?.length ?? 0)) return false;
+  const cut = d ? price.slice(0, price.indexOf('.') + 1 + d) : price.split('.')[0];
+  return Number(cut) === Number(quote) || Number(price).toFixed(d) === Number(quote).toFixed(d);
+}

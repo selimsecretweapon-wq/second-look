@@ -6,7 +6,7 @@ import { templateProblems, inventedNumbers, isQuoteOf } from '../src/text.mjs';
 const trade = { start_time: 100, payout: '18.89', currency: 'USD', recorded: { status: 'lost', paid: '0.00' } };
 const found = (outcome, extra = {}) => ({
   replay: { outcome, entry: { p: '1.00' }, exit: { p: '2.00' }, what_if: null, client_window: null, ...extra.replay },
-  facts: { ...extra.facts }, blocked: null, readingsAgree: true, ...extra.top,
+  facts: { ...extra.facts }, blocked: null, scene: 'plain',
 });
 const point = topic => [{ id: 'p1', topic }];
 const code = args => decide({ trade, points: point('result_wrong'), ...args }).code;
@@ -19,14 +19,19 @@ test('record and replay agree: trade correct, and calling the feed rigged does n
   assert.equal(code({ found: found('lost') }), 'trade_correct');
   assert.equal(code({ points: point('fairness'), found: found('lost') }), 'trade_correct');
 });
-test("the two entry wordings disagree: can't be proven, even if one favours the client", () => {
-  assert.equal(code({ found: found('won', { top: { readingsAgree: false } }) }), 'cant_be_proven');
+test('a won trade that was paid too little is owed the difference', () => {
+  const short = { ...trade, payout: '37.78', recorded: { status: 'won', paid: '20.00' } };
+  assert.equal(decide({ trade: short, points: point('payout_wrong'), found: found('won') }).amount_due, '17.78 USD');
+});
+test('a side remark about the app does not make a checkable result unprovable', () => {
+  assert.equal(code({ points: [{ id: 'p1', topic: 'platform_problem', matters: false }], found: found('lost') }), 'trade_correct');
+  assert.equal(code({ points: [{ id: 'p1', topic: 'platform_problem', matters: true }], found: found('lost') }), 'cant_be_proven');
 });
 test("no usable prices: can't be proven", () => {
   assert.equal(code({ found: { replay: null, facts: {}, blocked: 'No prices.' } }), 'cant_be_proven');
 });
 test('a delay matters only if it would have changed the result', () => {
-  const delay = outcome => found('lost', { replay: { what_if: { outcome } }, facts: { delay_seconds: '6' } });
+  const delay = outcome => found('lost', { replay: { what_if: { outcome } }, facts: { delay_in_seconds: '6' } });
   assert.equal(code({ points: point('opened_late'), found: delay('won') }), 'cant_be_proven');
   assert.equal(code({ points: point('opened_late'), found: delay('lost') }), 'trade_correct');
   assert.equal(code({ points: point('opened_late'), found: found('lost') }), 'cant_be_proven');
@@ -35,9 +40,9 @@ test('a record that favours the client against the replay is never called correc
   assert.equal(code({ trade: { ...trade, recorded: { status: 'won', paid: '18.89' } }, found: found('lost') }), 'cant_be_proven');
 });
 test('the AI can make a verdict more careful, never less', () => {
-  const matches = [{ point: 'p1', stance: 'not_covered' }];
+  const matches = [{ point: 'p1', stance: 'not_covered', evidence: [] }];
   assert.equal(code({ found: found('lost'), matches }), 'cant_be_proven');
-  assert.equal(code({ found: found('lost'), matches: [{ point: 'p1', stance: 'supported' }] }), 'trade_correct');
+  assert.equal(code({ found: found('lost'), matches: [{ point: 'p1', stance: 'supported', evidence: ['E1'] }] }), 'trade_correct');
 });
 test('the AI cannot type a number, invent a fact name or misquote', () => {
   assert.equal(templateProblems('Entry was {{entry_price}}.', { entry_price: '1' }).length, 0);
