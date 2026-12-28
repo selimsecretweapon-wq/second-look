@@ -1,0 +1,64 @@
+{
+ "count": 31,
+ "from": "2026-11-23T00:00:00Z",
+ "to": "2026-12-27T20:00:00Z",
+ "id": "karim",
+ "name": "Karim",
+ "country": "Morocco",
+ "time_zone": "Africa/Casablanca",
+ "seed": 77,
+ "first_contract": 9101,
+ "active_hours_utc": [
+  8,
+  22
+ ],
+ "symbols": [
+  "R_50",
+  "R_75",
+  "R_100"
+ ],
+ "stakes": [
+  "5",
+  "10",
+  "15"
+ ],
+ "durations": [
+  60,
+  120,
+  300
+ ],
+ "trades": [
+  {
+   "start": "2026-12-17T13:04:58Z",
+   "symbol": "R_50",
+   "type": "PUT",
+   "duration_seconds": 600,
+   "stake": "20",
+   "error": null
+  },
+  {
+   "start": "2026-12-23T19:02:56Z",
+   "symbol": "R_75",
+   "type": "CALL",
+   "duration_seconds": 120,
+   "stake": "30",
+   "error": "late_exit"
+  },
+  {
+   "start": "2026-12-21T09:14:08Z",
+   "symbol": "R_100",
+   "type": "PUT",
+   "duration_seconds": 300,
+   "stake": "25",
+   "error": null
+  },
+  {
+   "start": "2026-12-21T09:41:36Z",
+   "symbol": "R_100",
+   "type": "CALL",
+   "duration_seconds": 300,
+   "stake": "25",
+   "error": null
+  }
+ ]
+}

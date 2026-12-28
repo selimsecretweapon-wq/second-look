@@ -1,0 +1,56 @@
+{
+ "count": 31,
+ "from": "2026-11-23T00:00:00Z",
+ "to": "2026-12-27T20:00:00Z",
+ "id": "priya",
+ "name": "Priya",
+ "country": "India",
+ "time_zone": "Asia/Kolkata",
+ "seed": 41,
+ "first_contract": 9001,
+ "active_hours_utc": [
+  4,
+  17
+ ],
+ "symbols": [
+  "R_100",
+  "R_25",
+  "R_50"
+ ],
+ "stakes": [
+  "5",
+  "10",
+  "20"
+ ],
+ "durations": [
+  60,
+  120,
+  300
+ ],
+ "trades": [
+  {
+   "start": "2026-12-22T08:01:44Z",
+   "symbol": "R_100",
+   "type": "CALL",
+   "duration_seconds": 300,
+   "stake": "15",
+   "error": null
+  },
+  {
+   "start": "2026-12-24T10:42:10Z",
+   "symbol": "R_50",
+   "type": "CALL",
+   "duration_seconds": 180,
+   "stake": "12",
+   "error": null
+  },
+  {
+   "start": "2026-12-26T15:47:20Z",
+   "symbol": "R_100",
+   "type": "CALL",
+   "duration_seconds": 600,
+   "stake": "35",
+   "error": null
+  }
+ ]
+}

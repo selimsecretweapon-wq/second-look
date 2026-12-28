@@ -1,0 +1,56 @@
+{
+ "count": 31,
+ "from": "2026-11-23T00:00:00Z",
+ "to": "2026-12-27T20:00:00Z",
+ "id": "diego",
+ "name": "Diego",
+ "country": "Uruguay",
+ "time_zone": "America/Montevideo",
+ "seed": 113,
+ "first_contract": 9201,
+ "active_hours_utc": [
+  13,
+  23
+ ],
+ "symbols": [
+  "R_100",
+  "R_25",
+  "R_10"
+ ],
+ "stakes": [
+  "5",
+  "10",
+  "20"
+ ],
+ "durations": [
+  60,
+  120,
+  300
+ ],
+ "trades": [
+  {
+   "start": "2026-12-18T17:13:50Z",
+   "symbol": "R_100",
+   "type": "CALL",
+   "duration_seconds": 120,
+   "stake": "8",
+   "error": null
+  },
+  {
+   "start": "2026-12-21T15:06:32Z",
+   "symbol": "R_25",
+   "type": "PUT",
+   "duration_seconds": 180,
+   "stake": "50",
+   "error": "early_exit"
+  },
+  {
+   "start": "2026-12-25T18:20:12Z",
+   "symbol": "R_10",
+   "type": "PUT",
+   "duration_seconds": 300,
+   "stake": "40",
+   "error": null
+  }
+ ]
+}

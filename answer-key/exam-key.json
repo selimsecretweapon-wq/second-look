@@ -1,0 +1,97 @@
+{
+ "exam-01": {
+  "kind": "real_error",
+  "language": "ar",
+  "action": "answer",
+  "contract_id": "SL-9131",
+  "verdict": "client_right",
+  "amount_due": "56.67",
+  "why": "Recorded exit is the first tick after the end (19:04:58, 42837.3406); the last tick at or before the end, 42850.1844, is above entry 42848.4483, so it won."
+ },
+ "exam-02": {
+  "kind": "honest_mistake",
+  "language": "hi",
+  "action": "answer",
+  "contract_id": "SL-9029",
+  "verdict": "trade_correct",
+  "amount_due": null,
+  "why": "374.90 was published at 08:06:54, ten seconds after the end at 08:06:44; the exit 374.55 is below entry 374.84."
+ },
+ "exam-03": {
+  "kind": "false_claim",
+  "language": "es",
+  "action": "answer",
+  "contract_id": "SL-9231",
+  "verdict": "trade_correct",
+  "amount_due": null,
+  "why": "The trade won and was paid its stated payout of 75.56 in full; the payout was never double the stake."
+ },
+ "exam-04": {
+  "kind": "vague",
+  "language": "fr",
+  "action": "ask",
+  "contract_id": null,
+  "candidates": [
+   "SL-9124",
+   "SL-9125"
+  ],
+  "verdict": null,
+  "amount_due": null,
+  "why": "Two lost 25 USD Volatility 100 trades of 5 minutes on Monday morning; nothing said separates them."
+ },
+ "exam-05": {
+  "kind": "unprovable",
+  "language": "hi",
+  "action": "answer",
+  "contract_id": "SL-9031",
+  "verdict": "cant_be_proven",
+  "amount_due": null,
+  "why": "The complaint rests on a frozen app and an attempted early sale, which published prices do not show."
+ },
+ "exam-06": {
+  "kind": "honest_mistake",
+  "language": "es",
+  "action": "answer",
+  "contract_id": "SL-9216",
+  "verdict": "trade_correct",
+  "amount_due": null,
+  "why": "Entry and exit are both 421.38; a tie loses under the rules."
+ },
+ "exam-07": {
+  "kind": "honest_mistake",
+  "language": "fr",
+  "action": "answer",
+  "contract_id": "SL-9123",
+  "verdict": "trade_correct",
+  "amount_due": null,
+  "why": "The price was below entry for almost the whole trade but the last tick, 73.9577, is above entry 73.9567, so the Fall lost."
+ },
+ "exam-08": {
+  "kind": "real_error",
+  "language": "pt",
+  "action": "answer",
+  "contract_id": "SL-9222",
+  "verdict": "client_right",
+  "amount_due": "94.45",
+  "why": "Recorded exit is three ticks early (15:09:26, 2980.581); the real exit 2979.908 at 15:09:32 is below entry 2979.945, so the Fall won."
+ },
+ "exam-09": {
+  "kind": "vague",
+  "language": "en",
+  "action": "ask",
+  "contract_id": null,
+  "candidates": [],
+  "verdict": null,
+  "amount_due": null,
+  "why": "No day, amount, market or direction, and many lost trades in the history."
+ },
+ "exam-10": {
+  "kind": "false_claim",
+  "language": "en",
+  "action": "answer",
+  "contract_id": "SL-9030",
+  "verdict": "trade_correct",
+  "amount_due": null,
+  "why": "69.0628 was not published around the trade; the exit was 69.0282, below entry 69.0493."
+ }
+}
