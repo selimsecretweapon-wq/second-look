@@ -1,0 +1,50 @@
+{
+ "id": "lucia",
+ "name": "Lucia",
+ "country": "Peru",
+ "time_zone": "America/Lima",
+ "seed": 14,
+ "count": 30,
+ "from": "2026-12-08T06:00:00Z",
+ "to": "2026-12-27T20:00:00Z",
+ "active_hours_utc": [
+  13,
+  23
+ ],
+ "symbols": [
+  "R_100",
+  "R_25",
+  "1HZ75V",
+  "1HZ100V"
+ ],
+ "stakes": [
+  "5.00",
+  "10.00",
+  "20.00"
+ ],
+ "durations": [
+  60,
+  120,
+  300,
+  600
+ ],
+ "first_contract": 5001,
+ "trades": [
+  {
+   "start": "2026-12-23T01:17:32Z",
+   "symbol": "R_25",
+   "type": "CALL",
+   "duration_seconds": 600,
+   "stake": "20.00",
+   "error": "underpaid",
+   "paid": "20.00"
+  },
+  {
+   "start": "2026-12-27T01:04:55Z",
+   "symbol": "1HZ75V",
+   "type": "CALL",
+   "duration_seconds": 120,
+   "stake": "5.00"
+  }
+ ]
+}

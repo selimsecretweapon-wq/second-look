@@ -1,0 +1,422 @@
+{
+  "SL-2001": {
+    "entry": {
+      "t": 1796729866,
+      "p": "247050.60"
+    },
+    "exit": {
+      "t": 1796730165,
+      "p": "246955.98"
+    },
+    "outcome": "lost",
+    "error": null,
+    "costs_client": false,
+    "tick_on_start_second": true
+  },
+  "SL-2002": {
+    "entry": {
+      "t": 1796730406,
+      "p": "40079.7937"
+    },
+    "exit": {
+      "t": 1796730524,
+      "p": "40146.0126"
+    },
+    "outcome": "won",
+    "error": null,
+    "costs_client": false,
+    "tick_on_start_second": true
+  },
+  "SL-2003": {
+    "entry": {
+      "t": 1796730972,
+      "p": "40438.2527"
+    },
+    "exit": {
+      "t": 1796731090,
+      "p": "40432.5418"
+    },
+    "outcome": "won",
+    "error": null,
+    "costs_client": false,
+    "tick_on_start_second": true
+  },
+  "SL-2004": {
+    "entry": {
+      "t": 1796731314,
+      "p": "40418.0544"
+    },
+    "exit": {
+      "t": 1796731372,
+      "p": "40398.4499"
+    },
+    "outcome": "won",
+    "error": null,
+    "costs_client": false,
+    "tick_on_start_second": true
+  },
+  "SL-2005": {
+    "entry": {
+      "t": 1796834230,
+      "p": "515.46"
+    },
+    "exit": {
+      "t": 1796834828,
+      "p": "517.85"
+    },
+    "outcome": "won",
+    "error": null,
+    "costs_client": false,
+    "tick_on_start_second": true
+  },
+  "SL-2006": {
+    "entry": {
+      "t": 1796835282,
+      "p": "515.66"
+    },
+    "exit": {
+      "t": 1796835880,
+      "p": "514.60"
+    },
+    "outcome": "won",
+    "error": null,
+    "costs_client": false,
+    "tick_on_start_second": true
+  },
+  "SL-2007": {
+    "entry": {
+      "t": 1796836272,
+      "p": "514.98"
+    },
+    "exit": {
+      "t": 1796836870,
+      "p": "517.66"
+    },
+    "outcome": "lost",
+    "error": null,
+    "costs_client": false,
+    "tick_on_start_second": false
+  },
+  "SL-2008": {
+    "entry": {
+      "t": 1796837114,
+      "p": "518.04"
+    },
+    "exit": {
+      "t": 1796837172,
+      "p": "517.23"
+    },
+    "outcome": "won",
+    "error": null,
+    "costs_client": false,
+    "tick_on_start_second": false
+  },
+  "SL-2009": {
+    "entry": {
+      "t": 1797752367,
+      "p": "253062.84"
+    },
+    "exit": {
+      "t": 1797752486,
+      "p": "253589.40"
+    },
+    "outcome": "won",
+    "error": null,
+    "costs_client": false,
+    "tick_on_start_second": true
+  },
+  "SL-2010": {
+    "entry": {
+      "t": 1797752870,
+      "p": "430.42"
+    },
+    "exit": {
+      "t": 1797752988,
+      "p": "430.97"
+    },
+    "outcome": "won",
+    "error": null,
+    "costs_client": false,
+    "tick_on_start_second": true
+  },
+  "SL-2011": {
+    "entry": {
+      "t": 1797753442,
+      "p": "40748.4034"
+    },
+    "exit": {
+      "t": 1797753560,
+      "p": "40834.7294"
+    },
+    "outcome": "lost",
+    "error": null,
+    "costs_client": false,
+    "tick_on_start_second": true
+  },
+  "SL-2012": {
+    "entry": {
+      "t": 1797753664,
+      "p": "40803.0977"
+    },
+    "exit": {
+      "t": 1797753782,
+      "p": "40818.0733"
+    },
+    "outcome": "won",
+    "error": null,
+    "costs_client": false,
+    "tick_on_start_second": false
+  },
+  "SL-2013": {
+    "entry": {
+      "t": 1797753848,
+      "p": "40854.3494"
+    },
+    "exit": {
+      "t": 1797753966,
+      "p": "40924.0551"
+    },
+    "outcome": "won",
+    "error": null,
+    "costs_client": false,
+    "tick_on_start_second": false
+  },
+  "SL-2014": {
+    "entry": {
+      "t": 1797953708,
+      "p": "371.85"
+    },
+    "exit": {
+      "t": 1797954006,
+      "p": "369.85"
+    },
+    "outcome": "lost",
+    "error": null,
+    "costs_client": false,
+    "tick_on_start_second": false
+  },
+  "SL-2015": {
+    "entry": {
+      "t": 1798051094,
+      "p": "42639.4926"
+    },
+    "exit": {
+      "t": 1798051212,
+      "p": "42682.9704"
+    },
+    "outcome": "won",
+    "error": null,
+    "costs_client": false,
+    "tick_on_start_second": false
+  },
+  "SL-2016": {
+    "entry": {
+      "t": 1798051400,
+      "p": "42595.2949"
+    },
+    "exit": {
+      "t": 1798051518,
+      "p": "42606.5240"
+    },
+    "outcome": "won",
+    "error": null,
+    "costs_client": false,
+    "tick_on_start_second": false
+  },
+  "SL-2017": {
+    "entry": {
+      "t": 1798051958,
+      "p": "42759.1485"
+    },
+    "exit": {
+      "t": 1798052256,
+      "p": "42832.1690"
+    },
+    "outcome": "won",
+    "error": null,
+    "costs_client": false,
+    "tick_on_start_second": true
+  },
+  "SL-2018": {
+    "entry": {
+      "t": 1798103768,
+      "p": "344.53"
+    },
+    "exit": {
+      "t": 1798104066,
+      "p": "343.01"
+    },
+    "outcome": "lost",
+    "error": null,
+    "costs_client": false,
+    "tick_on_start_second": false
+  },
+  "SL-2019": {
+    "entry": {
+      "t": 1798289126,
+      "p": "266839.27"
+    },
+    "exit": {
+      "t": 1798289425,
+      "p": "266677.32"
+    },
+    "outcome": "won",
+    "error": null,
+    "costs_client": false,
+    "tick_on_start_second": true
+  },
+  "SL-2020": {
+    "entry": {
+      "t": 1798289526,
+      "p": "266800.41"
+    },
+    "exit": {
+      "t": 1798289825,
+      "p": "266381.19"
+    },
+    "outcome": "lost",
+    "error": null,
+    "costs_client": false,
+    "tick_on_start_second": true
+  },
+  "SL-2021": {
+    "entry": {
+      "t": 1798290114,
+      "p": "266796.75"
+    },
+    "exit": {
+      "t": 1798290173,
+      "p": "266668.96"
+    },
+    "outcome": "lost",
+    "error": null,
+    "costs_client": false,
+    "tick_on_start_second": true
+  },
+  "SL-2022": {
+    "entry": {
+      "t": 1798379196,
+      "p": "42399.3455"
+    },
+    "exit": {
+      "t": 1798379314,
+      "p": "42406.2144"
+    },
+    "outcome": "lost",
+    "error": null,
+    "costs_client": false,
+    "tick_on_start_second": false
+  },
+  "SL-2023": {
+    "entry": {
+      "t": 1798379880,
+      "p": "262907.95"
+    },
+    "exit": {
+      "t": 1798380479,
+      "p": "262200.45"
+    },
+    "outcome": "lost",
+    "error": null,
+    "costs_client": false,
+    "tick_on_start_second": true
+  },
+  "SL-2024": {
+    "entry": {
+      "t": 1798380846,
+      "p": "261485.88"
+    },
+    "exit": {
+      "t": 1798381445,
+      "p": "262385.10"
+    },
+    "outcome": "won",
+    "error": null,
+    "costs_client": false,
+    "tick_on_start_second": true
+  },
+  "SL-2025": {
+    "entry": {
+      "t": 1798381501,
+      "p": "262562.61"
+    },
+    "exit": {
+      "t": 1798381620,
+      "p": "262768.68"
+    },
+    "outcome": "won",
+    "error": null,
+    "costs_client": false,
+    "tick_on_start_second": true
+  },
+  "SL-2026": {
+    "entry": {
+      "t": 1798381838,
+      "p": "349.79"
+    },
+    "exit": {
+      "t": 1798381956,
+      "p": "349.86"
+    },
+    "outcome": "won",
+    "error": null,
+    "costs_client": false,
+    "tick_on_start_second": true
+  },
+  "SL-2027": {
+    "entry": {
+      "t": 1798382119,
+      "p": "263163.39"
+    },
+    "exit": {
+      "t": 1798382238,
+      "p": "262885.39"
+    },
+    "outcome": "won",
+    "error": null,
+    "costs_client": false,
+    "tick_on_start_second": true
+  },
+  "SL-2028": {
+    "entry": {
+      "t": 1798391118,
+      "p": "43148.3660"
+    },
+    "exit": {
+      "t": 1798391716,
+      "p": "43194.2564"
+    },
+    "outcome": "won",
+    "error": null,
+    "costs_client": false,
+    "tick_on_start_second": true
+  },
+  "SL-2029": {
+    "entry": {
+      "t": 1798392036,
+      "p": "43270.1554"
+    },
+    "exit": {
+      "t": 1798392634,
+      "p": "43357.4834"
+    },
+    "outcome": "won",
+    "error": null,
+    "costs_client": false,
+    "tick_on_start_second": true
+  },
+  "SL-2030": {
+    "entry": {
+      "t": 1798392702,
+      "p": "43369.1250"
+    },
+    "exit": {
+      "t": 1798393300,
+      "p": "43641.2931"
+    },
+    "outcome": "won",
+    "error": null,
+    "costs_client": false,
+    "tick_on_start_second": true
+  }
+}

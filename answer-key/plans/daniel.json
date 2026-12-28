@@ -1,0 +1,72 @@
+{
+ "id": "daniel",
+ "name": "Daniel",
+ "country": "United Kingdom",
+ "time_zone": "Europe/London",
+ "seed": 12,
+ "count": 30,
+ "from": "2026-12-08T06:00:00Z",
+ "to": "2026-12-27T20:00:00Z",
+ "active_hours_utc": [
+  8,
+  21
+ ],
+ "symbols": [
+  "R_100",
+  "R_75",
+  "1HZ100V",
+  "R_25"
+ ],
+ "stakes": [
+  "5.00",
+  "10.00",
+  "20.00"
+ ],
+ "durations": [
+  60,
+  120,
+  300,
+  600
+ ],
+ "first_contract": 3001,
+ "trades": [
+  {
+   "start": "2026-12-18T09:01:11Z",
+   "symbol": "R_100",
+   "type": "CALL",
+   "duration_seconds": 300,
+   "stake": "10.00",
+   "error": "late_exit"
+  },
+  {
+   "start": "2026-12-26T18:21:37Z",
+   "symbol": "R_75",
+   "type": "CALL",
+   "duration_seconds": 300,
+   "stake": "10.00"
+  },
+  {
+   "start": "2026-12-26T18:45:23Z",
+   "symbol": "R_75",
+   "type": "CALL",
+   "duration_seconds": 300,
+   "stake": "10.00"
+  },
+  {
+   "start": "2025-12-11T14:20:09Z",
+   "symbol": "R_50",
+   "type": "CALL",
+   "duration_seconds": 300,
+   "stake": "50.00",
+   "payout": "94.45",
+   "given": {
+    "entry_price": "182.4410",
+    "entry_time": 1765462810,
+    "exit_price": "182.3980",
+    "exit_time": 1765463108,
+    "status": "lost",
+    "paid": "0.00"
+   }
+  }
+ ]
+}

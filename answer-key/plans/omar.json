@@ -1,0 +1,47 @@
+{
+ "id": "omar",
+ "name": "Omar",
+ "country": "Mauritania",
+ "time_zone": "Africa/Nouakchott",
+ "seed": 13,
+ "count": 30,
+ "from": "2026-12-08T06:00:00Z",
+ "to": "2026-12-27T20:00:00Z",
+ "active_hours_utc": [
+  8,
+  22
+ ],
+ "symbols": [
+  "R_100",
+  "R_50",
+  "1HZ100V"
+ ],
+ "stakes": [
+  "5.00",
+  "10.00",
+  "20.00"
+ ],
+ "durations": [
+  60,
+  120,
+  300,
+  600
+ ],
+ "first_contract": 4001,
+ "trades": [
+  {
+   "start": "2026-12-20T19:28:38Z",
+   "symbol": "1HZ100V",
+   "type": "CALL",
+   "duration_seconds": 120,
+   "stake": "10.00"
+  },
+  {
+   "start": "2026-12-25T20:06:00Z",
+   "symbol": "R_50",
+   "type": "PUT",
+   "duration_seconds": 180,
+   "stake": "20.00"
+  }
+ ]
+}

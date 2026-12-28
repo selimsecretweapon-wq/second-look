@@ -1,0 +1,579 @@
+{
+  "id": "aisha",
+  "name": "Aisha",
+  "country": "India",
+  "time_zone": "Asia/Kolkata",
+  "invented": true,
+  "trades": [
+    {
+      "contract_id": "SL-7001",
+      "symbol": "R_10",
+      "symbol_name": "Volatility 10 Index",
+      "contract_type": "CALL",
+      "stake": "5.00",
+      "payout": "9.45",
+      "currency": "USD",
+      "start_time": 1796801388,
+      "duration_seconds": 300,
+      "recorded": {
+        "entry_price": "4973.574",
+        "entry_time": 1796801390,
+        "exit_price": "4974.575",
+        "exit_time": 1796801688,
+        "status": "won",
+        "paid": "9.45"
+      }
+    },
+    {
+      "contract_id": "SL-7002",
+      "symbol": "R_10",
+      "symbol_name": "Volatility 10 Index",
+      "contract_type": "PUT",
+      "stake": "20.00",
+      "payout": "37.78",
+      "currency": "USD",
+      "start_time": 1796801911,
+      "duration_seconds": 300,
+      "recorded": {
+        "entry_price": "4975.676",
+        "entry_time": 1796801912,
+        "exit_price": "4973.683",
+        "exit_time": 1796802210,
+        "status": "won",
+        "paid": "37.78"
+      }
+    },
+    {
+      "contract_id": "SL-7003",
+      "symbol": "R_10",
+      "symbol_name": "Volatility 10 Index",
+      "contract_type": "PUT",
+      "stake": "10.00",
+      "payout": "18.89",
+      "currency": "USD",
+      "start_time": 1796802570,
+      "duration_seconds": 300,
+      "recorded": {
+        "entry_price": "4971.616",
+        "entry_time": 1796802572,
+        "exit_price": "4971.798",
+        "exit_time": 1796802870,
+        "status": "lost",
+        "paid": "0.00"
+      }
+    },
+    {
+      "contract_id": "SL-7004",
+      "symbol": "R_10",
+      "symbol_name": "Volatility 10 Index",
+      "contract_type": "CALL",
+      "stake": "10.00",
+      "payout": "18.89",
+      "currency": "USD",
+      "start_time": 1796803330,
+      "duration_seconds": 300,
+      "recorded": {
+        "entry_price": "4970.252",
+        "entry_time": 1796803332,
+        "exit_price": "4968.158",
+        "exit_time": 1796803630,
+        "status": "lost",
+        "paid": "0.00"
+      }
+    },
+    {
+      "contract_id": "SL-7005",
+      "symbol": "R_10",
+      "symbol_name": "Volatility 10 Index",
+      "contract_type": "CALL",
+      "stake": "10.00",
+      "payout": "18.89",
+      "currency": "USD",
+      "start_time": 1796804208,
+      "duration_seconds": 300,
+      "recorded": {
+        "entry_price": "4968.287",
+        "entry_time": 1796804210,
+        "exit_price": "4967.984",
+        "exit_time": 1796804508,
+        "status": "lost",
+        "paid": "0.00"
+      }
+    },
+    {
+      "contract_id": "SL-7006",
+      "symbol": "R_75",
+      "symbol_name": "Volatility 75 Index",
+      "contract_type": "PUT",
+      "stake": "20.00",
+      "payout": "37.78",
+      "currency": "USD",
+      "start_time": 1796805854,
+      "duration_seconds": 120,
+      "recorded": {
+        "entry_price": "40755.6197",
+        "entry_time": 1796805856,
+        "exit_price": "40737.0874",
+        "exit_time": 1796805974,
+        "status": "won",
+        "paid": "37.78"
+      }
+    },
+    {
+      "contract_id": "SL-7007",
+      "symbol": "R_100",
+      "symbol_name": "Volatility 100 Index",
+      "contract_type": "CALL",
+      "stake": "10.00",
+      "payout": "18.89",
+      "currency": "USD",
+      "start_time": 1796993602,
+      "duration_seconds": 60,
+      "recorded": {
+        "entry_price": "506.64",
+        "entry_time": 1796993604,
+        "exit_price": "506.16",
+        "exit_time": 1796993662,
+        "status": "lost",
+        "paid": "0.00"
+      }
+    },
+    {
+      "contract_id": "SL-7008",
+      "symbol": "R_10",
+      "symbol_name": "Volatility 10 Index",
+      "contract_type": "PUT",
+      "stake": "10.00",
+      "payout": "18.89",
+      "currency": "USD",
+      "start_time": 1797090134,
+      "duration_seconds": 300,
+      "recorded": {
+        "entry_price": "4951.649",
+        "entry_time": 1797090136,
+        "exit_price": "4951.063",
+        "exit_time": 1797090434,
+        "status": "won",
+        "paid": "18.89"
+      }
+    },
+    {
+      "contract_id": "SL-7009",
+      "symbol": "R_100",
+      "symbol_name": "Volatility 100 Index",
+      "contract_type": "CALL",
+      "stake": "10.00",
+      "payout": "18.89",
+      "currency": "USD",
+      "start_time": 1797090862,
+      "duration_seconds": 300,
+      "recorded": {
+        "entry_price": "492.52",
+        "entry_time": 1797090864,
+        "exit_price": "493.25",
+        "exit_time": 1797091162,
+        "status": "won",
+        "paid": "18.89"
+      }
+    },
+    {
+      "contract_id": "SL-7010",
+      "symbol": "R_75",
+      "symbol_name": "Volatility 75 Index",
+      "contract_type": "PUT",
+      "stake": "10.00",
+      "payout": "18.89",
+      "currency": "USD",
+      "start_time": 1797139984,
+      "duration_seconds": 600,
+      "recorded": {
+        "entry_price": "41588.1748",
+        "entry_time": 1797139986,
+        "exit_price": "41600.7333",
+        "exit_time": 1797140584,
+        "status": "lost",
+        "paid": "0.00"
+      }
+    },
+    {
+      "contract_id": "SL-7011",
+      "symbol": "R_75",
+      "symbol_name": "Volatility 75 Index",
+      "contract_type": "CALL",
+      "stake": "10.00",
+      "payout": "18.89",
+      "currency": "USD",
+      "start_time": 1797141175,
+      "duration_seconds": 120,
+      "recorded": {
+        "entry_price": "41650.4811",
+        "entry_time": 1797141176,
+        "exit_price": "41678.9005",
+        "exit_time": 1797141294,
+        "status": "won",
+        "paid": "18.89"
+      }
+    },
+    {
+      "contract_id": "SL-7012",
+      "symbol": "R_10",
+      "symbol_name": "Volatility 10 Index",
+      "contract_type": "CALL",
+      "stake": "5.00",
+      "payout": "9.45",
+      "currency": "USD",
+      "start_time": 1797141595,
+      "duration_seconds": 120,
+      "recorded": {
+        "entry_price": "4911.945",
+        "entry_time": 1797141596,
+        "exit_price": "4912.753",
+        "exit_time": 1797141714,
+        "status": "won",
+        "paid": "9.45"
+      }
+    },
+    {
+      "contract_id": "SL-7013",
+      "symbol": "1HZ100V",
+      "symbol_name": "Volatility 100 (1s) Index",
+      "contract_type": "CALL",
+      "stake": "20.00",
+      "payout": "37.78",
+      "currency": "USD",
+      "start_time": 1797417679,
+      "duration_seconds": 60,
+      "recorded": {
+        "entry_price": "2364.93",
+        "entry_time": 1797417680,
+        "exit_price": "2354.83",
+        "exit_time": 1797417739,
+        "status": "lost",
+        "paid": "0.00"
+      }
+    },
+    {
+      "contract_id": "SL-7014",
+      "symbol": "1HZ100V",
+      "symbol_name": "Volatility 100 (1s) Index",
+      "contract_type": "CALL",
+      "stake": "20.00",
+      "payout": "37.78",
+      "currency": "USD",
+      "start_time": 1797418297,
+      "duration_seconds": 60,
+      "recorded": {
+        "entry_price": "2362.66",
+        "entry_time": 1797418298,
+        "exit_price": "2359.11",
+        "exit_time": 1797418357,
+        "status": "lost",
+        "paid": "0.00"
+      }
+    },
+    {
+      "contract_id": "SL-7015",
+      "symbol": "R_100",
+      "symbol_name": "Volatility 100 Index",
+      "contract_type": "CALL",
+      "stake": "20.00",
+      "payout": "37.78",
+      "currency": "USD",
+      "start_time": 1797661053,
+      "duration_seconds": 600,
+      "recorded": {
+        "entry_price": "435.30",
+        "entry_time": 1797661054,
+        "exit_price": "432.63",
+        "exit_time": 1797661652,
+        "status": "lost",
+        "paid": "0.00"
+      }
+    },
+    {
+      "contract_id": "SL-7016",
+      "symbol": "1HZ100V",
+      "symbol_name": "Volatility 100 (1s) Index",
+      "contract_type": "CALL",
+      "stake": "20.00",
+      "payout": "37.78",
+      "currency": "USD",
+      "start_time": 1797839358,
+      "duration_seconds": 120,
+      "recorded": {
+        "entry_price": "2124.86",
+        "entry_time": 1797839359,
+        "exit_price": "2135.72",
+        "exit_time": 1797839478,
+        "status": "won",
+        "paid": "37.78"
+      }
+    },
+    {
+      "contract_id": "SL-7017",
+      "symbol": "R_75",
+      "symbol_name": "Volatility 75 Index",
+      "contract_type": "PUT",
+      "stake": "20.00",
+      "payout": "37.78",
+      "currency": "USD",
+      "start_time": 1797839511,
+      "duration_seconds": 600,
+      "recorded": {
+        "entry_price": "43219.8223",
+        "entry_time": 1797839512,
+        "exit_price": "43301.8125",
+        "exit_time": 1797840110,
+        "status": "lost",
+        "paid": "0.00"
+      }
+    },
+    {
+      "contract_id": "SL-7018",
+      "symbol": "R_75",
+      "symbol_name": "Volatility 75 Index",
+      "contract_type": "CALL",
+      "stake": "20.00",
+      "payout": "37.78",
+      "currency": "USD",
+      "start_time": 1797840412,
+      "duration_seconds": 600,
+      "recorded": {
+        "entry_price": "43390.4529",
+        "entry_time": 1797840414,
+        "exit_price": "43497.5089",
+        "exit_time": 1797841012,
+        "status": "won",
+        "paid": "37.78"
+      }
+    },
+    {
+      "contract_id": "SL-7019",
+      "symbol": "R_100",
+      "symbol_name": "Volatility 100 Index",
+      "contract_type": "CALL",
+      "stake": "10.00",
+      "payout": "18.89",
+      "currency": "USD",
+      "start_time": 1798121706,
+      "duration_seconds": 300,
+      "recorded": {
+        "entry_price": "337.22",
+        "entry_time": 1798121708,
+        "exit_price": "337.21",
+        "exit_time": 1798122006,
+        "status": "lost",
+        "paid": "0.00"
+      }
+    },
+    {
+      "contract_id": "SL-7020",
+      "symbol": "1HZ100V",
+      "symbol_name": "Volatility 100 (1s) Index",
+      "contract_type": "CALL",
+      "stake": "10.00",
+      "payout": "18.89",
+      "currency": "USD",
+      "start_time": 1798209075,
+      "duration_seconds": 300,
+      "recorded": {
+        "entry_price": "2525.43",
+        "entry_time": 1798209076,
+        "exit_price": "2521.79",
+        "exit_time": 1798209375,
+        "status": "lost",
+        "paid": "0.00"
+      }
+    },
+    {
+      "contract_id": "SL-7021",
+      "symbol": "1HZ100V",
+      "symbol_name": "Volatility 100 (1s) Index",
+      "contract_type": "PUT",
+      "stake": "10.00",
+      "payout": "18.89",
+      "currency": "USD",
+      "start_time": 1798209862,
+      "duration_seconds": 300,
+      "recorded": {
+        "entry_price": "2524.59",
+        "entry_time": 1798209863,
+        "exit_price": "2515.10",
+        "exit_time": 1798210162,
+        "status": "won",
+        "paid": "18.89"
+      }
+    },
+    {
+      "contract_id": "SL-7022",
+      "symbol": "1HZ100V",
+      "symbol_name": "Volatility 100 (1s) Index",
+      "contract_type": "PUT",
+      "stake": "10.00",
+      "payout": "18.89",
+      "currency": "USD",
+      "start_time": 1798210290,
+      "duration_seconds": 300,
+      "recorded": {
+        "entry_price": "2521.79",
+        "entry_time": 1798210291,
+        "exit_price": "2520.87",
+        "exit_time": 1798210590,
+        "status": "won",
+        "paid": "18.89"
+      }
+    },
+    {
+      "contract_id": "SL-7023",
+      "symbol": "R_75",
+      "symbol_name": "Volatility 75 Index",
+      "contract_type": "CALL",
+      "stake": "10.00",
+      "payout": "18.89",
+      "currency": "USD",
+      "start_time": 1798211173,
+      "duration_seconds": 600,
+      "recorded": {
+        "entry_price": "42381.1672",
+        "entry_time": 1798211174,
+        "exit_price": "42368.4757",
+        "exit_time": 1798211772,
+        "status": "lost",
+        "paid": "0.00"
+      }
+    },
+    {
+      "contract_id": "SL-7024",
+      "symbol": "1HZ100V",
+      "symbol_name": "Volatility 100 (1s) Index",
+      "contract_type": "PUT",
+      "stake": "10.00",
+      "payout": "18.89",
+      "currency": "USD",
+      "start_time": 1798212138,
+      "duration_seconds": 600,
+      "recorded": {
+        "entry_price": "2518.48",
+        "entry_time": 1798212139,
+        "exit_price": "2527.99",
+        "exit_time": 1798212738,
+        "status": "lost",
+        "paid": "0.00"
+      }
+    },
+    {
+      "contract_id": "SL-7025",
+      "symbol": "R_10",
+      "symbol_name": "Volatility 10 Index",
+      "contract_type": "CALL",
+      "stake": "10.00",
+      "payout": "18.89",
+      "currency": "USD",
+      "start_time": 1798295346,
+      "duration_seconds": 900,
+      "recorded": {
+        "entry_price": "5001.906",
+        "entry_time": 1798295348,
+        "exit_price": "5001.573",
+        "exit_time": 1798296246,
+        "status": "lost",
+        "paid": "0.00"
+      }
+    },
+    {
+      "contract_id": "SL-7026",
+      "symbol": "R_100",
+      "symbol_name": "Volatility 100 Index",
+      "contract_type": "CALL",
+      "stake": "5.00",
+      "payout": "9.45",
+      "currency": "USD",
+      "start_time": 1798345510,
+      "duration_seconds": 60,
+      "recorded": {
+        "entry_price": "356.17",
+        "entry_time": 1798345512,
+        "exit_price": "356.93",
+        "exit_time": 1798345570,
+        "status": "won",
+        "paid": "9.45"
+      }
+    },
+    {
+      "contract_id": "SL-7027",
+      "symbol": "R_100",
+      "symbol_name": "Volatility 100 Index",
+      "contract_type": "CALL",
+      "stake": "5.00",
+      "payout": "9.45",
+      "currency": "USD",
+      "start_time": 1798346168,
+      "duration_seconds": 60,
+      "recorded": {
+        "entry_price": "358.77",
+        "entry_time": 1798346170,
+        "exit_price": "358.85",
+        "exit_time": 1798346228,
+        "status": "won",
+        "paid": "9.45"
+      }
+    },
+    {
+      "contract_id": "SL-7028",
+      "symbol": "R_100",
+      "symbol_name": "Volatility 100 Index",
+      "contract_type": "CALL",
+      "stake": "5.00",
+      "payout": "9.45",
+      "currency": "USD",
+      "start_time": 1798346607,
+      "duration_seconds": 60,
+      "recorded": {
+        "entry_price": "358.84",
+        "entry_time": 1798346608,
+        "exit_price": "359.20",
+        "exit_time": 1798346666,
+        "status": "won",
+        "paid": "9.45"
+      }
+    },
+    {
+      "contract_id": "SL-7029",
+      "symbol": "R_100",
+      "symbol_name": "Volatility 100 Index",
+      "contract_type": "CALL",
+      "stake": "5.00",
+      "payout": "9.45",
+      "currency": "USD",
+      "start_time": 1798347136,
+      "duration_seconds": 60,
+      "recorded": {
+        "entry_price": "358.16",
+        "entry_time": 1798347138,
+        "exit_price": "357.18",
+        "exit_time": 1798347196,
+        "status": "lost",
+        "paid": "0.00"
+      }
+    },
+    {
+      "contract_id": "SL-7030",
+      "symbol": "R_100",
+      "symbol_name": "Volatility 100 Index",
+      "contract_type": "CALL",
+      "stake": "5.00",
+      "payout": "9.45",
+      "currency": "USD",
+      "start_time": 1798347351,
+      "duration_seconds": 600,
+      "recorded": {
+        "entry_price": "356.41",
+        "entry_time": 1798347352,
+        "exit_price": "357.72",
+        "exit_time": 1798347950,
+        "status": "won",
+        "paid": "9.45"
+      }
+    }
+  ]
+}

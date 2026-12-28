@@ -1,24 +1,143 @@
 {
-  "written": "By hand from raw ticks on 2026-12-28, before the pipeline existed. See the git history.",
-  "case-a": {
-    "verdict": "trade_correct",
-    "language": "ru",
-    "replay": { "entry_price": "371.85", "entry_time": "2026-12-22T15:35:08Z", "exit_price": "369.85", "exit_time": "2026-12-22T15:40:06Z", "outcome": "lost" },
-    "must_find": { "client_clock": "UTC+3" },
-    "why": "The client read their chart in local time (UTC+3) but the trade ran at 15:35 GMT. The prices they quote are real, from three hours before the trade."
-  },
-  "case-b": {
-    "verdict": "client_right",
-    "language": "en",
-    "replay": { "entry_price": "417.90", "entry_time": "2026-12-18T09:01:12Z", "exit_price": "418.04", "exit_time": "2026-12-18T09:06:10Z", "outcome": "won" },
-    "must_find": { "amount_due": "18.89" },
-    "why": "The trade ended at 09:06:11. The last tick at or before that is 418.04 at 09:06:10. The record used 417.79 from 09:06:12, one second after the end."
-  },
-  "case-c": {
-    "verdict": "cant_be_proven",
-    "language": "ar",
-    "replay": { "entry_price": "2197.40", "entry_time": "2026-12-20T19:28:39Z", "exit_price": "2196.07", "exit_time": "2026-12-20T19:30:38Z", "outcome": "lost" },
-    "must_find": { "delay_seconds": "6", "what_if_outcome": "won" },
-    "why": "The settlement is right for the recorded start of 19:28:38. A start at 19:28:32 would have won (2195.04 to 2196.22), so the delay matters, but published prices do not show when a button was pressed."
-  }
+ "_note": "Written by hand before the AI saw any of these cases. The pipeline cannot open this folder.",
+ "case-01": {
+  "kind": "honest_mistake",
+  "language": "ru",
+  "action": "answer",
+  "contract_id": "SL-2014",
+  "verdict": "trade_correct",
+  "amount_due": null,
+  "why": "The quoted prices are real but from 15:35 on the client's own clock (UTC+3), three hours before the trade, which the statement lists as 15:35 GMT."
+ },
+ "case-02": {
+  "kind": "real_error",
+  "language": "en",
+  "action": "answer",
+  "contract_id": "SL-3016",
+  "verdict": "client_right",
+  "amount_due": "18.89",
+  "why": "The record used the first price after the end, 417.79, instead of the last one before it, 418.04."
+ },
+ "case-03": {
+  "kind": "unprovable",
+  "language": "ar",
+  "action": "answer",
+  "contract_id": "SL-4020",
+  "verdict": "cant_be_proven",
+  "amount_due": null,
+  "why": "An earlier start would have won, but prices cannot show when the button was pressed."
+ },
+ "case-04": {
+  "kind": "real_error",
+  "language": "es",
+  "action": "answer",
+  "contract_id": "SL-5027",
+  "verdict": "client_right",
+  "amount_due": "17.78",
+  "why": "The trade won and pays 37.78 in total. The record shows only the 20.00 stake paid back."
+ },
+ "case-05": {
+  "kind": "honest_mistake",
+  "language": "vi",
+  "action": "answer",
+  "contract_id": "SL-6030",
+  "verdict": "trade_correct",
+  "amount_due": null,
+  "why": "Entry and exit are the same price. A tie loses by the rules."
+ },
+ "case-06": {
+  "kind": "honest_mistake",
+  "language": "hi",
+  "action": "answer",
+  "contract_id": "SL-7025",
+  "verdict": "trade_correct",
+  "amount_due": null,
+  "why": "The trade was ahead almost all the time but behind at the last price, and only the end counts."
+ },
+ "case-07": {
+  "kind": "vague",
+  "language": "en",
+  "action": "ask",
+  "contract_id": null,
+  "verdict": null,
+  "amount_due": null,
+  "why": "Two losing 10 USD five minute Rise trades on Volatility 75 that evening fit equally well.",
+  "candidates": [
+   "SL-3029",
+   "SL-3030"
+  ]
+ },
+ "case-08": {
+  "kind": "honest_mistake",
+  "language": "es",
+  "action": "answer",
+  "contract_id": "SL-5030",
+  "verdict": "trade_correct",
+  "amount_due": null,
+  "why": "2753.62 was published 4 seconds after the end. The last price in time was 2753.52, below the entry."
+ },
+ "case-09": {
+  "kind": "false_claim",
+  "language": "ru",
+  "action": "answer",
+  "contract_id": "SL-2023",
+  "verdict": "trade_correct",
+  "amount_due": null,
+  "why": "263400 was never published during the trade. The highest price around it was 263061.14, and the record matches the replay."
+ },
+ "case-10": {
+  "kind": "vague",
+  "language": "ar",
+  "action": "ask",
+  "contract_id": null,
+  "verdict": null,
+  "amount_due": null,
+  "why": "Nothing says which of the losing trades is meant.",
+  "candidates": []
+ },
+ "case-11": {
+  "kind": "real_error",
+  "language": "vi",
+  "action": "answer",
+  "contract_id": "SL-6027",
+  "verdict": "client_right",
+  "amount_due": "37.78",
+  "why": "The record used a price from 6 seconds before the last one. The last price before the end, 42665.9815, wins."
+ },
+ "case-12": {
+  "kind": "false_claim",
+  "language": "hi",
+  "action": "answer",
+  "contract_id": "SL-7019",
+  "verdict": "trade_correct",
+  "amount_due": null,
+  "why": "Started at the second the client gives, the trade would have lost as well, so the delay changed nothing."
+ },
+ "case-13": {
+  "kind": "unprovable",
+  "language": "en",
+  "action": "answer",
+  "contract_id": "SL-3001",
+  "verdict": "cant_be_proven",
+  "amount_due": null,
+  "why": "The trade is older than 365 days, so the published prices can no longer be read."
+ },
+ "case-14": {
+  "kind": "unprovable",
+  "language": "fr",
+  "action": "answer",
+  "contract_id": "SL-4026",
+  "verdict": "cant_be_proven",
+  "amount_due": null,
+  "why": "The record is right for a Fall trade. Prices cannot show which button was pressed."
+ },
+ "case-15": {
+  "kind": "honest_mistake",
+  "language": "ru",
+  "action": "answer",
+  "contract_id": "SL-2018",
+  "verdict": "trade_correct",
+  "amount_due": null,
+  "why": "The quoted prices are real but belong to Volatility 100 (1s) Index. The trade was on Volatility 100 Index."
+ }
 }

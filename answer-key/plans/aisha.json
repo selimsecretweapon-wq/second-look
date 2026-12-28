@@ -1,0 +1,48 @@
+{
+ "id": "aisha",
+ "name": "Aisha",
+ "country": "India",
+ "time_zone": "Asia/Kolkata",
+ "seed": 16,
+ "count": 30,
+ "from": "2026-12-08T06:00:00Z",
+ "to": "2026-12-27T20:00:00Z",
+ "active_hours_utc": [
+  4,
+  16
+ ],
+ "symbols": [
+  "R_100",
+  "R_10",
+  "R_75",
+  "1HZ100V"
+ ],
+ "stakes": [
+  "5.00",
+  "10.00",
+  "20.00"
+ ],
+ "durations": [
+  60,
+  120,
+  300,
+  600
+ ],
+ "first_contract": 7001,
+ "trades": [
+  {
+   "start": "2026-12-26T14:29:06Z",
+   "symbol": "R_10",
+   "type": "CALL",
+   "duration_seconds": 900,
+   "stake": "10.00"
+  },
+  {
+   "start": "2026-12-24T14:15:06Z",
+   "symbol": "R_100",
+   "type": "CALL",
+   "duration_seconds": 300,
+   "stake": "10.00"
+  }
+ ]
+}

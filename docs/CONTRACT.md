@@ -7,7 +7,7 @@ Accounts, cases and keys are described in CASES.md.
 ```json
 {
   "id": "case-01", "set": "open|exam", "received_at": "2026-12-28T09:12:00Z",
-  "client": { "id": "mira", "name": "Mira", "country": "Kazakhstan", "time_zone": "Asia/Almaty" },
+  "client": { "id": "mira", "name": "Mira", "country": "Belarus", "time_zone": "Europe/Minsk" },
   "status": "answered|question",
   "complaint": { "text": "...", "lang": "ru", "lang_name": "Russian", "dir": "ltr", "english": "..." },
   "points": [ { "id": "p1", "quote": "exact words", "meaning_en": "...", "topic": "...", "stated": [ { "clock": "15:35", "seconds": null, "price": "368.38" } ] } ],

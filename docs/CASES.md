@@ -5,7 +5,7 @@ Everything an author needs. Clients and trades are invented. Every entry and exi
 ## Account: accounts/<client>.json
 ```json
 {
-  "id": "mira", "name": "Mira", "country": "Kazakhstan", "time_zone": "Asia/Almaty", "invented": true,
+  "id": "mira", "name": "Mira", "country": "Belarus", "time_zone": "Europe/Minsk", "invented": true,
   "trades": [ {
     "contract_id": "SL-2001", "symbol": "R_100", "symbol_name": "Volatility 100 Index",
     "contract_type": "CALL", "stake": "10.00", "payout": "18.89", "currency": "USD",
