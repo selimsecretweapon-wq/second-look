@@ -1,0 +1,15 @@
+{
+  "id": "case-a",
+  "complaint": "Здравствуйте!! вы вообще нормальные?? открыл сделку ВВЕРХ на волатильность 100 в 15:35 на 5 минут, 10 баксов. на графике в 15:35 цена 368.38 была, в 15:40 уже 369.58, ну выше же!!! а мне пишут проигрыш. верните деньги, у меня скрин есть",
+  "trade": {
+    "invented": true,
+    "contract_id": "SL-1001",
+    "symbol": "R_100",
+    "symbol_name": "Volatility 100 Index",
+    "contract_type": "CALL",
+    "stake": "10.00", "payout": "18.89", "currency": "USD",
+    "start_time": 1797953707,
+    "duration_seconds": 300,
+    "recorded": { "entry_price": "371.85", "entry_time": 1797953708, "exit_price": "369.85", "exit_time": 1797954006, "status": "lost", "paid": "0.00" }
+  }
+}

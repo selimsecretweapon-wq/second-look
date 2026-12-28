@@ -1,0 +1,24 @@
+{
+  "written": "By hand from raw ticks on 2026-12-28, before the pipeline existed. See the git history.",
+  "case-a": {
+    "verdict": "trade_correct",
+    "language": "ru",
+    "replay": { "entry_price": "371.85", "entry_time": "2026-12-22T15:35:08Z", "exit_price": "369.85", "exit_time": "2026-12-22T15:40:06Z", "outcome": "lost" },
+    "must_find": { "client_clock": "UTC+3" },
+    "why": "The client read their chart in local time (UTC+3) but the trade ran at 15:35 GMT. The prices they quote are real, from three hours before the trade."
+  },
+  "case-b": {
+    "verdict": "client_right",
+    "language": "en",
+    "replay": { "entry_price": "417.90", "entry_time": "2026-12-18T09:01:12Z", "exit_price": "418.04", "exit_time": "2026-12-18T09:06:10Z", "outcome": "won" },
+    "must_find": { "amount_due": "18.89" },
+    "why": "The trade ended at 09:06:11. The last tick at or before that is 418.04 at 09:06:10. The record used 417.79 from 09:06:12, one second after the end."
+  },
+  "case-c": {
+    "verdict": "cant_be_proven",
+    "language": "ar",
+    "replay": { "entry_price": "2197.40", "entry_time": "2026-12-20T19:28:39Z", "exit_price": "2196.07", "exit_time": "2026-12-20T19:30:38Z", "outcome": "lost" },
+    "must_find": { "delay_seconds": "6", "what_if_outcome": "won" },
+    "why": "The settlement is right for the recorded start of 19:28:38. A start at 19:28:32 would have won (2195.04 to 2196.22), so the delay matters, but published prices do not show when a button was pressed."
+  }
+}
